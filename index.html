@@ -19,7 +19,7 @@
    can force it back to visible for an unconfigured backend) */
 .tb-indicator-hidden{display:none !important}
 body{font-family:Arial,sans-serif;background:#f0f4f7;color:#222;font-size:13px}
-:root{--pri:#0d6b8a;--pri-dark:#095570;--pri-light:#e0f2f8;--pri-text:#a8d8e8}
+:root{--pri:#0f8f7e;--pri-dark:#007665;--pri-light:#dbeeec;--pri-text:#9fd2cb}
 .topbar{background:var(--pri);padding:10px 20px;display:flex;align-items:center;justify-content:space-between}
 .topbar h1{color:#fff;font-size:16px;font-weight:700}
 .topbar p{color:var(--pri-text);font-size:11px;margin-top:2px}
@@ -653,6 +653,20 @@ tr:hover td{background:#f9fbfc}
 .dash-chart-wrap>canvas{position:absolute;top:0;left:0;width:100% !important;height:100% !important;display:block;}
 @media(max-width:768px){.dash-chart-wrap{min-height:260px;flex:none;height:260px;}}
 </style>
+<script id="niva-early-theme">
+(function(){try{
+  var c=(JSON.parse(localStorage.getItem('niva_settings')||'null')||{}).theme;c=c&&c.color;
+  if(!/^#[0-9a-f]{6}$/i.test(c||''))return;
+  var v=[1,3,5].map(function(i){return parseInt(c.slice(i,i+2),16);}),r=document.documentElement.style;
+  function hex(f){return '#'+v.map(function(x){return ('0'+Math.round(f(x)).toString(16)).slice(-2);}).join('');}
+  r.setProperty('--pri',c);
+  r.setProperty('--pri-dark',hex(function(x){return Math.max(0,x-25);}));
+  r.setProperty('--pri-light',hex(function(x){return x+(255-x)*.85;}));
+  r.setProperty('--pri-text',hex(function(x){return x+(255-x)*.6;}));
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c);
+}catch(e){}})();
+</script>
+
 
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@200;400;700;900&family=Space+Mono&display=swap" rel="stylesheet"/>
@@ -732,7 +746,7 @@ tr:hover td{background:#f9fbfc}
   transition:opacity .6s ease;
 ">
   <!-- Animated gradient background -->
-  <div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--pri-dark,#0a3d55) 0%,var(--pri,#0d6b8a) 40%,var(--pri-dark,#0a3d55) 100%);background-size:300% 300%;animation:splashBgAnim 6s ease infinite"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--pri-dark,#007665) 0%,var(--pri,#0f8f7e) 40%,var(--pri-dark,#007665) 100%);background-size:300% 300%;animation:splashBgAnim 6s ease infinite"></div>
 
   <!-- Floating blobs -->
   <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
@@ -5493,7 +5507,7 @@ function applyTheme(color){
   const ls=document.getElementById('lockscreen');
   if(ls)ls.style.background='linear-gradient(135deg,'+color+' 0%,'+dark+' 100%)';
 }
-if(!CFG.theme||!CFG.theme.color)CFG.theme={color:'#0d6b8a'};
+if(!CFG.theme||!CFG.theme.color)CFG.theme={color:'#0f8f7e'};
 applyTheme(CFG.theme.color);
 
 //  TOPBAR 
@@ -5538,12 +5552,17 @@ function updateTopbar(){
   var el=document.getElementById('tb-addr');
   if(el){
     var addr=CFG.clinic.addr||'';
-    var parts=addr.split(',').map(function(s){return s.trim();}).filter(Boolean);
-    var mid=Math.ceil(parts.length/2);
-    var line1=parts.slice(0,mid).join(', ');
-    var line2=parts.slice(mid).join(', ');
-    var html=line1+(line2?'<br>'+line2:'')+'<br><span style="font-size:10px;opacity:.8;letter-spacing:.3px">Daily Cash Book &amp; Billing</span>';
-    el.innerHTML=html;
+    /* address in two balanced lines: break at a comma, else at a space */
+    var a=addr.replace(/\s+/g,' ').trim(), best=null;
+    [/,/g,/ /g].some(function(re){
+      var m; while((m=re.exec(a))){
+        var l=a.slice(0,m.index+1).trim(), r=a.slice(m.index+1).trim();
+        if(l&&r){var w=Math.max(l.length,r.length); if(!best||w<best.w)best={l:l,r:r,w:w};}
+      }
+      return !!best;
+    });
+    var esc=function(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+    el.innerHTML=(best?[best.l,best.r]:[a]).map(function(t){return '<span style="display:block">'+esc(t)+'</span>';}).join('');
     el.style.lineHeight='1.6';
   }
 })();
@@ -5572,7 +5591,7 @@ function updateTopbar(){
     var now=new Date();
     var dateEl=document.getElementById('tdate-date');
     var timeEl=document.getElementById('tdate-time');
-    if(dateEl) dateEl.textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    if(dateEl) dateEl.textContent=now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
     if(timeEl){
       var h=now.getHours(),m=now.getMinutes(),s=now.getSeconds();
       var ampm=h>=12?'PM':'AM';
@@ -5882,7 +5901,7 @@ var _nivaIdbReady = _idbOpen()
     if(idbSettings){
       try{
         const s = typeof idbSettings==='string' ? JSON.parse(idbSettings) : idbSettings;
-        if(s && (!CFG._idbLoaded)) { Object.assign(CFG, s); CFG._idbLoaded=true; if(!CFG.theme||!CFG.theme.color) CFG.theme={color:'#0d6b8a'}; applyTheme(CFG.theme.color); }
+        if(s && (!CFG._idbLoaded)) { Object.assign(CFG, s); CFG._idbLoaded=true; if(!CFG.theme||!CFG.theme.color) CFG.theme={color:'#0f8f7e'}; applyTheme(CFG.theme.color); }
       }catch(e){}
     }
     // Logo: IDB raw string -> use if localStorage doesn't have it
@@ -25291,7 +25310,56 @@ body{padding-left:196px}
 #tdate-date{font-size:12px!important}
 #tdate-time{font-size:16px!important}
 }
+@media screen and (min-width:769px){
+.topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-rows:auto auto;column-gap:14px;row-gap:5px;align-content:center;align-items:center}
+.topbar>div:first-child{grid-column:1;grid-row:1/3;min-width:0}
+.topbar>div:first-child>div{min-width:0}
+#tb-addr{font-size:12px!important;line-height:1.55!important;margin-top:2px}
+#tb-addr span{white-space:nowrap}
+#tb-logo{max-width:150px;object-fit:contain}
+.topbar h1{white-space:nowrap}
+#tdate{display:contents}
+#tdate-date{grid-column:2;grid-row:1;white-space:nowrap;color:#fff}
+#tdate-time{grid-column:3;grid-row:1;white-space:nowrap;color:#fff;min-width:11ch;text-align:right}
+.topbar-right-group{grid-column:4;grid-row:1;justify-self:end}
+.topbar-logout-btn{margin-left:4px!important}
+#tdate-affirmation{grid-column:2/5;grid-row:2;justify-self:end;max-width:440px!important;margin:0!important;color:rgba(255,255,255,.9)!important;text-align:right}
+}
+@media screen and (min-width:769px) and (max-width:1300px){
+.topbar{column-gap:10px!important;padding-left:14px!important;padding-right:14px!important}
+#tdate-time{font-size:14px!important;letter-spacing:0!important}
+#tb-refresh-btn{font-size:0!important;gap:0!important;padding:6px 9px!important}
+#tb-refresh-btn>*{font-size:12px}
+#tb-fb-indicator,#tb-sb-indicator{width:auto!important;min-width:0!important;max-width:none!important}
+.topbar-logout-btn{padding:5px 10px!important}
+}
+@media screen and (min-width:769px) and (max-width:1050px){
+#tb-logo{max-width:90px}
+#tb-fb-label,#tb-sb-label{display:none}
+#tdate-date{font-size:11px!important}
+.topbar{column-gap:8px!important}
+}
 </style>
+<script id="niva-addrfit">
+(function(){
+  function fit(){
+    var el=document.getElementById('tb-addr'); if(!el||!el.offsetParent) return;
+    var spans=el.querySelectorAll('span'); if(!spans.length) return;
+    spans.forEach(function(x){x.style.whiteSpace='';x.style.fontSize='';});
+    var room=el.parentNode.clientWidth, widest=0;
+    spans.forEach(function(x){var r=document.createRange();r.selectNodeContents(x);x.style.whiteSpace='nowrap';widest=Math.max(widest,r.getBoundingClientRect().width);});
+    if(widest>room){
+      var size=Math.max(10,Math.floor(12*room/widest*10)/10);
+      spans.forEach(function(x){x.style.fontSize=size+'px';if(12*room/widest<10)x.style.whiteSpace='normal';});
+    }
+  }
+  var t; function later(){clearTimeout(t);t=setTimeout(fit,80);}
+  window.addEventListener('resize',later); window.addEventListener('load',later);
+  var el=document.getElementById('tb-addr');
+  if(el){new MutationObserver(later).observe(el,{childList:true});
+    if(window.ResizeObserver)new ResizeObserver(later).observe(el.parentNode.parentNode);}
+})();
+</script>
 <script id="niva-align">
 /* Screen-only column alignment: tags cells by their header text; changes no data. */
 (function(){
@@ -25772,6 +25840,52 @@ body{padding-left:196px}
 })();
 </script>
 <style>@media screen and (min-width:900px){.nav::before{font-size:15px!important;white-space:normal!important}}</style>
+<style id="niva-brand-css">
+.nav .nav-brand{display:none}
+@media screen and (min-width:900px){
+.nav::before{content:none!important;display:none!important}
+.nav{padding-top:0!important}
+.nav .nav-brand{display:flex;flex-shrink:0;align-items:center;gap:8px;box-sizing:border-box;height:var(--tb-h,68px);margin:0 -10px 8px;padding:6px 10px;border-bottom:1px solid #e6ebf2;cursor:pointer}
+.nav-brand img{max-width:66px;max-height:100%;object-fit:contain;flex-shrink:0}
+.nav-brand span{font-size:14px;font-weight:800;color:#1e293b;line-height:1.25;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.topbar #tb-logo,.topbar #tb-name{display:none!important}
+}
+</style>
+<script id="niva-brand">
+/* Laptop: logo and clinic name sit in the sidebar corner; the menu starts below the header. */
+(function(){
+  var nav=document.querySelector('.nav'), bar=document.querySelector('.topbar');
+  var logo=document.getElementById('tb-logo'), name=document.getElementById('tb-name');
+  if(!nav||!bar||!logo||!name) return;
+  var box=document.createElement('div'); box.className='nav-brand'; box.title='Go to Dashboard';
+  var img=document.createElement('img'), txt=document.createElement('span'); img.alt='';
+  box.appendChild(img); box.appendChild(txt); nav.insertBefore(box,nav.firstChild);
+  box.onclick=function(){showTab('dashboard',document.getElementById('nav-dashboard'));};
+  function sync(){
+    var src=logo.getAttribute('src')||'';
+    if(src){img.src=src;img.style.display='';}else{img.removeAttribute('src');img.style.display='none';}
+    img.style.borderRadius=logo.style.borderRadius;
+    txt.textContent=name.textContent.replace(/^\s*\u25C6\s*/,'')||'Dental Clinic Patient Management';
+  }
+  function size(){ if(bar.offsetHeight) document.documentElement.style.setProperty('--tb-h',bar.offsetHeight+'px'); }
+  new MutationObserver(sync).observe(logo,{attributes:true,attributeFilter:['src','style']});
+  new MutationObserver(sync).observe(name,{childList:true,characterData:true,subtree:true});
+  if(window.ResizeObserver) new ResizeObserver(size).observe(bar);
+  window.addEventListener('resize',size); window.addEventListener('load',function(){sync();size();});
+  sync(); size();
+})();
+</script>
+<style id="niva-fit">
+/* fill the whole screen: footer at the bottom, dashboard graphs take the spare height */
+@media screen{
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;box-sizing:border-box;margin-top:0;margin-bottom:0}
+body>.topbar,body>.nav{flex-shrink:0}
+body>.panel.act{flex:1 0 auto;width:100%;box-sizing:border-box}
+body>#tab-dashboard.act{display:flex;flex-direction:column}
+#tab-dashboard.act>*{flex-shrink:0}
+#tab-dashboard.act>#dash-graphs-row{flex-grow:1;margin-bottom:0!important}
+}
+</style>
 </body>
 </html>
 
