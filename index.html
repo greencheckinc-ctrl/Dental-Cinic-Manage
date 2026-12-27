@@ -25655,38 +25655,61 @@ body{padding-left:196px}
       if(q('pass').value&&q('key').value) q('go').click();
       else { msg(q('key').value?'Enter the app password, then tap the button below.':'Enter the password and Sync ID, then tap the button below.'); q('pass').focus() }
     }
+    let createNew=false, projects=null;   // projects: this Gmail's Firebase projects, once read
+    async function readProjects(){
+      let all=[], page='';
+      do{ const j=await api(FB+'projects?pageSize=100'+(page?'&pageToken='+encodeURIComponent(page):'')); all=all.concat(j.results||[]); page=j.nextPageToken }while(page);
+      return projects=all;
+    }
+    function showProjects(){
+      q('list').textContent='';
+      if(!projects.length){ q('list').textContent='No Firebase project in this Gmail. Fill in the details below to create one.'; return }
+      projects.forEach(p=>{
+        const b=document.createElement('button'); b.type='button'; b.className='btn bo'; b.dataset.id=p.projectId;
+        b.style.cssText='width:100%;margin-bottom:6px';
+        b.textContent='Use '+(p.displayName||p.projectId)+' ('+p.projectId+')';
+        b.onclick=()=>pick(p,b); q('list').appendChild(b);
+      });
+      const n=document.createElement('button'); n.type='button'; n.id='nfa-new'; n.textContent='Create a new project instead';
+      n.style.cssText='display:block;margin:0 auto 9px;background:none;border:0;padding:4px;font-size:11.5px;text-decoration:underline;color:#5b6b78;cursor:pointer';
+      n.onclick=()=>{ unpick(); createNew=true; msg('A new project will be created. Fill in the details and tap the button below.') };
+      q('list').appendChild(n);
+    }
     q('find').onclick=async()=>{
       msg(''); const email=q('email').value.trim();
       if(!/^\S+@\S+\.\S+$/.test(email)) return msg('Enter your Gmail ID.');
-      q('find').disabled=true; q('list').textContent=''; unpick();
+      q('find').disabled=true; q('list').textContent=''; unpick(); createNew=false; projects=null;
       try{
         await authorise(email);
-        let all=[], page='';
-        do{ const j=await api(FB+'projects?pageSize=100'+(page?'&pageToken='+encodeURIComponent(page):'')); all=all.concat(j.results||[]); page=j.nextPageToken }while(page);
-        if(!all.length) q('list').textContent='No Firebase project in this Gmail. Fill in the details below to create one.';
-        all.forEach(p=>{
-          const b=document.createElement('button'); b.type='button'; b.className='btn bo'; b.dataset.id=p.projectId;
-          b.style.cssText='width:100%;margin-bottom:6px';
-          b.textContent=(p.displayName||p.projectId)+' ('+p.projectId+')';
-          b.onclick=()=>pick(p,b); q('list').appendChild(b);
-        });
+        await readProjects(); showProjects();
+        if(projects.length===1) await pick(projects[0],q('list').querySelector('button[data-id]'));
+        else if(projects.length) msg('Tap the project this clinic already uses.');
       }catch(e){ fail(e) }
       q('find').disabled=false;
     };
-    q('email').addEventListener('input',()=>{ token=''; q('list').textContent=''; unpick() });
-    q('name').addEventListener('input',unpick);
+    q('email').addEventListener('input',()=>{ token=''; projects=null; createNew=false; q('list').textContent=''; unpick() });
     q('go').onclick=async()=>{
       msg('');
       data={email:q('email').value.trim(),pass:q('pass').value,name:q('name').value.trim(),key:cleanKey(q('key').value)};
       if(picked){ data.id=picked.projectId; data.name=picked.displayName||picked.projectId; }
       if(!/^\S+@\S+\.\S+$/.test(data.email)) return msg('Enter your Gmail ID.');
       if(data.pass.length<6||data.pass!==data.pass.trim()) return msg('Use a password of 6 or more characters (no spaces at the start or end).');
-      if(!data.name) return msg('Enter the clinic name.');
-      if(!data.key) return msg('Enter the Sync ID using English letters or numbers.');
       if(location.protocol!=='https:'&&location.hostname!=='localhost') return msg('This setup works only when the app is opened from its GitHub https link.');
-      q('key').value=data.key; q('go').disabled=true; q('log').textContent=''; q('step').style.display='none';
+      q('go').disabled=true; q('log').textContent=''; q('step').style.display='none';
       try{
         if(!token) await authorise(data.email);
+        // an existing project always comes first; a new one only when there is none, or when asked for
+        if(!picked&&!createNew){
+          if(!projects){ await readProjects(); showProjects() }
+          if(projects.length>1){ msg('This Gmail already has projects. Tap the one this clinic uses.'); q('go').disabled=false; return }
+          if(projects.length===1){
+            const p=projects[0]; picked=p; q('list').querySelector('button[data-id]').className='btn bp';
+            data.id=p.projectId; data.name=p.displayName||p.projectId;
+            const k=await knownKey(p.projectId); if(k){ data.key=k }
+          }
+        }
+        if(!data.name||!data.key){ msg(data.name?'Enter the Sync ID using English letters or numbers.':'Enter the clinic name.'); q('go').disabled=false; return }
+        q('key').value=data.key;
         result=await provision(data,step);
         q('link').href='https://console.firebase.google.com/project/'+result.id+'/authentication/providers?authuser='+encodeURIComponent(data.email);
         try{ await account(result.config.apikey,data.email,data.pass); finish() }
