@@ -25619,6 +25619,12 @@ body{padding-left:196px}
       +'<b>One step for you:</b><br>Open the page below → <b>Get started</b> → <b>Email/Password</b> → <b>Enable</b> → <b>Save</b>. Then come back here.'
       +'<a id="nfa-link" class="btn bo" target="_blank" rel="noopener" style="width:100%;margin:8px 0;text-decoration:none">Open page</a>'
       +'<button type="button" id="nfa-next" class="btn bp" style="width:100%">Done, continue</button></div>'
+      +'<div id="nfa-wrong" style="display:none;margin-top:8px;border:1px solid #f1b5ae;background:#fff5f4;border-radius:10px;padding:12px">'
+      +'<b>This email already has a password in this project.</b><br>Enter that old password here:'
+      +'<input id="nfa-pass2" type="password" autocomplete="current-password" style="'+f+'">'
+      +'<label style="display:block;margin:-4px 0 8px;font-size:12px"><input type="checkbox" id="nfa-show"> Show password</label>'
+      +'<button type="button" id="nfa-retry" class="btn bp" style="width:100%">Connect</button>'
+      +'<button type="button" id="nfa-reset" class="btn bo" style="width:100%;margin-top:8px">Forgot password? Email me a reset link</button></div>'
       +'<div id="nfa-msg" style="color:#b42318;margin-top:8px;word-break:break-word"></div>'
       +'<div style="display:flex;justify-content:space-between;margin-top:10px"><button type="button" id="nfa-manual" class="btn bo sm">I have a firebaseConfig</button><button type="button" id="nfa-later" class="btn bo sm">Later</button></div>'
       +'<div style="margin-top:10px;border-top:1px solid #e7eaf1;padding-top:8px;font-size:10.5px;color:#7a8794">The cloud service is provided by Google Firebase. Charges apply as per Firebase policy: to continue after the free limit you need the paid (Blaze) plan, and payment goes directly to Google.  '
@@ -25712,14 +25718,36 @@ body{padding-left:196px}
         q('key').value=data.key;
         result=await provision(data,step);
         q('link').href='https://console.firebase.google.com/project/'+result.id+'/authentication/providers?authuser='+encodeURIComponent(data.email);
-        try{ await account(result.config.apikey,data.email,data.pass); finish() }
-        catch(e){ q('step').style.display='block'; if(!/not turned on yet/.test(e.message)) fail(e) }
+        await signIn()
       }catch(e){ fail(e) }
       q('go').disabled=false;
     };
-    q('next').onclick=async()=>{
-      msg(''); data.pass=q('pass').value;
-      try{ await account(result.config.apikey,data.email,data.pass); finish() }catch(e){ fail(e) }
+    // signs in to the app account and shows the right box for what is still needed
+    async function signIn(){
+      try{ await account(result.config.apikey,data.email,data.pass); q('wrong').style.display='none'; finish() }
+      catch(e){
+        const off=/not turned on yet/.test(e.message), bad=/password is wrong/.test(e.message);
+        q('step').style.display=off?'block':'none';
+        q('wrong').style.display=bad?'block':'none';
+        if(bad){ q('pass2').value=''; q('wrong').scrollIntoView({block:'center'}) }
+        else if(!off) fail(e);
+        else msg(e.message);
+      }
+    }
+    q('next').onclick=()=>{ msg(''); data.pass=q('pass').value; signIn() };
+    q('show').onchange=()=>{ q('pass2').type=q('show').checked?'text':'password' };
+    q('retry').onclick=()=>{
+      msg(''); const v=q('pass2').value;
+      if(v.length<6) return msg('Enter the old password (6 or more characters).');
+      data.pass=v; q('pass').value=v; signIn();
+    };
+    q('reset').onclick=async()=>{
+      msg('');
+      try{
+        const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key='+result.config.apikey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestType:'PASSWORD_RESET',email:data.email})});
+        const j=await r.json(); if(j.error) throw new Error(j.error.message);
+        msg('A reset link was sent to '+data.email+'. Check Inbox and Spam, set a new password, then enter it above and tap Connect.');
+      }catch(e){ fail(e) }
     };
     function finish(){
       CFG.firebase={...DEF_FB,...(CFG.firebase||{}),...result.config,synckey:data.key,email:data.email,password:data.pass};
