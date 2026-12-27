@@ -1,5 +1,5 @@
 /* Offline support. Change VERSION each time you upload a new index.html. */
-const VERSION = 'niva-v32';
+const VERSION = 'niva-v34';
 const SHELL = ['./', './index.html', './manifest.json', './icon192.png', './icon512.png', './maskable512.png'];
 /* Only program files are cached from other sites; database and sync requests are never touched. */
 const LIB_HOSTS = ['www.gstatic.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com'];

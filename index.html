@@ -26,10 +26,10 @@ body{font-family:Arial,sans-serif;background:#f0f4f7;color:#222;font-size:13px}
 .topbar-r{color:var(--pri-text);font-size:13px;text-align:right;line-height:1.6}
 .nav{display:flex;background:#f0f4f7;border-bottom:2px solid #e0e8ee;padding:6px 8px;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
 .nav button{flex:1 0 auto;padding:8px 10px;white-space:nowrap;border:none;background:#fff;font-size:11px;font-weight:700;color:#000;cursor:pointer;border-radius:8px;border:1.5px solid #e0e8ee;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.nav button.act{color:#fff !important;background:var(--pri);border-color:var(--pri);box-shadow:0 2px 8px rgba(13,107,138,.25)}
+.nav button.act{color:#fff !important;background:var(--pri);border-color:var(--pri);box-shadow:0 2px 8px rgba(11,112,97,.25)}
 #nav-dashboard.act{color:#fff !important}
 #nav-settings.act{color:#fff !important}
-.nav button:hover:not(.act){background:#e8f4f8;color:var(--pri);border-color:var(--pri-text);transform:translateY(-1px);box-shadow:0 3px 8px rgba(13,107,138,.12)}
+.nav button:hover:not(.act){background:#e8f4f8;color:var(--pri);border-color:var(--pri-text);transform:translateY(-1px);box-shadow:0 3px 8px rgba(11,112,97,.12)}
 .panel{display:none;padding:16px;max-width:1200px;margin:0 auto}
 .panel.act{display:block}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px}
@@ -43,7 +43,7 @@ body{font-family:Arial,sans-serif;background:#f0f4f7;color:#222;font-size:13px}
 .f{display:flex;flex-direction:column;gap:4px;flex:1;min-width:110px}
 .f label{font-size:11px;color:#666;font-weight:700}
 .f input,.f select,.f textarea{padding:7px 10px;border:1px solid #cdd5dd;border-radius:6px;font-size:12px;background:#fff;color:#222;outline:none;width:100%;font-family:Arial,sans-serif}
-.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--pri);box-shadow:0 0 0 2px rgba(13,107,138,.1)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--pri);box-shadow:0 0 0 2px rgba(11,112,97,.1)}
 .f textarea{min-height:52px;resize:vertical}
 .btn{padding:7px 14px;border-radius:6px;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;box-sizing:border-box}
 /* Grid-child buttons fill cell width automatically */
@@ -55,14 +55,14 @@ body{font-family:Arial,sans-serif;background:#f0f4f7;color:#222;font-size:13px}
 .brec{background:#6a3d8a;color:#fff}.brec:hover{background:#562f72}
 .bora{background:#d35400;color:#fff}.bora:hover{background:#b94600}
 .bwa{background:#25d366;color:#fff}.bwa:hover{background:#1db254}
-.bsms{background:#0066cc;color:#fff}.bsms:hover{background:#0052a3}
+.bsms{background:#0e9581;color:#fff}.bsms:hover{background:#0c7666}
 /* Light/outline button variants for mobile bill cards */
-.bp-lt{background:#e8f4f8;color:var(--pri);border:1px solid var(--pri-text)}.bp-lt:hover{background:#d0eaf4}
+.bp-lt{background:#e8f4f8;color:var(--pri);border:1px solid var(--pri-text)}.bp-lt:hover{background:#d0f4ef}
 .bg-lt{background:#e8f5ee;color:#1b6e35;border:1px solid #a8d5b8}.bg-lt:hover{background:#d0edda}
 .bd-lt{background:#fdf0ef;color:#c0392b;border:1px solid #f0b8b3}.bd-lt:hover{background:#fbe0de}
 .brec-lt{background:#f3eef8;color:#6a3d8a;border:1px solid #c9aee0}.brec-lt:hover{background:#e8dff0}
 .bwa-lt{background:#eafaf1;color:#1a9e4a;border:1px solid #a3dbb8}.bwa-lt:hover{background:#d4f4e2}
-.bsms-lt{background:#e8f0fb;color:#0052a3;border:1px solid #a8c4ee}.bsms-lt:hover{background:#d0e3f7}
+.bsms-lt{background:#e8f0fb;color:#0c7666;border:1px solid #a8eee4}.bsms-lt:hover{background:#d0f7f1}
 .bpur-lt{background:#f3eef8;color:#7b2d8b;border:1px solid #c9aee0}.bpur-lt:hover{background:#e8dff0}
 .sm{padding:4px 9px;font-size:11px}
 table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #e0e8ee}
@@ -156,7 +156,7 @@ tr:hover td{background:#f9fbfc}
 /* VENDOR AUTOCOMPLETE */
 .vendor-ac-wrap{position:relative;flex:1}
 .vendor-ac-wrap input{width:100%}
-.vendor-dropdown{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--pri);border-top:none;border-radius:0 0 8px 8px;z-index:500;max-height:200px;overflow-y:auto;box-shadow:0 6px 20px rgba(13,107,138,.12)}
+.vendor-dropdown{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--pri);border-top:none;border-radius:0 0 8px 8px;z-index:500;max-height:200px;overflow-y:auto;box-shadow:0 6px 20px rgba(11,112,97,.12)}
 .vendor-dropdown .vd-item{padding:8px 12px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f3f5}
 .vendor-dropdown .vd-item:last-child{border-bottom:none}
 .vendor-dropdown .vd-item:hover,.vendor-dropdown .vd-item.active{background:var(--pri-light);color:var(--pri)}
@@ -167,7 +167,7 @@ tr:hover td{background:#f9fbfc}
 
 .dmodal{background:#fff;border-radius:10px;padding:20px;width:94%;max-width:360px;box-shadow:0 8px 40px rgba(0,0,0,.2)}
 /* LOGIN / LOGOUT MODALS */
-.auth-overlay{position:fixed;inset:0;background:rgba(13,107,138,.18);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center}
+.auth-overlay{position:fixed;inset:0;background:rgba(11,112,97,.18);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center}
 .auth-overlay.open{display:flex}
 /* COLLAPSIBLE NOTE BOXES */
 .note-collapsible .note-body{overflow:hidden;transition:max-height .35s ease,opacity .3s ease;max-height:3000px;opacity:1}
@@ -176,11 +176,11 @@ tr:hover td{background:#f9fbfc}
 .note-toggle-arrow{display:inline-block;transition:transform .3s ease;font-size:10px;line-height:1}
 .note-collapsible.collapsed .note-toggle-arrow{transform:rotate(-90deg)}
 .auth-box{background:#fff;border-radius:14px;padding:28px 24px 22px;width:94%;max-width:360px;box-shadow:0 12px 48px rgba(0,0,0,.22);text-align:center}
-.auth-logo{width:54px;height:54px;border-radius:14px;background:var(--pri);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px;color:#fff;box-shadow:0 4px 16px rgba(13,107,138,.3)}
+.auth-logo{width:54px;height:54px;border-radius:14px;background:var(--pri);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px;color:#fff;box-shadow:0 4px 16px rgba(11,112,97,.3)}
 .auth-title{font-size:17px;font-weight:700;color:#222;margin-bottom:3px}
 .auth-sub{font-size:11px;color:#aaa;margin-bottom:18px}
 .auth-inp{width:100%;padding:10px 13px;border:1.5px solid #cdd5dd;border-radius:8px;font-size:13px;font-family:Arial,sans-serif;outline:none;transition:.2s;margin-bottom:10px;text-align:left}
-.auth-inp:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(13,107,138,.1)}
+.auth-inp:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(11,112,97,.1)}
 .auth-err{color:#c0392b;font-size:11px;min-height:16px;margin-bottom:8px;text-align:left}
 .auth-btn{width:100%;padding:11px;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif;transition:.15s}
 .auth-btn.pri{background:var(--pri);color:#fff}.auth-btn.pri:hover{background:var(--pri-dark)}
@@ -209,7 +209,7 @@ tr:hover td{background:#f9fbfc}
 .set-group{margin-bottom:20px}
 .set-group label{display:block;font-size:11px;font-weight:700;color:#666;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
 .set-group input,.set-group select,.set-group textarea{width:100%;padding:8px 11px;border:1px solid #cdd5dd;border-radius:6px;font-size:13px;font-family:Arial,sans-serif;color:#222;background:#fff;outline:none}
-.set-group input:focus,.set-group select:focus,.set-group textarea:focus{border-color:var(--pri);box-shadow:0 0 0 2px rgba(13,107,138,.1)}
+.set-group input:focus,.set-group select:focus,.set-group textarea:focus{border-color:var(--pri);box-shadow:0 0 0 2px rgba(11,112,97,.1)}
 .set-group textarea{min-height:60px;resize:vertical}
 .set-group .hint{font-size:11px;color:#aaa;margin-top:4px}
 .theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
@@ -327,7 +327,7 @@ tr:hover td{background:#f9fbfc}
 }
 
 /* FAB – floating action button for appointments on mobile */
-.mob-fab{display:flex;position:fixed;bottom:24px;right:20px;z-index:900;background:var(--pri);color:#fff;width:54px;height:54px;border-radius:50%;border:none;font-size:22px;box-shadow:0 4px 16px rgba(13,107,138,.4);cursor:pointer;align-items:center;justify-content:center;transition:.2s}
+.mob-fab{display:flex;position:fixed;bottom:24px;right:20px;z-index:900;background:var(--pri);color:#fff;width:54px;height:54px;border-radius:50%;border:none;font-size:22px;box-shadow:0 4px 16px rgba(11,112,97,.4);cursor:pointer;align-items:center;justify-content:center;transition:.2s}
 .mob-fab:active{transform:scale(.92)}
 @media(min-width:769px){
   .mob-fab{display:none}
@@ -933,7 +933,7 @@ function showLockAfterSplash(){
 .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:240px;margin:10px auto 0}
 .pin-key{padding:14px 0;border:1.5px solid #e0e8ee;border-radius:10px;font-size:20px;font-weight:700;color:#222;background:#fff;cursor:pointer;transition:.12s;user-select:none}
 .pin-key:hover{background:var(--pri-light);border-color:var(--pri)}
-.pin-key:active{background:#b2dce8;transform:scale(.95)}
+.pin-key:active{background:#b2e8e0;transform:scale(.95)}
 .pin-key.del{font-size:16px;color:#888}
 .pin-key.wide{grid-column:span 2}
 @media(max-width:480px){#lockscreen > div{padding:28px 18px}.pin-key{padding:12px 0}}
@@ -1008,7 +1008,7 @@ function showLockAfterSplash(){
     <div style="position:relative;width:100%;margin-bottom:0">
       <input class="auth-inp" id="login-user" type="email" name="email" placeholder="Email" autocomplete="username email" onkeydown="if(event.key==='Enter')document.getElementById('login-pass').focus()" oninput="nivaLoginEmailInput()" onfocus="nivaShowSavedEmails()" style="margin-bottom:0;padding-right:36px"/>
       <button onclick="nivaShowSavedEmails()" type="button" title="Saved emails" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:#aaa;padding:2px 4px;line-height:1">▾</button>
-      <div id="niva-email-dropdown" style="display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border:1.5px solid var(--pri,#0d6b8a);border-top:none;border-radius:0 0 8px 8px;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.13);max-height:180px;overflow-y:auto"></div>
+      <div id="niva-email-dropdown" style="display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border:1.5px solid var(--pri,#0b7061);border-top:none;border-radius:0 0 8px 8px;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.13);max-height:180px;overflow-y:auto"></div>
     </div>
     <div style="position:relative;width:100%;margin-top:10px">
       <input class="auth-inp" id="login-pass" type="password" name="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()" style="margin-bottom:0;padding-right:40px"/>
@@ -1243,7 +1243,7 @@ function showLockAfterSplash(){
             <span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--pri);"></span>New Patient
           </div>
           <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#888;">
-            <span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#b2dce8;"></span>Returning Patient
+            <span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#b2e8e0;"></span>Returning Patient
           </div>
           <div id="pg-summary" style="margin-left:auto;font-size:11px;color:#888;font-weight:700;"></div>
         </div>
@@ -1282,7 +1282,7 @@ function showLockAfterSplash(){
     <div class="row">
       <div class="f">
         <label>Additional Detail <span style="font-weight:400;color:#aaa;font-size:10px">(internal only - not shown in print/SMS/WhatsApp)</span></label>
-        <textarea id="nb-adddet" placeholder="e.g. VIP patient, referred by Dr. X, allergy notes, reminder..." style="min-height:44px;resize:vertical;border:1px dashed #b2dce8;background:#f7fbfd"></textarea>
+        <textarea id="nb-adddet" placeholder="e.g. VIP patient, referred by Dr. X, allergy notes, reminder..." style="min-height:44px;resize:vertical;border:1px dashed #b2e8e0;background:#f7fbfd"></textarea>
       </div>
     </div>
     <!-- Line 3: Mobile Number -->
@@ -1322,7 +1322,7 @@ function showLockAfterSplash(){
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#e74c3c;display:inline-block"></span>Caries</span>
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#f39c12;display:inline-block"></span>Filled</span>
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#8e44ad;display:inline-block"></span>Crown/Bridge</span>
-        <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#2c3e50;display:inline-block"></span>Missing</span>
+        <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#2c504b;display:inline-block"></span>Missing</span>
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#27ae60;display:inline-block"></span>RCT Done</span>
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#2980b9;display:inline-block"></span>Implant</span>
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#795548;display:inline-block"></span>Fracture</span>
@@ -1387,56 +1387,56 @@ function showLockAfterSplash(){
         </div>
       </div><!-- end deciduous -->
       <!-- PERMANENT CHART -->
-      <div style="background:#e8f4f8;border:1px solid #b3d4f0;border-radius:8px;padding:10px 10px 8px">
-        <div style="text-align:center;font-size:10px;font-weight:700;color:#1a5a8a;margin-bottom:6px;letter-spacing:.5px">🦷 PERMANENT TEETH -- FDI 1x/2x/3x/4x</div>
+      <div style="background:#e8f4f8;border:1px solid #b3f0e7;border-radius:8px;padding:10px 10px 8px">
+        <div style="text-align:center;font-size:10px;font-weight:700;color:#156e61;margin-bottom:6px;letter-spacing:.5px">🦷 PERMANENT TEETH -- FDI 1x/2x/3x/4x</div>
         <!-- Permanent Upper -->
-        <div style="text-align:center;font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:3px">UPPER (Maxilla)</div>
+        <div style="text-align:center;font-size:9px;font-weight:700;color:#156e61;margin-bottom:3px">UPPER (Maxilla)</div>
         <div style="display:flex;justify-content:center;gap:1px;margin-bottom:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none">
           <div style="display:flex;gap:2px">
-            <div class="fdi-tooth" data-tooth="18" onclick="nbFdiToggle(this)" title="18 - Upper Right 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">18</div></div>
-            <div class="fdi-tooth" data-tooth="17" onclick="nbFdiToggle(this)" title="17 - Upper Right 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">17</div></div>
-            <div class="fdi-tooth" data-tooth="16" onclick="nbFdiToggle(this)" title="16 - Upper Right 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">16</div></div>
-            <div class="fdi-tooth" data-tooth="15" onclick="nbFdiToggle(this)" title="15 - Upper Right 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">15</div></div>
-            <div class="fdi-tooth" data-tooth="14" onclick="nbFdiToggle(this)" title="14 - Upper Right 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">14</div></div>
-            <div class="fdi-tooth" data-tooth="13" onclick="nbFdiToggle(this)" title="13 - Upper Right Canine" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">13</div></div>
-            <div class="fdi-tooth" data-tooth="12" onclick="nbFdiToggle(this)" title="12 - Upper Right Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:18px;height:21px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">12</div></div>
-            <div class="fdi-tooth" data-tooth="11" onclick="nbFdiToggle(this)" title="11 - Upper Right Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">11</div></div>
+            <div class="fdi-tooth" data-tooth="18" onclick="nbFdiToggle(this)" title="18 - Upper Right 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">18</div></div>
+            <div class="fdi-tooth" data-tooth="17" onclick="nbFdiToggle(this)" title="17 - Upper Right 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">17</div></div>
+            <div class="fdi-tooth" data-tooth="16" onclick="nbFdiToggle(this)" title="16 - Upper Right 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">16</div></div>
+            <div class="fdi-tooth" data-tooth="15" onclick="nbFdiToggle(this)" title="15 - Upper Right 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">15</div></div>
+            <div class="fdi-tooth" data-tooth="14" onclick="nbFdiToggle(this)" title="14 - Upper Right 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">14</div></div>
+            <div class="fdi-tooth" data-tooth="13" onclick="nbFdiToggle(this)" title="13 - Upper Right Canine" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">13</div></div>
+            <div class="fdi-tooth" data-tooth="12" onclick="nbFdiToggle(this)" title="12 - Upper Right Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:18px;height:21px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">12</div></div>
+            <div class="fdi-tooth" data-tooth="11" onclick="nbFdiToggle(this)" title="11 - Upper Right Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">11</div></div>
           </div>
-          <div style="width:2px;background:#b3d4f0;border-radius:2px;align-self:stretch;margin:0 3px"></div>
+          <div style="width:2px;background:#b3f0e7;border-radius:2px;align-self:stretch;margin:0 3px"></div>
           <div style="display:flex;gap:2px">
-            <div class="fdi-tooth" data-tooth="21" onclick="nbFdiToggle(this)" title="21 - Upper Left Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">21</div></div>
-            <div class="fdi-tooth" data-tooth="22" onclick="nbFdiToggle(this)" title="22 - Upper Left Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:18px;height:21px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">22</div></div>
-            <div class="fdi-tooth" data-tooth="23" onclick="nbFdiToggle(this)" title="23 - Upper Left Canine" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">23</div></div>
-            <div class="fdi-tooth" data-tooth="24" onclick="nbFdiToggle(this)" title="24 - Upper Left 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">24</div></div>
-            <div class="fdi-tooth" data-tooth="25" onclick="nbFdiToggle(this)" title="25 - Upper Left 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">25</div></div>
-            <div class="fdi-tooth" data-tooth="26" onclick="nbFdiToggle(this)" title="26 - Upper Left 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">26</div></div>
-            <div class="fdi-tooth" data-tooth="27" onclick="nbFdiToggle(this)" title="27 - Upper Left 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">27</div></div>
-            <div class="fdi-tooth" data-tooth="28" onclick="nbFdiToggle(this)" title="28 - Upper Left 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">28</div></div>
+            <div class="fdi-tooth" data-tooth="21" onclick="nbFdiToggle(this)" title="21 - Upper Left Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">21</div></div>
+            <div class="fdi-tooth" data-tooth="22" onclick="nbFdiToggle(this)" title="22 - Upper Left Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:18px;height:21px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">22</div></div>
+            <div class="fdi-tooth" data-tooth="23" onclick="nbFdiToggle(this)" title="23 - Upper Left Canine" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">23</div></div>
+            <div class="fdi-tooth" data-tooth="24" onclick="nbFdiToggle(this)" title="24 - Upper Left 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">24</div></div>
+            <div class="fdi-tooth" data-tooth="25" onclick="nbFdiToggle(this)" title="25 - Upper Left 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">25</div></div>
+            <div class="fdi-tooth" data-tooth="26" onclick="nbFdiToggle(this)" title="26 - Upper Left 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">26</div></div>
+            <div class="fdi-tooth" data-tooth="27" onclick="nbFdiToggle(this)" title="27 - Upper Left 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">27</div></div>
+            <div class="fdi-tooth" data-tooth="28" onclick="nbFdiToggle(this)" title="28 - Upper Left 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">28</div></div>
           </div>
         </div>
         <!-- Permanent Lower -->
-        <div style="text-align:center;font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:3px;margin-top:6px">LOWER (Mandible)</div>
+        <div style="text-align:center;font-size:9px;font-weight:700;color:#156e61;margin-bottom:3px;margin-top:6px">LOWER (Mandible)</div>
         <div style="display:flex;justify-content:center;gap:1px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none">
           <div style="display:flex;gap:2px">
-            <div class="fdi-tooth" data-tooth="48" onclick="nbFdiToggle(this)" title="48 - Lower Right 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">48</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="47" onclick="nbFdiToggle(this)" title="47 - Lower Right 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">47</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="46" onclick="nbFdiToggle(this)" title="46 - Lower Right 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">46</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="45" onclick="nbFdiToggle(this)" title="45 - Lower Right 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">45</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="44" onclick="nbFdiToggle(this)" title="44 - Lower Right 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">44</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="43" onclick="nbFdiToggle(this)" title="43 - Lower Right Canine" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">43</div><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="42" onclick="nbFdiToggle(this)" title="42 - Lower Right Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">42</div><div class="fdi-box" style="width:18px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="41" onclick="nbFdiToggle(this)" title="41 - Lower Right Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">41</div><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="48" onclick="nbFdiToggle(this)" title="48 - Lower Right 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">48</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="47" onclick="nbFdiToggle(this)" title="47 - Lower Right 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">47</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="46" onclick="nbFdiToggle(this)" title="46 - Lower Right 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">46</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="45" onclick="nbFdiToggle(this)" title="45 - Lower Right 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">45</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="44" onclick="nbFdiToggle(this)" title="44 - Lower Right 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">44</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="43" onclick="nbFdiToggle(this)" title="43 - Lower Right Canine" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">43</div><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="42" onclick="nbFdiToggle(this)" title="42 - Lower Right Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">42</div><div class="fdi-box" style="width:18px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="41" onclick="nbFdiToggle(this)" title="41 - Lower Right Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">41</div><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
           </div>
-          <div style="width:2px;background:#b3d4f0;border-radius:2px;align-self:stretch;margin:0 3px"></div>
+          <div style="width:2px;background:#b3f0e7;border-radius:2px;align-self:stretch;margin:0 3px"></div>
           <div style="display:flex;gap:2px">
-            <div class="fdi-tooth" data-tooth="31" onclick="nbFdiToggle(this)" title="31 - Lower Left Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">31</div><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="32" onclick="nbFdiToggle(this)" title="32 - Lower Left Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">32</div><div class="fdi-box" style="width:18px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="33" onclick="nbFdiToggle(this)" title="33 - Lower Left Canine" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">33</div><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="34" onclick="nbFdiToggle(this)" title="34 - Lower Left 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">34</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="35" onclick="nbFdiToggle(this)" title="35 - Lower Left 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">35</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="36" onclick="nbFdiToggle(this)" title="36 - Lower Left 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">36</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="37" onclick="nbFdiToggle(this)" title="37 - Lower Left 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">37</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-            <div class="fdi-tooth" data-tooth="38" onclick="nbFdiToggle(this)" title="38 - Lower Left 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">38</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="31" onclick="nbFdiToggle(this)" title="31 - Lower Left Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">31</div><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="32" onclick="nbFdiToggle(this)" title="32 - Lower Left Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">32</div><div class="fdi-box" style="width:18px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="33" onclick="nbFdiToggle(this)" title="33 - Lower Left Canine" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">33</div><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="34" onclick="nbFdiToggle(this)" title="34 - Lower Left 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">34</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="35" onclick="nbFdiToggle(this)" title="35 - Lower Left 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">35</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="36" onclick="nbFdiToggle(this)" title="36 - Lower Left 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">36</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="37" onclick="nbFdiToggle(this)" title="37 - Lower Left 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">37</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+            <div class="fdi-tooth" data-tooth="38" onclick="nbFdiToggle(this)" title="38 - Lower Left 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">38</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
           </div>
         </div>
       </div><!-- end permanent -->
@@ -1635,7 +1635,7 @@ function showLockAfterSplash(){
       <div class="row">
         <div class="f">
           <label>Additional Detail <span style="font-weight:400;color:#aaa;font-size:10px">(internal only - not sent in WhatsApp/SMS)</span></label>
-          <textarea id="qa-adddet" placeholder="e.g. VIP patient, allergy info, internal reminder..." style="min-height:40px;resize:vertical;border:1px dashed #b2dce8;background:#f7fbfd"></textarea>
+          <textarea id="qa-adddet" placeholder="e.g. VIP patient, allergy info, internal reminder..." style="min-height:40px;resize:vertical;border:1px dashed #b2e8e0;background:#f7fbfd"></textarea>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
@@ -1686,7 +1686,7 @@ function showLockAfterSplash(){
           <input id="rx-patient" placeholder="Search patient name..." autocomplete="off"
             oninput="rxPatientInput(this.value)" onfocus="rxPatientInput(this.value)"
             onblur="setTimeout(closeRxAC,200)" style="font-weight:700;font-size:13px"/>
-          <div id="rx-patient-dropdown" style="display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--pri);border-top:none;border-radius:0 0 8px 8px;z-index:500;max-height:200px;overflow-y:auto;box-shadow:0 6px 20px rgba(13,107,138,.12)"></div>
+          <div id="rx-patient-dropdown" style="display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--pri);border-top:none;border-radius:0 0 8px 8px;z-index:500;max-height:200px;overflow-y:auto;box-shadow:0 6px 20px rgba(11,112,97,.12)"></div>
         </div>
         <div class="f" style="max-width:130px"><label>Age / Gender</label><input id="rx-age" placeholder="28 / M"/></div>
         <div class="f" style="max-width:160px"><label>Mobile</label><input id="rx-phone" placeholder="Mobile no."/></div>
@@ -1714,8 +1714,8 @@ function showLockAfterSplash(){
       </div>
 
       <!-- Medicine Search Bar -->
-      <div id="rx-med-search-bar" style="display:none;margin-bottom:12px;background:#f0f8ff;border:1px solid #b3d9f0;border-radius:8px;padding:12px">
-        <div style="font-size:11px;font-weight:700;color:#1a5276;margin-bottom:8px">&#128269; Search Medicine (Brand / Generic)</div>
+      <div id="rx-med-search-bar" style="display:none;margin-bottom:12px;background:#f0f8ff;border:1px solid #b3f0e7;border-radius:8px;padding:12px">
+        <div style="font-size:11px;font-weight:700;color:#155e53;margin-bottom:8px">&#128269; Search Medicine (Brand / Generic)</div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <input id="rx-search-input" placeholder="Type medicine name e.g. Amoxicillin, Ibuprofen..."
             style="flex:1;min-width:200px;padding:8px 11px;border:1px solid #cdd5dd;border-radius:6px;font-size:13px;background:#fff;color:#222;outline:none"
@@ -1735,10 +1735,10 @@ function showLockAfterSplash(){
             <div style="position:relative;display:flex;gap:6px;align-items:center">
               <div style="flex:1;position:relative">
                 <input id="rx-med-name" placeholder="e.g. Amoxicillin 500mg / Tab Augmentin..." style="font-weight:700;width:100%" oninput="rxMedNameAutosuggest(this.value)" autocomplete="off"/>
-                <div id="rx-med-name-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--pri);border-top:none;border-radius:0 0 8px 8px;z-index:500;max-height:220px;overflow-y:auto;box-shadow:0 6px 20px rgba(13,107,138,.13)"></div>
+                <div id="rx-med-name-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--pri);border-top:none;border-radius:0 0 8px 8px;z-index:500;max-height:220px;overflow-y:auto;box-shadow:0 6px 20px rgba(11,112,97,.13)"></div>
               </div>
               <button class="btn" id="rx-ai-search-btn" onclick="aiSearchMedicine()" title="AI: Search generic name + dose"
-                style="white-space:nowrap;padding:7px 11px;font-size:12px;background:linear-gradient(135deg,#6C3CE3,#3B82F6);color:#fff;border:none;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:5px;flex-shrink:0">
+                style="white-space:nowrap;padding:7px 11px;font-size:12px;background:linear-gradient(135deg,#6C3CE3,#36bea9);color:#fff;border:none;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:5px;flex-shrink:0">
                 🤖 AI Search
               </button>
               <button onclick="openAiKeySettings()" title="AI Provider Settings" style="background:#f0f4f7;border:1px solid #cdd5dd;border-radius:7px;padding:6px 8px;cursor:pointer;font-size:13px;flex-shrink:0">⚙️</button>
@@ -1754,7 +1754,7 @@ function showLockAfterSplash(){
           </div>
         </div>
         <!-- Recommended dose hint -->
-        <div id="rx-med-dose-hint" style="display:none;background:#eaf6ff;border:1px solid #b3d9f0;border-radius:6px;padding:6px 10px;font-size:11px;color:var(--pri-dark);margin-top:4px;align-items:center;gap:8px;flex-wrap:wrap">
+        <div id="rx-med-dose-hint" style="display:none;background:#eaf6ff;border:1px solid #b3f0e7;border-radius:6px;padding:6px 10px;font-size:11px;color:var(--pri-dark);margin-top:4px;align-items:center;gap:8px;flex-wrap:wrap">
           <span style="font-weight:700">💊 Recommended:</span>
           <span id="rx-med-dose-hint-text"></span>
           <button class="btn bp sm" onclick="rxApplyRecommended()" style="margin-left:auto;padding:3px 10px;font-size:11px">Apply</button>
@@ -2430,7 +2430,7 @@ function showLockAfterSplash(){
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#e74c3c;display:inline-block"></span>Caries</span>
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#f39c12;display:inline-block"></span>Filled</span>
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#8e44ad;display:inline-block"></span>Crown/Bridge</span>
-        <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#2c3e50;display:inline-block"></span>Missing</span>
+        <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#2c504b;display:inline-block"></span>Missing</span>
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#27ae60;display:inline-block"></span>RCT Done</span>
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#2980b9;display:inline-block"></span>Implant</span>
         <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#795548;display:inline-block"></span>Fracture</span>
@@ -2579,82 +2579,82 @@ function showLockAfterSplash(){
       </div><!-- end deciduous -->
 
       <!-- == PERMANENT CHART == -->
-      <div style="background:#f0f7ff;border:1px solid #b3d4f0;border-radius:8px;padding:10px 10px 8px">
-        <div style="text-align:center;font-size:10px;font-weight:700;color:#1a5a8a;margin-bottom:6px;letter-spacing:.5px">🦷 PERMANENT TEETH -- FDI 1x/2x/3x/4x</div>
+      <div style="background:#f0f7ff;border:1px solid #b3f0e7;border-radius:8px;padding:10px 10px 8px">
+        <div style="text-align:center;font-size:10px;font-weight:700;color:#156e61;margin-bottom:6px;letter-spacing:.5px">🦷 PERMANENT TEETH -- FDI 1x/2x/3x/4x</div>
 
         <!-- Permanent Upper -->
-        <div style="text-align:center;font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:3px">UPPER (Maxilla)</div>
+        <div style="text-align:center;font-size:9px;font-weight:700;color:#156e61;margin-bottom:3px">UPPER (Maxilla)</div>
         <div style="display:flex;justify-content:center;gap:1px;margin-bottom:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none">
           <!-- Q1: 18->11 -->
           <div style="display:flex;gap:2px">
             <div class="fdi-tooth" data-tooth="18" onclick="pfFdiToggle(this)" title="18 - Upper Right 3rd Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">18</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">18</div>
             </div>
             <div class="fdi-tooth" data-tooth="17" onclick="pfFdiToggle(this)" title="17 - Upper Right 2nd Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">17</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">17</div>
             </div>
             <div class="fdi-tooth" data-tooth="16" onclick="pfFdiToggle(this)" title="16 - Upper Right 1st Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">16</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">16</div>
             </div>
             <div class="fdi-tooth" data-tooth="15" onclick="pfFdiToggle(this)" title="15 - Upper Right 2nd Premolar" style="width:30px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">15</div>
+              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">15</div>
             </div>
             <div class="fdi-tooth" data-tooth="14" onclick="pfFdiToggle(this)" title="14 - Upper Right 1st Premolar" style="width:30px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">14</div>
+              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">14</div>
             </div>
             <div class="fdi-tooth" data-tooth="13" onclick="pfFdiToggle(this)" title="13 - Upper Right Canine" style="width:28px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:24px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">13</div>
+              <div class="fdi-box" style="width:24px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">13</div>
             </div>
             <div class="fdi-tooth" data-tooth="12" onclick="pfFdiToggle(this)" title="12 - Upper Right Lateral Incisor" style="width:26px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:22px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">12</div>
+              <div class="fdi-box" style="width:22px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">12</div>
             </div>
             <div class="fdi-tooth" data-tooth="11" onclick="pfFdiToggle(this)" title="11 - Upper Right Central Incisor" style="width:28px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:24px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">11</div>
+              <div class="fdi-box" style="width:24px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">11</div>
             </div>
           </div>
           <!-- Midline -->
-          <div style="width:2px;background:#b3d4f0;border-radius:2px;align-self:stretch;margin:0 3px"></div>
+          <div style="width:2px;background:#b3f0e7;border-radius:2px;align-self:stretch;margin:0 3px"></div>
           <!-- Q2: 21->28 -->
           <div style="display:flex;gap:2px">
             <div class="fdi-tooth" data-tooth="21" onclick="pfFdiToggle(this)" title="21 - Upper Left Central Incisor" style="width:28px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:24px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">21</div>
+              <div class="fdi-box" style="width:24px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">21</div>
             </div>
             <div class="fdi-tooth" data-tooth="22" onclick="pfFdiToggle(this)" title="22 - Upper Left Lateral Incisor" style="width:26px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:22px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">22</div>
+              <div class="fdi-box" style="width:22px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">22</div>
             </div>
             <div class="fdi-tooth" data-tooth="23" onclick="pfFdiToggle(this)" title="23 - Upper Left Canine" style="width:28px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:24px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">23</div>
+              <div class="fdi-box" style="width:24px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">23</div>
             </div>
             <div class="fdi-tooth" data-tooth="24" onclick="pfFdiToggle(this)" title="24 - Upper Left 1st Premolar" style="width:30px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">24</div>
+              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">24</div>
             </div>
             <div class="fdi-tooth" data-tooth="25" onclick="pfFdiToggle(this)" title="25 - Upper Left 2nd Premolar" style="width:30px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">25</div>
+              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">25</div>
             </div>
             <div class="fdi-tooth" data-tooth="26" onclick="pfFdiToggle(this)" title="26 - Upper Left 1st Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">26</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">26</div>
             </div>
             <div class="fdi-tooth" data-tooth="27" onclick="pfFdiToggle(this)" title="27 - Upper Left 2nd Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">27</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">27</div>
             </div>
             <div class="fdi-tooth" data-tooth="28" onclick="pfFdiToggle(this)" title="28 - Upper Left 3rd Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">28</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">28</div>
             </div>
           </div>
         </div>
@@ -2662,87 +2662,87 @@ function showLockAfterSplash(){
         <!-- R/L label -->
         <div style="display:flex;justify-content:center;margin-bottom:4px">
           <div style="display:flex;width:100%;max-width:600px;justify-content:space-between;padding:0 4px">
-            <span style="font-size:8px;color:#5a8ab0;font-weight:700"><- PT'S RIGHT</span>
-            <span style="font-size:8px;color:#5a8ab0;font-weight:700">PT'S LEFT -></span>
+            <span style="font-size:8px;color:#4b9388;font-weight:700"><- PT'S RIGHT</span>
+            <span style="font-size:8px;color:#4b9388;font-weight:700">PT'S LEFT -></span>
           </div>
         </div>
 
         <!-- Jaw divider -->
-        <div style="height:1px;background:#b3d4f0;margin:2px 0 4px"></div>
+        <div style="height:1px;background:#b3f0e7;margin:2px 0 4px"></div>
 
         <!-- Permanent Lower -->
-        <div style="text-align:center;font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:3px">LOWER (Mandible)</div>
+        <div style="text-align:center;font-size:9px;font-weight:700;color:#156e61;margin-bottom:3px">LOWER (Mandible)</div>
         <div style="display:flex;justify-content:center;gap:1px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none">
           <!-- Q4: 48->41 -->
           <div style="display:flex;gap:2px">
             <div class="fdi-tooth" data-tooth="48" onclick="pfFdiToggle(this)" title="48 - Lower Right 3rd Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">48</div>
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">48</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="47" onclick="pfFdiToggle(this)" title="47 - Lower Right 2nd Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">47</div>
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">47</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="46" onclick="pfFdiToggle(this)" title="46 - Lower Right 1st Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">46</div>
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">46</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="45" onclick="pfFdiToggle(this)" title="45 - Lower Right 2nd Premolar" style="width:30px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">45</div>
-              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">45</div>
+              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="44" onclick="pfFdiToggle(this)" title="44 - Lower Right 1st Premolar" style="width:30px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">44</div>
-              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">44</div>
+              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="43" onclick="pfFdiToggle(this)" title="43 - Lower Right Canine" style="width:28px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">43</div>
-              <div class="fdi-box" style="width:24px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">43</div>
+              <div class="fdi-box" style="width:24px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="42" onclick="pfFdiToggle(this)" title="42 - Lower Right Lateral Incisor" style="width:26px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">42</div>
-              <div class="fdi-box" style="width:22px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">42</div>
+              <div class="fdi-box" style="width:22px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="41" onclick="pfFdiToggle(this)" title="41 - Lower Right Central Incisor" style="width:28px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">41</div>
-              <div class="fdi-box" style="width:24px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">41</div>
+              <div class="fdi-box" style="width:24px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
           </div>
           <!-- Midline -->
-          <div style="width:2px;background:#b3d4f0;border-radius:2px;align-self:stretch;margin:0 3px"></div>
+          <div style="width:2px;background:#b3f0e7;border-radius:2px;align-self:stretch;margin:0 3px"></div>
           <!-- Q3: 31->38 -->
           <div style="display:flex;gap:2px">
             <div class="fdi-tooth" data-tooth="31" onclick="pfFdiToggle(this)" title="31 - Lower Left Central Incisor" style="width:28px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">31</div>
-              <div class="fdi-box" style="width:24px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">31</div>
+              <div class="fdi-box" style="width:24px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="32" onclick="pfFdiToggle(this)" title="32 - Lower Left Lateral Incisor" style="width:26px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">32</div>
-              <div class="fdi-box" style="width:22px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">32</div>
+              <div class="fdi-box" style="width:22px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="33" onclick="pfFdiToggle(this)" title="33 - Lower Left Canine" style="width:28px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">33</div>
-              <div class="fdi-box" style="width:24px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">33</div>
+              <div class="fdi-box" style="width:24px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="34" onclick="pfFdiToggle(this)" title="34 - Lower Left 1st Premolar" style="width:30px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">34</div>
-              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">34</div>
+              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="35" onclick="pfFdiToggle(this)" title="35 - Lower Left 2nd Premolar" style="width:30px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">35</div>
-              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">35</div>
+              <div class="fdi-box" style="width:26px;height:28px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="36" onclick="pfFdiToggle(this)" title="36 - Lower Left 1st Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">36</div>
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">36</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="37" onclick="pfFdiToggle(this)" title="37 - Lower Left 2nd Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">37</div>
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">37</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
             <div class="fdi-tooth" data-tooth="38" onclick="pfFdiToggle(this)" title="38 - Lower Left 3rd Molar" style="width:34px;text-align:center;cursor:pointer">
-              <div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">38</div>
-              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
+              <div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">38</div>
+              <div class="fdi-box" style="width:30px;height:30px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div>
             </div>
           </div>
         </div>
@@ -3242,7 +3242,7 @@ function showLockAfterSplash(){
 
         <!-- AUTO-SAVE FILE PATH -->
         <div class="sec">&#128204; Auto-Save File (Local Storage)</div>
-        <div style="background:#f0f8ff;border:1px solid #b8d8f0;border-radius:8px;padding:14px;margin-bottom:14px">
+        <div style="background:#f0f8ff;border:1px solid #b8f0e8;border-radius:8px;padding:14px;margin-bottom:14px">
           <div style="font-size:13px;font-weight:700;color:var(--pri);margin-bottom:5px">&#128196; Auto-save on Logout</div>
           <div style="font-size:12px;color:#555;margin-bottom:12px">Choose a file on your device. Every time you log out, all data (bills + expenses + settings) will be automatically saved to that file -- overwriting it each time. No duplicate files.</div>
           <div class="dir-box" style="margin-bottom:10px">
@@ -3472,12 +3472,12 @@ function showLockAfterSplash(){
         </div>
 
         <div class="sec" style="margin-top:16px"> Firebase Authentication (Email &amp; Password)</div>
-        <div class="note-collapsible" id="note-fb-auth" style="background:#f0f8ff;border:1px solid #b3d9f0;border-radius:8px;margin-bottom:12px">
+        <div class="note-collapsible" id="note-fb-auth" style="background:#f0f8ff;border:1px solid #b3f0e7;border-radius:8px;margin-bottom:12px">
           <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px">
-            <strong style="font-size:11px;color:#1a5276"> Secure your data</strong>
-            <button class="note-toggle-btn" style="color:#1a5276" onclick="toggleNote('note-fb-auth')"><span class="note-toggle-label">Hide</span> <span class="note-toggle-arrow"></span></button>
+            <strong style="font-size:11px;color:#155e53"> Secure your data</strong>
+            <button class="note-toggle-btn" style="color:#155e53" onclick="toggleNote('note-fb-auth')"><span class="note-toggle-label">Hide</span> <span class="note-toggle-arrow"></span></button>
           </div>
-          <div class="note-body" style="padding:0 12px 10px;font-size:11px;color:#1a5276">
+          <div class="note-body" style="padding:0 12px 10px;font-size:11px;color:#155e53">
             Enable <strong>Email/Password</strong> sign-in in Firebase Console -> Authentication -> Sign-in method. Then enter your clinic's Firebase user credentials below. Data is stored under each user's UID, and Firebase Rules enforce that only the authenticated user can read/write their own data.
           </div>
         </div>
@@ -3538,12 +3538,12 @@ function showLockAfterSplash(){
           <button class="btn bo" style="width:100%" onclick="fbDisconnect()">&#9679; Disconnect</button>
         </div>
 
-        <div class="note-collapsible collapsed" id="note-fb-steps" style="background:#f0f8ff;border:1px solid #b3d9f0;border-radius:8px;margin-bottom:0">
+        <div class="note-collapsible collapsed" id="note-fb-steps" style="background:#f0f8ff;border:1px solid #b3f0e7;border-radius:8px;margin-bottom:0">
           <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px">
-            <strong style="font-size:11px;color:#1a5276"> Step-by-step setup</strong>
-            <button class="note-toggle-btn" style="color:#1a5276" onclick="toggleNote('note-fb-steps')"><span class="note-toggle-label">Show</span> <span class="note-toggle-arrow"></span></button>
+            <strong style="font-size:11px;color:#155e53"> Step-by-step setup</strong>
+            <button class="note-toggle-btn" style="color:#155e53" onclick="toggleNote('note-fb-steps')"><span class="note-toggle-label">Show</span> <span class="note-toggle-arrow"></span></button>
           </div>
-          <div class="note-body" style="padding:0 12px 12px;font-size:11px;color:#1a5276;line-height:1.7">
+          <div class="note-body" style="padding:0 12px 12px;font-size:11px;color:#155e53;line-height:1.7">
           1. Go to <strong>console.firebase.google.com</strong> -> Create project<br>
           2. Build -> Realtime Database -> Create database<br>
           3. <strong>Authentication -> Sign-in method -> Enable Email/Password</strong><br>
@@ -3570,7 +3570,7 @@ function showLockAfterSplash(){
 
         <!-- AUTO WEEKLY FIREBASE BACKUP -->
         <div class="sec" style="margin-top:20px">&#128197; Auto Weekly Firebase Backup</div>
-        <div style="background:#f0f8ff;border:1px solid #b3d9f0;border-radius:10px;padding:16px">
+        <div style="background:#f0f8ff;border:1px solid #b3f0e7;border-radius:10px;padding:16px">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
             <div>
               <div style="font-size:13px;font-weight:700;color:var(--pri)">&#128197; Weekly Auto Backup to Firebase</div>
@@ -3668,7 +3668,7 @@ function showLockAfterSplash(){
         </div>
 
         <!-- SUPABASE AUTH -- recommended secure sign-in -->
-        <div class="set-group" id="sb-auth-block" style="background:#f0f8ff;border:1px solid #b3d9f0;border-radius:8px;padding:12px">
+        <div class="set-group" id="sb-auth-block" style="background:#f0f8ff;border:1px solid #b3f0e7;border-radius:8px;padding:12px">
           <label style="margin-bottom:6px">&#128272; Secure Sign-In (recommended)</label>
           <div class="hint" style="margin-bottom:8px">Create one login per clinic in Supabase Dashboard &#8594; Authentication &#8594; Users, then sign in here. This is required for the Auth-based security policies in the setup SQL below -- without signing in, only the legacy (less secure) scheme applies.</div>
           <div id="sb-auth-status" style="font-size:12px;color:#888;margin-bottom:8px">Not signed in</div>
@@ -3696,7 +3696,7 @@ function showLockAfterSplash(){
         <div id="sb-test-msg" style="font-size:12px;margin-top:10px;display:none"></div>
 
         <!-- REALTIME STATUS -->
-        <div style="margin-top:14px;background:#f0f8ff;border:1px solid #b3d9f0;border-radius:8px;padding:12px;">
+        <div style="margin-top:14px;background:#f0f8ff;border:1px solid #b3f0e7;border-radius:8px;padding:12px;">
           <div style="font-size:12px;font-weight:700;color:var(--pri);margin-bottom:6px"> Real-time Sync Status</div>
           <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#555;margin-bottom:6px">
             <span id="sb-rt-dot" style="width:10px;height:10px;border-radius:50%;background:#ccc;display:inline-block;flex-shrink:0;"></span>
@@ -3710,7 +3710,7 @@ function showLockAfterSplash(){
           <div class="sec" style="margin-bottom:10px">&#128260; Manual Push / Pull</div>
 
           <!-- PUSH -->
-          <div style="background:#f0f8ff;border:1px solid #b3d9f0;border-radius:10px;padding:14px;margin-bottom:10px">
+          <div style="background:#f0f8ff;border:1px solid #b3f0e7;border-radius:10px;padding:14px;margin-bottom:10px">
             <div style="font-size:13px;font-weight:700;color:var(--pri);margin-bottom:4px">&#11014; Push -- Local -> Supabase</div>
             <div style="font-size:11px;color:#666;margin-bottom:10px"> local data Supabase  upload </div>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">
@@ -3752,7 +3752,7 @@ function showLockAfterSplash(){
         <div style="margin-top:20px">
           <div class="sec" style="margin-bottom:10px">&#9881; Settings Backup -- Export / Import</div>
           <div style="font-size:12px;color:#666;margin-bottom:12px">Clinic info, billing options, theme, Firebase &amp; Supabase config -- save everything in one file or restore from backup.</div>
-          <div style="background:#f0f8ff;border:1px solid #b3d9f0;border-radius:10px;padding:14px;margin-bottom:10px">
+          <div style="background:#f0f8ff;border:1px solid #b3f0e7;border-radius:10px;padding:14px;margin-bottom:10px">
             <div style="font-size:13px;font-weight:700;color:var(--pri);margin-bottom:4px">&#11014; Export Settings</div>
             <div style="font-size:11px;color:#666;margin-bottom:10px">Download all your settings as a <b>.json</b> file.</div>
             <button class="btn bp" style="width:100%" onclick="nivaExportSettings()">&#11014; Download Settings Backup</button>
@@ -3820,12 +3820,12 @@ function showLockAfterSplash(){
         </div>
 
         <div class="sec" style="margin-top:4px">Pre-printed stationery options</div>
-        <div class="note-collapsible" id="note-pf-stationery" style="background:#f0f8ff;border:1px solid #b3d9f0;border-radius:8px;margin-bottom:12px">
+        <div class="note-collapsible" id="note-pf-stationery" style="background:#f0f8ff;border:1px solid #b3f0e7;border-radius:8px;margin-bottom:12px">
           <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 14px">
-            <strong style="font-size:12px;color:#1a5276"> Pre-printed stationery tip</strong>
-            <button class="note-toggle-btn" style="color:#1a5276" onclick="toggleNote('note-pf-stationery')"><span class="note-toggle-label">Hide</span> <span class="note-toggle-arrow"></span></button>
+            <strong style="font-size:12px;color:#155e53"> Pre-printed stationery tip</strong>
+            <button class="note-toggle-btn" style="color:#155e53" onclick="toggleNote('note-pf-stationery')"><span class="note-toggle-label">Hide</span> <span class="note-toggle-arrow"></span></button>
           </div>
-          <div class="note-body" style="padding:0 14px 10px;font-size:12px;color:#1a5276">
+          <div class="note-body" style="padding:0 14px 10px;font-size:12px;color:#155e53">
             Use these when printing on stationery that already has your clinic name/logo pre-printed at the top.
           </div>
         </div>
@@ -3908,12 +3908,12 @@ function showLockAfterSplash(){
         </div>
 
         <div class="sec" style="margin-top:4px">Pre-printed Stationery Options</div>
-        <div class="note-collapsible" id="note-rxpf-stationery" style="background:#f0f8ff;border:1px solid #b3d9f0;border-radius:8px;margin-bottom:12px">
+        <div class="note-collapsible" id="note-rxpf-stationery" style="background:#f0f8ff;border:1px solid #b3f0e7;border-radius:8px;margin-bottom:12px">
           <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 14px">
-            <strong style="font-size:12px;color:#1a5276">&#128161; Pre-printed stationery tip</strong>
-            <button class="note-toggle-btn" style="color:#1a5276" onclick="toggleNote('note-rxpf-stationery')"><span class="note-toggle-label">Hide</span> <span class="note-toggle-arrow">&#9660;</span></button>
+            <strong style="font-size:12px;color:#155e53">&#128161; Pre-printed stationery tip</strong>
+            <button class="note-toggle-btn" style="color:#155e53" onclick="toggleNote('note-rxpf-stationery')"><span class="note-toggle-label">Hide</span> <span class="note-toggle-arrow">&#9660;</span></button>
           </div>
-          <div class="note-body" style="padding:0 14px 10px;font-size:12px;color:#1a5276">
+          <div class="note-body" style="padding:0 14px 10px;font-size:12px;color:#155e53">
             Use these when printing on prescription pads that already have your clinic name/logo/letterhead pre-printed at the top. Hide the header and set a top spacing to align content correctly below your pre-printed letterhead.
           </div>
         </div>
@@ -3950,7 +3950,7 @@ function showLockAfterSplash(){
         <div class="set-title">&#128241; Appointment Message Template</div>
         <div class="set-sub">Customize the WhatsApp/SMS message sent when booking appointments. Use the placeholders shown below.</div>
 
-        <div style="background:#f0f8ff;border:1px solid #b3d9f0;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:12px;color:#1a5276">
+        <div style="background:#f0f8ff;border:1px solid #b3f0e7;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:12px;color:#155e53">
           <div style="font-weight:700;margin-bottom:6px">&#128196; Available Placeholders:</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
             <code style="background:var(--pri-light);padding:2px 8px;border-radius:4px;font-size:11px">{patient}</code>
@@ -4002,7 +4002,7 @@ function showLockAfterSplash(){
           <div style="font-weight:700;font-size:13px;color:var(--pri);margin-bottom:4px"> Doctor Reminder Templates</div>
           <div style="font-size:12px;color:#666;margin-bottom:12px">Doctor  appointment reminder WhatsApp/SMS   template.  placeholders  :</div>
 
-          <div style="background:#f0f8ff;border:1px solid #b3d9f0;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#1a5276">
+          <div style="background:#f0f8ff;border:1px solid #b3f0e7;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#155e53">
             <div style="font-weight:700;margin-bottom:6px"> Available Placeholders:</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
               <code style="background:var(--pri-light);padding:2px 8px;border-radius:4px;font-size:11px">{doctor}</code>
@@ -4310,7 +4310,7 @@ function showLockAfterSplash(){
         <div class="set-sub">Add staff emails and assign roles. On login, access is automatically restricted based on their role.</div>
 
         <div style="margin-top:16px">
-          <div style="font-size:12px;color:#888;margin-bottom:14px;line-height:1.6;background:#f0f8ff;border:1px solid #b3d9f0;border-radius:8px;padding:10px 12px">
+          <div style="font-size:12px;color:#888;margin-bottom:14px;line-height:1.6;background:#f0f8ff;border:1px solid #b3f0e7;border-radius:8px;padding:10px 12px">
             <strong>Doctor (Admin)</strong> -- full access to everything.<br>
             <strong>Receptionist</strong> -- only allowed tabs below. Cannot access Cashbook, Expenses, Reports, Settings by default.<br>
             Add staff emails and assign roles. On login, access is automatically restricted.
@@ -4445,10 +4445,10 @@ function showLockAfterSplash(){
           </div>
 
           <!-- Smart Paste Panel -->
-          <div id="smart-paste-panel" style="display:none;background:#f0f8fb;border:1.5px solid #b2dce8;border-radius:9px;padding:14px;margin-bottom:12px">
+          <div id="smart-paste-panel" style="display:none;background:#f0f8fb;border:1.5px solid #b2e8e0;border-radius:9px;padding:14px;margin-bottom:12px">
             <div style="font-size:12px;font-weight:700;color:var(--pri);margin-bottom:6px">&#128203; Smart Paste -- Auto-fill from copied text</div>
             <div style="font-size:11px;color:#555;margin-bottom:9px">Copy your bank detail SMS / message / PDF text, then paste it below. Fields will be filled automatically.</div>
-            <textarea id="smart-paste-input" rows="4" placeholder="Paste bank details here...&#10;&#10;e.g. Account Holder: Dental Clinic Patient Management Clinic&#10;Bank: HDFC Bank | A/C: 00001234567890 | IFSC: HDFC0001234&#10;Branch: Naranpura, Ahmedabad | Type: Current" style="width:100%;padding:8px 10px;border:1.5px solid #b2dce8;border-radius:7px;font-size:12px;font-family:Arial,sans-serif;background:#fff;color:#222;outline:none;resize:vertical;line-height:1.6"></textarea>
+            <textarea id="smart-paste-input" rows="4" placeholder="Paste bank details here...&#10;&#10;e.g. Account Holder: Dental Clinic Patient Management Clinic&#10;Bank: HDFC Bank | A/C: 00001234567890 | IFSC: HDFC0001234&#10;Branch: Naranpura, Ahmedabad | Type: Current" style="width:100%;padding:8px 10px;border:1.5px solid #b2e8e0;border-radius:7px;font-size:12px;font-family:Arial,sans-serif;background:#fff;color:#222;outline:none;resize:vertical;line-height:1.6"></textarea>
             <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center">
               <button class="btn bp" onclick="runSmartParse()" style="font-size:12px;padding:6px 14px">&#10003; Parse &amp; Fill Fields</button>
               <button class="btn bo" onclick="closeSmartPaste()" style="font-size:12px;padding:6px 12px">Cancel</button>
@@ -4524,7 +4524,7 @@ function showLockAfterSplash(){
         <div class="set-title"> Doctors</div>
         <div class="set-sub">Save doctor names and mobile numbers. When an appointment is set, you can send WhatsApp / SMS reminders directly to the doctor.</div>
         <div id="doctor-list-wrap" style="margin-bottom:16px"></div>
-        <div style="background:#f8fafc;border:1.5px dashed #b2dce8;border-radius:10px;padding:16px;margin-bottom:16px">
+        <div style="background:#f8fafc;border:1.5px dashed #b2e8e0;border-radius:10px;padding:16px;margin-bottom:16px">
           <div class="sec" style="margin-bottom:12px"> Add / Edit Doctor</div>
           <div class="row">
             <div class="f"><label>Doctor Name *</label><input id="dr-add-name" placeholder="e.g. Dr. Rakesh N Patel"/></div>
@@ -4613,7 +4613,7 @@ function showLockAfterSplash(){
         </div>
 
         <!-- UPI ID copy -->
-        <div id="ppm-upiid-bar" style="display:none;background:#f0f8fb;border:1px solid #b2dce8;border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px">
+        <div id="ppm-upiid-bar" style="display:none;background:#f0f8fb;border:1px solid #b2e8e0;border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px">
           <div>
             <div style="font-size:10px;color:#888;font-weight:700;text-transform:uppercase">UPI ID</div>
             <div id="ppm-upiid-text" style="font-size:13px;font-weight:700;color:var(--pri)"></div>
@@ -4710,7 +4710,7 @@ function showLockAfterSplash(){
       <div class="row">
         <div class="f">
           <label>Additional Detail <span style="font-weight:400;color:#aaa;font-size:10px">(internal only - print/SMS/WhatsApp   )</span></label>
-          <textarea id="eb-adddet" style="min-height:44px;resize:vertical;border:1px dashed #b2dce8;background:#f7fbfd" placeholder="Internal notes only..."></textarea>
+          <textarea id="eb-adddet" style="min-height:44px;resize:vertical;border:1px dashed #b2e8e0;background:#f7fbfd" placeholder="Internal notes only..."></textarea>
         </div>
       </div>
     </div>
@@ -4728,7 +4728,7 @@ function showLockAfterSplash(){
           <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#e74c3c;display:inline-block"></span>Caries</span>
           <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#f39c12;display:inline-block"></span>Filled</span>
           <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#8e44ad;display:inline-block"></span>Crown/Bridge</span>
-          <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#2c3e50;display:inline-block"></span>Missing</span>
+          <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#2c504b;display:inline-block"></span>Missing</span>
           <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#27ae60;display:inline-block"></span>RCT Done</span>
           <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#2980b9;display:inline-block"></span>Implant</span>
           <span style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:12px;border-radius:2px;background:#795548;display:inline-block"></span>Fracture</span>
@@ -4791,54 +4791,54 @@ function showLockAfterSplash(){
           </div>
         </div><!-- end deciduous -->
         <!-- PERMANENT TEETH CHART -->
-        <div style="background:#eaf4ff;border:1px solid #b3d4f0;border-radius:8px;padding:10px 10px 8px">
-          <div style="text-align:center;font-size:10px;font-weight:700;color:#1a5a8a;margin-bottom:6px;letter-spacing:.5px"> PERMANENT TEETH -- FDI 1x/2x/3x/4x</div>
-          <div style="text-align:center;font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:3px">UPPER (Maxilla)</div>
+        <div style="background:#eaf4ff;border:1px solid #b3f0e7;border-radius:8px;padding:10px 10px 8px">
+          <div style="text-align:center;font-size:10px;font-weight:700;color:#156e61;margin-bottom:6px;letter-spacing:.5px"> PERMANENT TEETH -- FDI 1x/2x/3x/4x</div>
+          <div style="text-align:center;font-size:9px;font-weight:700;color:#156e61;margin-bottom:3px">UPPER (Maxilla)</div>
           <div style="display:flex;justify-content:center;gap:1px;margin-bottom:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none">
             <div style="display:flex;gap:2px">
-              <div class="fdi-tooth" data-tooth="18" onclick="ebFdiToggle(this)" title="18 - Upper Right 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">18</div></div>
-              <div class="fdi-tooth" data-tooth="17" onclick="ebFdiToggle(this)" title="17 - Upper Right 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">17</div></div>
-              <div class="fdi-tooth" data-tooth="16" onclick="ebFdiToggle(this)" title="16 - Upper Right 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">16</div></div>
-              <div class="fdi-tooth" data-tooth="15" onclick="ebFdiToggle(this)" title="15 - Upper Right 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">15</div></div>
-              <div class="fdi-tooth" data-tooth="14" onclick="ebFdiToggle(this)" title="14 - Upper Right 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">14</div></div>
-              <div class="fdi-tooth" data-tooth="13" onclick="ebFdiToggle(this)" title="13 - Upper Right Canine" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">13</div></div>
-              <div class="fdi-tooth" data-tooth="12" onclick="ebFdiToggle(this)" title="12 - Upper Right Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:18px;height:21px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">12</div></div>
-              <div class="fdi-tooth" data-tooth="11" onclick="ebFdiToggle(this)" title="11 - Upper Right Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">11</div></div>
+              <div class="fdi-tooth" data-tooth="18" onclick="ebFdiToggle(this)" title="18 - Upper Right 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">18</div></div>
+              <div class="fdi-tooth" data-tooth="17" onclick="ebFdiToggle(this)" title="17 - Upper Right 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">17</div></div>
+              <div class="fdi-tooth" data-tooth="16" onclick="ebFdiToggle(this)" title="16 - Upper Right 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">16</div></div>
+              <div class="fdi-tooth" data-tooth="15" onclick="ebFdiToggle(this)" title="15 - Upper Right 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">15</div></div>
+              <div class="fdi-tooth" data-tooth="14" onclick="ebFdiToggle(this)" title="14 - Upper Right 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">14</div></div>
+              <div class="fdi-tooth" data-tooth="13" onclick="ebFdiToggle(this)" title="13 - Upper Right Canine" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">13</div></div>
+              <div class="fdi-tooth" data-tooth="12" onclick="ebFdiToggle(this)" title="12 - Upper Right Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:18px;height:21px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">12</div></div>
+              <div class="fdi-tooth" data-tooth="11" onclick="ebFdiToggle(this)" title="11 - Upper Right Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">11</div></div>
             </div>
-            <div style="width:2px;background:#b3d4f0;border-radius:2px;align-self:stretch;margin:0 3px"></div>
+            <div style="width:2px;background:#b3f0e7;border-radius:2px;align-self:stretch;margin:0 3px"></div>
             <div style="display:flex;gap:2px">
-              <div class="fdi-tooth" data-tooth="21" onclick="ebFdiToggle(this)" title="21 - Upper Left Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">21</div></div>
-              <div class="fdi-tooth" data-tooth="22" onclick="ebFdiToggle(this)" title="22 - Upper Left Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:18px;height:21px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">22</div></div>
-              <div class="fdi-tooth" data-tooth="23" onclick="ebFdiToggle(this)" title="23 - Upper Left Canine" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">23</div></div>
-              <div class="fdi-tooth" data-tooth="24" onclick="ebFdiToggle(this)" title="24 - Upper Left 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">24</div></div>
-              <div class="fdi-tooth" data-tooth="25" onclick="ebFdiToggle(this)" title="25 - Upper Left 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">25</div></div>
-              <div class="fdi-tooth" data-tooth="26" onclick="ebFdiToggle(this)" title="26 - Upper Left 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">26</div></div>
-              <div class="fdi-tooth" data-tooth="27" onclick="ebFdiToggle(this)" title="27 - Upper Left 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">27</div></div>
-              <div class="fdi-tooth" data-tooth="28" onclick="ebFdiToggle(this)" title="28 - Upper Left 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-top:2px">28</div></div>
+              <div class="fdi-tooth" data-tooth="21" onclick="ebFdiToggle(this)" title="21 - Upper Left Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">21</div></div>
+              <div class="fdi-tooth" data-tooth="22" onclick="ebFdiToggle(this)" title="22 - Upper Left Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:18px;height:21px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">22</div></div>
+              <div class="fdi-tooth" data-tooth="23" onclick="ebFdiToggle(this)" title="23 - Upper Left Canine" style="width:22px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">23</div></div>
+              <div class="fdi-tooth" data-tooth="24" onclick="ebFdiToggle(this)" title="24 - Upper Left 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">24</div></div>
+              <div class="fdi-tooth" data-tooth="25" onclick="ebFdiToggle(this)" title="25 - Upper Left 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">25</div></div>
+              <div class="fdi-tooth" data-tooth="26" onclick="ebFdiToggle(this)" title="26 - Upper Left 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">26</div></div>
+              <div class="fdi-tooth" data-tooth="27" onclick="ebFdiToggle(this)" title="27 - Upper Left 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">27</div></div>
+              <div class="fdi-tooth" data-tooth="28" onclick="ebFdiToggle(this)" title="28 - Upper Left 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div><div style="font-size:9px;font-weight:700;color:#156e61;margin-top:2px">28</div></div>
             </div>
           </div>
-          <div style="text-align:center;font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:3px;margin-top:6px">LOWER (Mandible)</div>
+          <div style="text-align:center;font-size:9px;font-weight:700;color:#156e61;margin-bottom:3px;margin-top:6px">LOWER (Mandible)</div>
           <div style="display:flex;justify-content:center;gap:1px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none">
             <div style="display:flex;gap:2px">
-              <div class="fdi-tooth" data-tooth="48" onclick="ebFdiToggle(this)" title="48 - Lower Right 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">48</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="47" onclick="ebFdiToggle(this)" title="47 - Lower Right 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">47</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="46" onclick="ebFdiToggle(this)" title="46 - Lower Right 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">46</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="45" onclick="ebFdiToggle(this)" title="45 - Lower Right 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">45</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="44" onclick="ebFdiToggle(this)" title="44 - Lower Right 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">44</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="43" onclick="ebFdiToggle(this)" title="43 - Lower Right Canine" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">43</div><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="42" onclick="ebFdiToggle(this)" title="42 - Lower Right Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">42</div><div class="fdi-box" style="width:18px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="41" onclick="ebFdiToggle(this)" title="41 - Lower Right Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">41</div><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="48" onclick="ebFdiToggle(this)" title="48 - Lower Right 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">48</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="47" onclick="ebFdiToggle(this)" title="47 - Lower Right 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">47</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="46" onclick="ebFdiToggle(this)" title="46 - Lower Right 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">46</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="45" onclick="ebFdiToggle(this)" title="45 - Lower Right 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">45</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="44" onclick="ebFdiToggle(this)" title="44 - Lower Right 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">44</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="43" onclick="ebFdiToggle(this)" title="43 - Lower Right Canine" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">43</div><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="42" onclick="ebFdiToggle(this)" title="42 - Lower Right Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">42</div><div class="fdi-box" style="width:18px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="41" onclick="ebFdiToggle(this)" title="41 - Lower Right Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">41</div><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
             </div>
-            <div style="width:2px;background:#b3d4f0;border-radius:2px;align-self:stretch;margin:0 3px"></div>
+            <div style="width:2px;background:#b3f0e7;border-radius:2px;align-self:stretch;margin:0 3px"></div>
             <div style="display:flex;gap:2px">
-              <div class="fdi-tooth" data-tooth="31" onclick="ebFdiToggle(this)" title="31 - Lower Left Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">31</div><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="32" onclick="ebFdiToggle(this)" title="32 - Lower Left Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">32</div><div class="fdi-box" style="width:18px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="33" onclick="ebFdiToggle(this)" title="33 - Lower Left Canine" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">33</div><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="34" onclick="ebFdiToggle(this)" title="34 - Lower Left 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">34</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="35" onclick="ebFdiToggle(this)" title="35 - Lower Left 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">35</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="36" onclick="ebFdiToggle(this)" title="36 - Lower Left 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">36</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="37" onclick="ebFdiToggle(this)" title="37 - Lower Left 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">37</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
-              <div class="fdi-tooth" data-tooth="38" onclick="ebFdiToggle(this)" title="38 - Lower Left 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#1a5a8a;margin-bottom:2px">38</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3d4f0;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="31" onclick="ebFdiToggle(this)" title="31 - Lower Left Central Incisor" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">31</div><div class="fdi-box" style="width:20px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="32" onclick="ebFdiToggle(this)" title="32 - Lower Left Lateral Incisor" style="width:21px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">32</div><div class="fdi-box" style="width:18px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="33" onclick="ebFdiToggle(this)" title="33 - Lower Left Canine" style="width:22px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">33</div><div class="fdi-box" style="width:20px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="34" onclick="ebFdiToggle(this)" title="34 - Lower Left 1st Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">34</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="35" onclick="ebFdiToggle(this)" title="35 - Lower Left 2nd Premolar" style="width:24px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">35</div><div class="fdi-box" style="width:21px;height:22px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="36" onclick="ebFdiToggle(this)" title="36 - Lower Left 1st Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">36</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="37" onclick="ebFdiToggle(this)" title="37 - Lower Left 2nd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">37</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
+              <div class="fdi-tooth" data-tooth="38" onclick="ebFdiToggle(this)" title="38 - Lower Left 3rd Molar" style="width:27px;text-align:center;cursor:pointer"><div style="font-size:9px;font-weight:700;color:#156e61;margin-bottom:2px">38</div><div class="fdi-box" style="width:24px;height:24px;border:2px solid #b3f0e7;border-radius:5px;margin:0 auto;background:#fff;transition:.2s"></div></div>
             </div>
           </div>
         </div><!-- end permanent -->
@@ -5027,7 +5027,7 @@ function showLockAfterSplash(){
       <button class="btn bsms" onclick="sendViaWebWA()">&#128242; Open WhatsApp Web</button>
       <button class="btn bwa" onclick="sendViaAppWA()">&#128242; Open WhatsApp App</button>
     </div>
-    <div style="margin-top:10px;padding:8px 12px;background:#f0f8ff;border:1px solid #b3d9f0;border-radius:6px;font-size:11px;color:#1a5276">
+    <div style="margin-top:10px;padding:8px 12px;background:#f0f8ff;border:1px solid #b3f0e7;border-radius:6px;font-size:11px;color:#155e53">
       <strong>Note:</strong> WhatsApp Web opens in a new tab for desktop. WhatsApp App opens on mobile. The patient's number must be saved in your WhatsApp contacts for direct message.
     </div>
   </div>
@@ -5089,7 +5089,7 @@ function showLockAfterSplash(){
         </div>
       </div>
       <div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap">
-        <div style="flex:1;min-width:90px;background:#fff;border-radius:6px;padding:7px 10px;border:1px solid #c5e0ea">
+        <div style="flex:1;min-width:90px;background:#fff;border-radius:6px;padding:7px 10px;border:1px solid #c5eae4">
           <div style="font-size:10px;color:#888;font-weight:700;text-transform:uppercase">Already Paid</div>
           <div id="pm-paid-so-far" style="font-weight:700;font-size:15px;color:#1b6e35"></div>
         </div>
@@ -5219,7 +5219,7 @@ function showLockAfterSplash(){
     <div class="row">
       <div class="f">
         <label>Additional Detail <span style="font-weight:400;color:#aaa;font-size:10px">(internal only - WhatsApp/SMS/Print   )</span></label>
-        <textarea id="appt-adddet" placeholder="e.g. VIP patient, allergy info, internal reminder..." style="min-height:40px;resize:vertical;border:1px dashed #b2dce8;background:#f7fbfd"></textarea>
+        <textarea id="appt-adddet" placeholder="e.g. VIP patient, allergy info, internal reminder..." style="min-height:40px;resize:vertical;border:1px dashed #b2e8e0;background:#f7fbfd"></textarea>
       </div>
     </div>
     <div style="margin-bottom:12px">
@@ -5240,7 +5240,7 @@ function showLockAfterSplash(){
       <button class="btn bo" onclick="closeM('appt-modal')">Cancel</button>
       <button class="btn bg sm" onclick="saveApptOnly()">&#128190; Save Only</button>
       <button class="btn bsms" onclick="sendApptSMS()">&#128172; Send SMS</button>
-      <button class="btn" style="background:#0066cc;color:#fff" onclick="sendApptWhatsAppWeb()">&#128242; WhatsApp Web</button>
+      <button class="btn" style="background:#0e9581;color:#fff" onclick="sendApptWhatsAppWeb()">&#128242; WhatsApp Web</button>
       <button class="btn bwa" onclick="sendApptWhatsAppApp()">&#128242; WhatsApp App</button>
     </div>
     <div id="appt-doctor-reminder-wrap" style="display:none;margin-top:10px;padding:10px 12px;background:#f0f8f0;border:1px solid #a8d5b8;border-radius:8px">
@@ -5251,7 +5251,7 @@ function showLockAfterSplash(){
         <button class="btn bsms sm" onclick="sendDoctorReminderSMS()">&#128172; SMS Doctor</button>
       </div>
     </div>
-    <div style="margin-top:10px;padding:8px 12px;background:#f0f8ff;border:1px solid #b3d9f0;border-radius:6px;font-size:11px;color:#1a5276">
+    <div style="margin-top:10px;padding:8px 12px;background:#f0f8ff;border:1px solid #b3f0e7;border-radius:6px;font-size:11px;color:#155e53">
       <strong>Tip:</strong> Edit the message above before sending. WhatsApp Web works on desktop, WhatsApp App on mobile.
     </div>
   </div>
@@ -5308,7 +5308,7 @@ function showLockAfterSplash(){
         <button class="btn bo sm" onclick="toggleFollowUpTmplEditor()" style="font-size:10px;padding:3px 8px"> Edit Template</button>
       </div>
       <!-- Template Editor (hidden by default) -->
-      <div id="fu-tmpl-editor" style="display:none;background:#f8fafc;border:1px solid #b2dce8;border-radius:8px;padding:12px;margin-bottom:8px">
+      <div id="fu-tmpl-editor" style="display:none;background:#f8fafc;border:1px solid #b2e8e0;border-radius:8px;padding:12px;margin-bottom:8px">
         <div style="font-size:11px;color:#555;margin-bottom:6px;line-height:1.6">
           <strong>Variables:</strong> <code>{patient}</code> <code>{clinic}</code> <code>{date}</code> <code>{time}</code> <code>{doctor}</code> <code>{purpose}</code> <code>{phone}</code> <code>{address}</code>
         </div>
@@ -5332,10 +5332,10 @@ function showLockAfterSplash(){
       <button class="btn bo" onclick="closeM('followup-modal')">Cancel</button>
       <button class="btn bg sm" onclick="saveFollowUpOnly()"> Save Only</button>
       <button class="btn bsms" onclick="sendFollowUpSMS()"> Send SMS</button>
-      <button class="btn" style="background:#0066cc;color:#fff" onclick="sendFollowUpWAWeb()"> WA Web</button>
+      <button class="btn" style="background:#0e9581;color:#fff" onclick="sendFollowUpWAWeb()"> WA Web</button>
       <button class="btn bwa" onclick="sendFollowUpWAApp()"> WA App</button>
     </div>
-    <div style="margin-top:10px;padding:8px 12px;background:#f0f8ff;border:1px solid #b3d9f0;border-radius:6px;font-size:11px;color:#1a5276">
+    <div style="margin-top:10px;padding:8px 12px;background:#f0f8ff;border:1px solid #b3f0e7;border-radius:6px;font-size:11px;color:#155e53">
       <strong>Tip:</strong> Edit the message above before sending. WA Web works on desktop, WA App on mobile.
     </div>
   </div>
@@ -5483,7 +5483,7 @@ try{
 // Also try IDB for logo (IDB load happens async in _nivaIdbReady above)
 
 //  APPLY THEME 
-function hexToRgb(hex){if(!hex||typeof hex!=='string')hex='#0d6b8a';const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return{r,g,b};}
+function hexToRgb(hex){if(!hex||typeof hex!=='string')hex='#0b7061';const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return{r,g,b};}
 function darken(hex,amt){const c=hexToRgb(hex);return '#'+[c.r,c.g,c.b].map(v=>Math.max(0,Math.min(255,v-amt)).toString(16).padStart(2,'0')).join('');}
 function lighten(hex,mix){const c=hexToRgb(hex);return '#'+[c.r,c.g,c.b].map(v=>Math.round(v+(255-v)*mix).toString(16).padStart(2,'0')).join('');}
 function applyTheme(color){
@@ -5672,7 +5672,7 @@ function updateTopbar(){
   window.refreshAffirmation=function(){
     try{ localStorage.removeItem('niva_zen_'+new Date().toDateString()); }catch(e){}
     window.fetchAndSetAffirm();
-    var msg=document.getElementById('affirm-saved'); if(msg){ msg.textContent=' Refreshed!'; msg.style.color='#1a7fcf'; setTimeout(function(){ msg.textContent=''; },2000); }
+    var msg=document.getElementById('affirm-saved'); if(msg){ msg.textContent=' Refreshed!'; msg.style.color='#15a690'; setTimeout(function(){ msg.textContent=''; },2000); }
   };
   window.addCustomAffirm=function(){
     var inp=document.getElementById('affirm-custom-inp'); if(!inp||!inp.value.trim()) return;
@@ -6961,9 +6961,9 @@ function buildBill(b, forPrint){
       var showBank=_ptB.showbank===true;
       var out='';
       if((showQr&&qrImg)||(showBank&&bk.acNum)){
-        out+='<div style="margin-top:10px;padding:10px 12px;background:#f8fcff;border:1px solid #b2dce8;border-radius:7px;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">';
-        if(showQr&&qrImg){out+='<div style="text-align:center;flex-shrink:0"><img src="'+qrImg+'" style="width:72px;height:72px;object-fit:contain;border-radius:5px;border:1px solid #cde;display:block"/><div style="font-size:9px;color:var(--pri);font-weight:700;margin-top:3px">Scan to Pay</div>'+(bk.upiId?'<div style="font-size:8px;color:#555">'+bk.upiId+'</div>':'')+'</div>';}
-        if(showBank&&bk.acNum){out+='<div style="flex:1;min-width:130px'+(showQr&&qrImg?';border-left:1px solid #cde;padding-left:10px':'')+'">'+'<div style="font-size:10px;font-weight:700;color:var(--pri);margin-bottom:4px">🏛 Bank Transfer (NEFT / IMPS)</div>'+(bk.acName?'<div style="font-size:10px;margin-bottom:2px"><span style="color:#888">Holder:</span> <strong>'+bk.acName+'</strong></div>':'')+(bk.bankName?'<div style="font-size:10px;margin-bottom:2px"><span style="color:#888">Bank:</span> <strong>'+bk.bankName+(bk.acType?' ('+bk.acType+')':'')+'</strong></div>':'')+(bk.acNum?'<div style="font-size:11px;font-weight:700;letter-spacing:.5px;margin-bottom:2px"><span style="font-weight:400;color:#888;font-size:10px">A/C No:</span> '+bk.acNum+'</div>':'')+(bk.ifsc?'<div style="font-size:10px;margin-bottom:2px"><span style="color:#888">IFSC:</span> <strong>'+bk.ifsc+'</strong></div>':'')+(bk.branch?'<div style="font-size:10px"><span style="color:#888">Branch:</span> '+bk.branch+'</div>':'')+'</div>';}
+        out+='<div style="margin-top:10px;padding:10px 12px;background:#f8fcff;border:1px solid #b2e8e0;border-radius:7px;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">';
+        if(showQr&&qrImg){out+='<div style="text-align:center;flex-shrink:0"><img src="'+qrImg+'" style="width:72px;height:72px;object-fit:contain;border-radius:5px;border:1px solid #cceee9;display:block"/><div style="font-size:9px;color:var(--pri);font-weight:700;margin-top:3px">Scan to Pay</div>'+(bk.upiId?'<div style="font-size:8px;color:#555">'+bk.upiId+'</div>':'')+'</div>';}
+        if(showBank&&bk.acNum){out+='<div style="flex:1;min-width:130px'+(showQr&&qrImg?';border-left:1px solid #cceee9;padding-left:10px':'')+'">'+'<div style="font-size:10px;font-weight:700;color:var(--pri);margin-bottom:4px">🏛 Bank Transfer (NEFT / IMPS)</div>'+(bk.acName?'<div style="font-size:10px;margin-bottom:2px"><span style="color:#888">Holder:</span> <strong>'+bk.acName+'</strong></div>':'')+(bk.bankName?'<div style="font-size:10px;margin-bottom:2px"><span style="color:#888">Bank:</span> <strong>'+bk.bankName+(bk.acType?' ('+bk.acType+')':'')+'</strong></div>':'')+(bk.acNum?'<div style="font-size:11px;font-weight:700;letter-spacing:.5px;margin-bottom:2px"><span style="font-weight:400;color:#888;font-size:10px">A/C No:</span> '+bk.acNum+'</div>':'')+(bk.ifsc?'<div style="font-size:10px;margin-bottom:2px"><span style="color:#888">IFSC:</span> <strong>'+bk.ifsc+'</strong></div>':'')+(bk.branch?'<div style="font-size:10px"><span style="color:#888">Branch:</span> '+bk.branch+'</div>':'')+'</div>';}
         out+='</div>';
       }
       return out;
@@ -7702,9 +7702,9 @@ table.items tfoot td{padding:6px 8px;font-size:${fs-1}pt}
     var showBank=_ptB.showbank===true;
     var out='';
     if((showQr&&qrImg)||(showBank&&bk.acNum)){
-      out+='<div style="margin-top:14px;padding:12px 16px;background:#f8fcff;border:1px solid #b2dce8;border-radius:8px;display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap">';
-      if(showQr&&qrImg){out+='<div style="text-align:center;flex-shrink:0"><img src="'+qrImg+'" style="width:88px;height:88px;object-fit:contain;border-radius:6px;border:1px solid #cde;display:block"/><div style="font-size:'+(fs-2)+'pt;color:var(--pri);font-weight:700;margin-top:4px">&#128242; Scan to Pay</div>'+(bk.upiId?'<div style="font-size:'+(fs-2)+'pt;color:#555">'+bk.upiId+'</div>':'')+'</div>';}
-      if(showBank&&bk.acNum){out+='<div style="flex:1;min-width:150px'+(showQr&&qrImg?';border-left:1px solid #cde;padding-left:16px':'')+'">'+'<div style="font-size:'+(fs-1)+'pt;font-weight:700;color:var(--pri);margin-bottom:6px">&#127963; Bank Transfer (NEFT / IMPS / RTGS)</div>'+(bk.acName?'<div style="font-size:'+(fs-1)+'pt;margin-bottom:3px"><span style="color:#888">A/C Holder:</span> <strong>'+bk.acName+'</strong></div>':'')+(bk.bankName?'<div style="font-size:'+(fs-1)+'pt;margin-bottom:3px"><span style="color:#888">Bank:</span> <strong>'+bk.bankName+(bk.acType?' ('+bk.acType+')':'')+'</strong></div>':'')+(bk.acNum?'<div style="font-size:'+fs+'pt;font-weight:700;letter-spacing:1px;margin-bottom:3px"><span style="font-weight:400;color:#888;font-size:'+(fs-1)+'pt">A/C No:</span> '+bk.acNum+'</div>':'')+(bk.ifsc?'<div style="font-size:'+(fs-1)+'pt;margin-bottom:2px"><span style="color:#888">IFSC:</span> <strong>'+bk.ifsc+'</strong></div>':'')+(bk.branch?'<div style="font-size:'+(fs-1)+'pt"><span style="color:#888">Branch:</span> '+bk.branch+'</div>':'')+'</div>';}
+      out+='<div style="margin-top:14px;padding:12px 16px;background:#f8fcff;border:1px solid #b2e8e0;border-radius:8px;display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap">';
+      if(showQr&&qrImg){out+='<div style="text-align:center;flex-shrink:0"><img src="'+qrImg+'" style="width:88px;height:88px;object-fit:contain;border-radius:6px;border:1px solid #cceee9;display:block"/><div style="font-size:'+(fs-2)+'pt;color:var(--pri);font-weight:700;margin-top:4px">&#128242; Scan to Pay</div>'+(bk.upiId?'<div style="font-size:'+(fs-2)+'pt;color:#555">'+bk.upiId+'</div>':'')+'</div>';}
+      if(showBank&&bk.acNum){out+='<div style="flex:1;min-width:150px'+(showQr&&qrImg?';border-left:1px solid #cceee9;padding-left:16px':'')+'">'+'<div style="font-size:'+(fs-1)+'pt;font-weight:700;color:var(--pri);margin-bottom:6px">&#127963; Bank Transfer (NEFT / IMPS / RTGS)</div>'+(bk.acName?'<div style="font-size:'+(fs-1)+'pt;margin-bottom:3px"><span style="color:#888">A/C Holder:</span> <strong>'+bk.acName+'</strong></div>':'')+(bk.bankName?'<div style="font-size:'+(fs-1)+'pt;margin-bottom:3px"><span style="color:#888">Bank:</span> <strong>'+bk.bankName+(bk.acType?' ('+bk.acType+')':'')+'</strong></div>':'')+(bk.acNum?'<div style="font-size:'+fs+'pt;font-weight:700;letter-spacing:1px;margin-bottom:3px"><span style="font-weight:400;color:#888;font-size:'+(fs-1)+'pt">A/C No:</span> '+bk.acNum+'</div>':'')+(bk.ifsc?'<div style="font-size:'+(fs-1)+'pt;margin-bottom:2px"><span style="color:#888">IFSC:</span> <strong>'+bk.ifsc+'</strong></div>':'')+(bk.branch?'<div style="font-size:'+(fs-1)+'pt"><span style="color:#888">Branch:</span> '+bk.branch+'</div>':'')+'</div>';}
       out+='</div>';
     }
     return out;
@@ -7828,9 +7828,9 @@ body{font-family:'Segoe UI',Arial,sans-serif;color:#222;font-size:${fs}pt;backgr
     var showBank=_ptB.showbank===true;
     var out='';
     if((showQr&&qrImg)||(showBank&&bk.acNum)){
-      out+='<div style="margin-top:10px;padding:10px 12px;background:#f8fcff;border:1px solid #b2dce8;border-radius:8px;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">';
-      if(showQr&&qrImg){out+='<div style="text-align:center;flex-shrink:0"><img src="'+qrImg+'" style="width:66px;height:66px;object-fit:contain;border-radius:5px;border:1px solid #cde;display:block"/><div style="font-size:'+(fs-2)+'pt;color:var(--pri);font-weight:700;margin-top:3px">&#128242; Scan to Pay</div>'+(bk.upiId?'<div style="font-size:'+(fs-3)+'pt;color:#555">'+bk.upiId+'</div>':'')+'</div>';}
-      if(showBank&&bk.acNum){out+='<div style="flex:1;min-width:130px'+(showQr&&qrImg?';border-left:1px solid #cde;padding-left:10px':'')+'">'+'<div style="font-size:'+(fs-1)+'pt;font-weight:700;color:var(--pri);margin-bottom:4px">&#127963; Bank Transfer</div>'+(bk.acName?'<div style="font-size:'+(fs-1)+'pt;margin-bottom:2px"><span style="color:#888">Holder:</span> <strong>'+bk.acName+'</strong></div>':'')+(bk.bankName?'<div style="font-size:'+(fs-1)+'pt;margin-bottom:2px"><span style="color:#888">Bank:</span> <strong>'+bk.bankName+'</strong></div>':'')+(bk.acNum?'<div style="font-size:'+(fs-1)+'pt;font-weight:700;letter-spacing:.5px;margin-bottom:2px"><span style="font-weight:400;color:#888">A/C:</span> '+bk.acNum+'</div>':'')+(bk.ifsc?'<div style="font-size:'+(fs-1)+'pt"><span style="color:#888">IFSC:</span> <strong>'+bk.ifsc+'</strong></div>':'')+'</div>';}
+      out+='<div style="margin-top:10px;padding:10px 12px;background:#f8fcff;border:1px solid #b2e8e0;border-radius:8px;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">';
+      if(showQr&&qrImg){out+='<div style="text-align:center;flex-shrink:0"><img src="'+qrImg+'" style="width:66px;height:66px;object-fit:contain;border-radius:5px;border:1px solid #cceee9;display:block"/><div style="font-size:'+(fs-2)+'pt;color:var(--pri);font-weight:700;margin-top:3px">&#128242; Scan to Pay</div>'+(bk.upiId?'<div style="font-size:'+(fs-3)+'pt;color:#555">'+bk.upiId+'</div>':'')+'</div>';}
+      if(showBank&&bk.acNum){out+='<div style="flex:1;min-width:130px'+(showQr&&qrImg?';border-left:1px solid #cceee9;padding-left:10px':'')+'">'+'<div style="font-size:'+(fs-1)+'pt;font-weight:700;color:var(--pri);margin-bottom:4px">&#127963; Bank Transfer</div>'+(bk.acName?'<div style="font-size:'+(fs-1)+'pt;margin-bottom:2px"><span style="color:#888">Holder:</span> <strong>'+bk.acName+'</strong></div>':'')+(bk.bankName?'<div style="font-size:'+(fs-1)+'pt;margin-bottom:2px"><span style="color:#888">Bank:</span> <strong>'+bk.bankName+'</strong></div>':'')+(bk.acNum?'<div style="font-size:'+(fs-1)+'pt;font-weight:700;letter-spacing:.5px;margin-bottom:2px"><span style="font-weight:400;color:#888">A/C:</span> '+bk.acNum+'</div>':'')+(bk.ifsc?'<div style="font-size:'+(fs-1)+'pt"><span style="color:#888">IFSC:</span> <strong>'+bk.ifsc+'</strong></div>':'')+'</div>';}
       out+='</div>';
     }
     return out;
@@ -8046,11 +8046,11 @@ function openPrintWindow(html){
   // Toolbar -- buttons call app-level functions directly (no Blob scope issue)
   var toolbar=document.createElement('div');
   toolbar.id='_print_toolbar';
-  toolbar.style.cssText='background:var(--pri,#0d6b8a);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-family:Arial,sans-serif;font-size:14px;font-weight:700;flex-shrink:0;gap:8px;flex-wrap:wrap;box-shadow:0 2px 6px rgba(0,0,0,.2);';
+  toolbar.style.cssText='background:var(--pri,#0b7061);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-family:Arial,sans-serif;font-size:14px;font-weight:700;flex-shrink:0;gap:8px;flex-wrap:wrap;box-shadow:0 2px 6px rgba(0,0,0,.2);';
   toolbar.innerHTML=
     '<span style="flex-shrink:0;font-size:13px">&#128424; Print Preview</span>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
-      '<button id="_btn_print" style="background:#fff;color:var(--pri,#0d6b8a);border:none;padding:9px 18px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">&#128424; Print / PDF</button>'+
+      '<button id="_btn_print" style="background:#fff;color:var(--pri,#0b7061);border:none;padding:9px 18px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">&#128424; Print / PDF</button>'+
       '<button id="_btn_download" style="background:#1b6e35;color:#fff;border:none;padding:9px 18px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">&#11015; Download</button>'+
       '<button id="_btn_close" style="background:#c0392b;color:#fff;border:none;padding:9px 14px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;">&#10005;</button>'+
     '</div>';
@@ -8111,8 +8111,8 @@ function _doDownload(){
 
   // Self-contained toolbar - works in Blob page own scope
   var toolbarHTML=
-    '<div id="_ftb" style="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#1a6e8a;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px;box-shadow:0 -2px 10px rgba(0,0,0,.25);font-family:Arial,sans-serif">'+
-      '<button onclick="window.print()" style="background:#fff;color:#1a6e8a;border:none;padding:12px 0;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;width:48%;max-width:200px">&#128424; Print / PDF</button>'+
+    '<div id="_ftb" style="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#167365;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px;box-shadow:0 -2px 10px rgba(0,0,0,.25);font-family:Arial,sans-serif">'+
+      '<button onclick="window.print()" style="background:#fff;color:#167365;border:none;padding:12px 0;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;width:48%;max-width:200px">&#128424; Print / PDF</button>'+
       '<button onclick="(function(){var a=document.createElement(\'a\');a.href=\'data:text/html;charset=utf-8,\'+encodeURIComponent(document.documentElement.outerHTML);a.download=(document.title?document.title.replace(/[\\\\\/:*?\"<>|]/g,\'_\')+\'.html\':\'report.html\');document.body.appendChild(a);a.click();document.body.removeChild(a);})()" style="background:#1b6e35;color:#fff;border:none;padding:12px 0;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;width:48%;max-width:200px">&#11015; Download</button>'+
     '</div>'+
     '<div style="height:64px"></div>'+
@@ -9022,7 +9022,7 @@ function exportHTMLReport(){
   const cur=CFG.billing.currency||'₹';
   let tbl=bills.map(b=>`<tr><td>${b.id}</td><td>${b.date}</td><td>${b.patient}</td><td>${b.doctor||''}</td><td>${cur}${b.total.toLocaleString('en-IN')}</td><td>${b.mode}</td><td style="color:${b.status==='Paid'?'green':'orange'}">${b.status}</td></tr>`).join('');
   const tot=bills.reduce((s,b)=>s+b.total,0);
-  const html=`<!DOCTYPE html><html><head><title>${CFG.clinic.name} - Report</title><style>body{font-family:Arial;padding:20px;color:#222}h1{color:#0d6b8a}table{border-collapse:collapse;width:100%;margin-top:16px}th,td{border:1px solid #ddd;padding:8px;font-size:12px}th{background:#f0f4f7;font-weight:700}tr:nth-child(even){background:#fafafa}.total{font-weight:700;font-size:14px;margin-top:12px}</style></head><body><h1>&#9670; ${CFG.clinic.name}</h1><p>${CFG.clinic.addr} | ${CFG.clinic.phone}</p><p>Report generated: ${new Date().toLocaleDateString('en-IN')} | Total bills: ${bills.length}</p><table><thead><tr><th>Bill No.</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Amount</th><th>Mode</th><th>Status</th></tr></thead><tbody>${tbl}</tbody></table><p class="total">Total Collection: ${cur}${tot.toLocaleString('en-IN')}</p></body></html>`;
+  const html=`<!DOCTYPE html><html><head><title>${CFG.clinic.name} - Report</title><style>body{font-family:Arial;padding:20px;color:#222}h1{color:#0b7061}table{border-collapse:collapse;width:100%;margin-top:16px}th,td{border:1px solid #ddd;padding:8px;font-size:12px}th{background:#f0f4f7;font-weight:700}tr:nth-child(even){background:#fafafa}.total{font-weight:700;font-size:14px;margin-top:12px}</style></head><body><h1>&#9670; ${CFG.clinic.name}</h1><p>${CFG.clinic.addr} | ${CFG.clinic.phone}</p><p>Report generated: ${new Date().toLocaleDateString('en-IN')} | Total bills: ${bills.length}</p><table><thead><tr><th>Bill No.</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Amount</th><th>Mode</th><th>Status</th></tr></thead><tbody>${tbl}</tbody></table><p class="total">Total Collection: ${cur}${tot.toLocaleString('en-IN')}</p></body></html>`;
   dl(html,'niva-report-'+tod+'.html','text/html');
 }
 function exportPDF(){
@@ -9438,7 +9438,7 @@ function showMonthlyCollectedDetail(monYY, monLabel){
         <span style="color:#1b6e35">${cur}${dayTotal.toLocaleString('en-IN')}</span>
       </div>`;
       dayRows.forEach(r => {
-        const modeColor = r.mode==='Cash'?'#1b6e35':r.mode==='UPI'?'#7c3aed':r.mode==='Card'?'#0066cc':'#555';
+        const modeColor = r.mode==='Cash'?'#1b6e35':r.mode==='UPI'?'#7c3aed':r.mode==='Card'?'#0e9581':'#555';
         html += `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #f0f3f5;gap:8px" onclick="openBill('${r.billId}')" style="cursor:pointer">
           <div style="flex:1;min-width:0">
             <div style="font-weight:700;font-size:13px;color:#222">👤 ${r.patient}</div>
@@ -9710,7 +9710,7 @@ function renderDash(){
     if(!todShowAppts.length){
       document.getElementById('dtable').innerHTML='<div class="empty">No bills today yet. Go to New Bill to create one.</div>';
     } else {
-      document.getElementById('dtable').innerHTML=`<div class="sec" style="margin-bottom:8px">📅 Today's Appointments (${todShowAppts.length})</div>`+todShowAppts.map(a=>`<div style="background:#fff;border:1px solid #e0e8ee;border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;align-items:center;gap:8px;justify-content:space-between"><div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1"><span style="font-size:13px;flex-shrink:0">👤</span><div style="min-width:0;overflow:hidden"><div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.patient}${apptAgeSexTag(a)}</div>${a.phone?`<div style="font-size:10px;color:#888">📱 ${a.phone}</div>`:''}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;flex-shrink:0;width:170px"><button class="btn bo sm vb-action" data-action="dashaptedit" data-id="${a.id}" style="padding:5px 2px;font-size:11px;font-weight:700;border-radius:5px;background:#e8f0f8;color:#0d6b8a;border:1px solid #a8c8dc;text-align:center;width:100%">✏️ Edit</button><button class="btn sm vb-action" data-action="apptcollect" data-id="${a.id}" style="padding:5px 2px;font-size:11px;font-weight:700;border-radius:5px;background:#e8f5e9;color:#1b6e35;border:1px solid #a5d6a7;text-align:center;width:100%">💰 Collect</button><button class="btn bd sm vb-action" data-action="dashdelete" data-id="${a.id}" style="padding:5px 2px;font-size:11px;font-weight:700;border-radius:5px;text-align:center;width:100%">🗑️ Del</button><button class="btn sm" onclick="openAddApptForPatient('${a.patient.replace(/'/g,"\\'")}','${(a.phone||'').replace(/'/g,"\\'")}');" style="padding:5px 2px;font-size:11px;font-weight:700;border-radius:5px;background:#e8f0f8;color:#0d6b8a;border:1px solid #a8c8dc;text-align:center;width:100%;cursor:pointer">📅 Next Appt</button></div></div>`).join('');
+      document.getElementById('dtable').innerHTML=`<div class="sec" style="margin-bottom:8px">📅 Today's Appointments (${todShowAppts.length})</div>`+todShowAppts.map(a=>`<div style="background:#fff;border:1px solid #e0e8ee;border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;align-items:center;gap:8px;justify-content:space-between"><div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1"><span style="font-size:13px;flex-shrink:0">👤</span><div style="min-width:0;overflow:hidden"><div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.patient}${apptAgeSexTag(a)}</div>${a.phone?`<div style="font-size:10px;color:#888">📱 ${a.phone}</div>`:''}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;flex-shrink:0;width:170px"><button class="btn bo sm vb-action" data-action="dashaptedit" data-id="${a.id}" style="padding:5px 2px;font-size:11px;font-weight:700;border-radius:5px;background:#e8f0f8;color:#0b7061;border:1px solid #a8dcd4;text-align:center;width:100%">✏️ Edit</button><button class="btn sm vb-action" data-action="apptcollect" data-id="${a.id}" style="padding:5px 2px;font-size:11px;font-weight:700;border-radius:5px;background:#e8f5e9;color:#1b6e35;border:1px solid #a5d6a7;text-align:center;width:100%">💰 Collect</button><button class="btn bd sm vb-action" data-action="dashdelete" data-id="${a.id}" style="padding:5px 2px;font-size:11px;font-weight:700;border-radius:5px;text-align:center;width:100%">🗑️ Del</button><button class="btn sm" onclick="openAddApptForPatient('${a.patient.replace(/'/g,"\\'")}','${(a.phone||'').replace(/'/g,"\\'")}');" style="padding:5px 2px;font-size:11px;font-weight:700;border-radius:5px;background:#e8f0f8;color:#0b7061;border:1px solid #a8dcd4;text-align:center;width:100%;cursor:pointer">📅 Next Appt</button></div></div>`).join('');
     }
     renderIncomeGraph();renderDashAppts();return;
   }
@@ -9788,7 +9788,7 @@ function renderDash(){
             ${_lb&&_lb.status==='Pending'?`<button class="btn bg-lt sm vb-action" data-action="collect" data-id="${_lb.id}" style="font-size:13px;padding:10px 8px;text-align:center;border-radius:7px">✅ Collect</button>`:`<div></div>`}
             ${!_lb?`<button class="btn bg sm" onclick="openNewBillForPatient('${a.patient.replace(/'/g,"\\'")}','${(a.phone||'').replace(/'/g,"\\'")}','${(a.doctor||'').replace(/'/g,"\\'")}','${(a.purpose||'').replace(/'/g,"\\'")}','${a.id}')" style="font-size:13px;padding:10px 8px;text-align:center;border-radius:7px;grid-column:1/-1">➕ New Bill</button>`:''}
             <button class="btn bd-lt sm vb-action" data-action="dashdelete" data-id="${a.id}" style="font-size:13px;padding:10px 8px;text-align:center;border-radius:7px${!_lb?';grid-column:1/-1':''}">🗑️ Del Appt</button>
-            <button class="btn sm" onclick="openAddApptForPatient('${a.patient.replace(/'/g,"\\'")}','${(a.phone||'').replace(/'/g,"\\'")}');" style="font-size:13px;padding:10px 8px;text-align:center;border-radius:7px;background:#e8f0f8;color:#0d6b8a;border:1px solid #a8c8dc${!_lb?';grid-column:1/-1':''}">📅 Add Appt</button>
+            <button class="btn sm" onclick="openAddApptForPatient('${a.patient.replace(/'/g,"\\'")}','${(a.phone||'').replace(/'/g,"\\'")}');" style="font-size:13px;padding:10px 8px;text-align:center;border-radius:7px;background:#e8f0f8;color:#0b7061;border:1px solid #a8dcd4${!_lb?';grid-column:1/-1':''}">📅 Add Appt</button>
           </div>
         </div>`;}).join('')}`;
   } else {
@@ -9835,7 +9835,7 @@ function renderDash(){
         +(!linkedBill?'<button class="btn bg sm" onclick="openNewBillForPatient(\''+a.patient.replace(/'/g,"\\'")+'\',\''+(a.phone||'').replace(/'/g,"\\'")+'\',\''+(a.doctor||'').replace(/'/g,"\\'")+'\',\''+(a.purpose||'').replace(/'/g,"\\'")+'\',\''+a.id+'\')" style="font-size:11px;padding:5px 8px;white-space:nowrap">➕ New Bill</button>':'')
         +(linkedBill&&linkedBill.status==='Pending'?'<button class="btn bg sm vb-action" data-action="collect" data-id="'+linkedBill.id+'" style="font-size:11px;padding:5px 8px;white-space:nowrap">✅ Collect</button>':'')
         +'<button class="btn sm" onclick="deleteAppt(\''+a.id+'\')" style="font-size:11px;padding:5px 8px;white-space:nowrap;background:#fdf0ef;color:#c0392b;border:1px solid #f0b8b3;border-radius:6px;cursor:pointer">🗑️ Del Appt</button>'
-        +'<button class="btn sm" onclick="openAddApptForPatient(\''+a.patient.replace(/'/g,"\\'")+'\',' +'\''+( a.phone||'').replace(/'/g,"\\'")+'\');" style="font-size:11px;padding:5px 8px;white-space:nowrap;background:#e8f0f8;color:#0d6b8a;border:1px solid #a8c8dc;border-radius:6px;cursor:pointer">📅 Add Appt</button>'
+        +'<button class="btn sm" onclick="openAddApptForPatient(\''+a.patient.replace(/'/g,"\\'")+'\',' +'\''+( a.phone||'').replace(/'/g,"\\'")+'\');" style="font-size:11px;padding:5px 8px;white-space:nowrap;background:#e8f0f8;color:#0b7061;border:1px solid #a8dcd4;border-radius:6px;cursor:pointer">📅 Add Appt</button>'
         +'</div></td>'
         +'</tr>';
     }).join('');
@@ -9895,11 +9895,11 @@ function onMonthSelectChange(val){
 var _graphSeries='collected'; // 'collected' | 'billed' | 'pending'
 
 // Helper: read --pri at draw time so canvas gets a real hex value (CSS vars are not valid canvas colors)
-function _getPriColor(){ return getComputedStyle(document.documentElement).getPropertyValue('--pri').trim()||'#0d6b8a'; }
+function _getPriColor(){ return getComputedStyle(document.documentElement).getPropertyValue('--pri').trim()||'#0b7061'; }
 
 var _graphSeriesCfg={
   collected:{color:'#1b6e35',label:'Collected'},
-  billed:   {color:'#0d6b8a',label:'Billed'},
+  billed:   {color:'#0b7061',label:'Billed'},
   pending:  {color:'#e67e22',label:'Pending'},
   expense:  {color:'#e74c3c',label:'Expense'}
 };
@@ -10626,7 +10626,7 @@ function renderDashAppts(){
           <button class="btn bora sm vb-action" data-action="dashreschedule" data-id="${a.id}" style="width:44px;height:44px;padding:0;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2" title="Reschedule">🗓<span>Resched</span></button>
           <button class="btn sm vb-action" data-action="dashfollowup" data-id="${a.id}" style="background:#e67e22;color:#fff;width:44px;height:44px;padding:0;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2">🔔<span>Follow</span></button>
           ${a.doctor?`<button class="btn sm vb-action" data-action="docremindwa" data-id="${a.id}" style="background:#1b6e35;color:#fff;width:44px;height:44px;padding:0;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2" title="WhatsApp to Dr.">👨‍⚕️<span>Dr.WA</span></button>`:'<div style="width:44px"></div>'}
-          ${a.doctor?`<button class="btn sm vb-action" data-action="docremindwasms" data-id="${a.id}" style="background:#0066cc;color:#fff;width:44px;height:44px;padding:0;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2" title="SMS to Dr.">👨‍⚕️<span>Dr.SMS</span></button>`:'<div style="width:44px"></div>'}
+          ${a.doctor?`<button class="btn sm vb-action" data-action="docremindwasms" data-id="${a.id}" style="background:#0e9581;color:#fff;width:44px;height:44px;padding:0;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2" title="SMS to Dr.">👨‍⚕️<span>Dr.SMS</span></button>`:'<div style="width:44px"></div>'}
         </div>
       </td>
     </tr>`;
@@ -10664,7 +10664,7 @@ function renderDashAppts(){
           <button class="btn sm vb-action" style="font-size:12px;padding:9px 6px;text-align:center;background:#fff3e8;color:#d35400;border:1px solid #f0c090" data-action="dashreschedule" data-id="${a.id}">🗓 Reschedule</button>
           <button class="btn sm vb-action" style="font-size:12px;padding:9px 6px;text-align:center;background:#fff3e0;color:#e67e22;border:1px solid #f0c080" data-action="dashfollowup" data-id="${a.id}">🔔 Follow-Up</button>
           ${a.doctor?`<button class="btn sm vb-action" style="font-size:12px;padding:9px 6px;text-align:center;background:#e8f5ee;color:#1b6e35;border:1px solid #a8d5b8" data-action="docremindwa" data-id="${a.id}">👨‍⚕️ WA Dr.</button>`:'<div></div>'}
-          ${a.doctor?`<button class="btn sm vb-action" style="font-size:12px;padding:9px 6px;text-align:center;background:#e8f0f8;color:#0066cc;border:1px solid #a8c4ee" data-action="docremindwasms" data-id="${a.id}">💬 SMS Dr.</button>`:'<div></div>'}
+          ${a.doctor?`<button class="btn sm vb-action" style="font-size:12px;padding:9px 6px;text-align:center;background:#e8f0f8;color:#0e9581;border:1px solid #a8eee4" data-action="docremindwasms" data-id="${a.id}">💬 SMS Dr.</button>`:'<div></div>'}
         </div>
       </div>
     </div>`;
@@ -10702,7 +10702,7 @@ function renderDashAppts(){
               <div style="font-size:11px;color:#555;overflow:hidden;text-overflow:ellipsis">👨‍⚕️ ${a.doctor}</div>
               <div style="display:flex;gap:4px;flex-shrink:0">
                 <button class="btn sm vb-action" data-action="docremindwa" data-id="${a.id}" title="WhatsApp to Dr." style="width:22px;height:22px;padding:0;font-size:11px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:#e8f5ee;color:#1b6e35;border:1px solid #a8d5b8">📱</button>
-                <button class="btn sm vb-action" data-action="docremindwasms" data-id="${a.id}" title="SMS to Dr." style="width:22px;height:22px;padding:0;font-size:11px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:#e8f0f8;color:#0066cc;border:1px solid #a8c4ee">💬</button>
+                <button class="btn sm vb-action" data-action="docremindwasms" data-id="${a.id}" title="SMS to Dr." style="width:22px;height:22px;padding:0;font-size:11px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:#e8f0f8;color:#0e9581;border:1px solid #a8eee4">💬</button>
               </div>
             </div>`:''}
           </div>`).join('');
@@ -12025,8 +12025,8 @@ function pfPrintConsentById(id){
   const dateStr=c.date?new Date(c.date).toLocaleDateString('en-IN'):'';
   const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>${L.title} - ${c.patientName}</title>
   <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,'Noto Sans Gujarati','Noto Sans Devanagari',sans-serif;padding:16mm 14mm;color:#222;font-size:12.5px;line-height:1.8}
-  .hdr{text-align:center;border-bottom:2px solid var(--pri,#0d6b8a);padding-bottom:10px;margin-bottom:16px}
-  .cname{font-size:19px;font-weight:900;color:var(--pri,#0d6b8a)}
+  .hdr{text-align:center;border-bottom:2px solid var(--pri,#0b7061);padding-bottom:10px;margin-bottom:16px}
+  .cname{font-size:19px;font-weight:900;color:var(--pri,#0b7061)}
   .caddr{font-size:11px;color:#555;margin-top:2px}
   .title{font-size:15px;font-weight:800;text-align:center;margin:14px 0;letter-spacing:.5px}
   .row{display:flex;gap:24px;margin-bottom:10px;flex-wrap:wrap;font-size:12px}
@@ -14181,7 +14181,7 @@ function _renderPatientGraphNow(){
   var _ls="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;";
   var _vs="font-size:22px;font-weight:700;margin-top:auto;padding-top:4px;";
   if(statsEl) statsEl.innerHTML =
-    '<div style="background:#f0f8fb;border:1px solid #b2dce8;'+_cs+'">' +
+    '<div style="background:#f0f8fb;border:1px solid #b2e8e0;'+_cs+'">' +
       '<div style="'+_ls+'">Total Patients</div>' +
       '<div style="'+_vs+'color:var(--pri);">'+totalAll+'</div></div>' +
     '<div style="background:#f0f8f0;border:1px solid #a8d5b8;'+_cs+'">' +
@@ -14223,8 +14223,8 @@ function _renderPatientGraphNow(){
   var maxVal = Math.max.apply(null, data.map(function(d){ return d.total; })) || 1;
   if(maxVal < 2) maxVal = 2;
 
-  var TEAL = getComputedStyle(document.documentElement).getPropertyValue('--pri').trim() || '#0d6b8a';
-  var TEAL_LT = '#b2dce8';
+  var TEAL = getComputedStyle(document.documentElement).getPropertyValue('--pri').trim() || '#0b7061';
+  var TEAL_LT = '#b2e8e0';
   var GRID = '#f0f3f5';
   var tod = new Date().toISOString().slice(0,10);
 
@@ -15086,7 +15086,7 @@ function fbSaveDeviceType(val){
   var hint=document.querySelector('#fb-devicetype + .hint');
   if(hint){
     if(val==='mobile') hint.style.color='#1b6e35';
-    else if(val==='desktop') hint.style.color='#0d5c8a';
+    else if(val==='desktop') hint.style.color='#0b6e5f';
     else hint.style.color='#888';
   }
 }
@@ -15801,7 +15801,7 @@ function showFbConflictModal(conflicts, bAdded, eAdded, silent){
       +'<div style="background:var(--pri);border-radius:14px 14px 0 0;padding:16px 18px;display:flex;align-items:center;justify-content:space-between">'
         +'<div>'
           +'<div style="color:#fff;font-size:15px;font-weight:700">!️ Firebase Sync Conflicts</div>'
-          +'<div style="color:#b2dce8;font-size:11px;margin-top:2px">'+conflicts.length+' record(s) differ between device &amp; cloud</div>'
+          +'<div style="color:#b2e8e0;font-size:11px;margin-top:2px">'+conflicts.length+' record(s) differ between device &amp; cloud</div>'
         +'</div>'
       +'</div>'
       +'<div style="padding:14px">'
@@ -18870,7 +18870,7 @@ function apptCardHTML(a, highlight, overdue) {
       <div style="display:grid;grid-template-columns:${a.doctor?'1fr 1fr 1fr':'1fr'};gap:6px;margin-top:6px;width:100%">
         ${a.billId ? '<button class="btn sm vb-action" data-action="apptbill" data-id="'+a.id+'" style="background:#fff8e1;color:#b7660a;border:1px solid #f0c060;font-weight:700">📋 Bill Edit</button>' : '<button class="btn sm vb-action" data-action="apptcreatebill" data-id="'+a.id+'" style="background:#e8f5ee;color:#1b6e35;border:1px solid #a8d5b8;font-weight:700">🆕 New Bill</button>'}
         ${a.doctor?`<button class="btn sm vb-action" data-action="docremindwa" data-id="${a.id}" style="background:#e8f5ee;color:#1b6e35;border:1px solid #a8d5b8">👨‍⚕️ Dr.WA</button>`:''}
-        ${a.doctor?`<button class="btn sm vb-action" data-action="docremindwasms" data-id="${a.id}" style="background:#e8f0f8;color:#0066cc;border:1px solid #a8c4ee">👨‍⚕️ Dr.SMS</button>`:''}
+        ${a.doctor?`<button class="btn sm vb-action" data-action="docremindwasms" data-id="${a.id}" style="background:#e8f0f8;color:#0e9581;border:1px solid #a8eee4">👨‍⚕️ Dr.SMS</button>`:''}
       </div>
     </div>
   </div>`;
@@ -19068,7 +19068,7 @@ function apptQuickSearch(val) {
   if (!q || q.length < 2) { el.innerHTML = ''; return; }
   const matches = [...new Set(bills.map(b => ({name:b.patient,phone:b.phone||''})).filter(p => p.name.toLowerCase().includes(q)))].slice(0, 6);
   if (!matches.length) { el.innerHTML = ''; return; }
-  el.innerHTML = `<div style="position:absolute;top:0;left:0;right:0;background:#fff;border:1.5px solid var(--pri);border-top:none;border-radius:0 0 8px 8px;z-index:500;box-shadow:0 6px 20px rgba(13,107,138,.12)">
+  el.innerHTML = `<div style="position:absolute;top:0;left:0;right:0;background:#fff;border:1.5px solid var(--pri);border-top:none;border-radius:0 0 8px 8px;z-index:500;box-shadow:0 6px 20px rgba(11,112,97,.12)">
     ${matches.map(p => `<div onclick="apptPickPatient('${p.name.replace(/'/g,"\\'")}','${(p.phone||'').replace(/'/g,"\\'")}');this.parentElement.parentElement.innerHTML=''" style="padding:9px 12px;font-size:12px;cursor:pointer;border-bottom:1px solid #f0f3f5;display:flex;justify-content:space-between" onmouseover="this.style.background='var(--pri-light)'" onmouseout="this.style.background=''">
       <span style="font-weight:700">${p.name}</span>
       <span style="color:#aaa;font-size:11px">${p.phone || ''}</span>
@@ -20260,7 +20260,7 @@ window.doLogout=async function(){
     ctx.fillText('UPI', s/2, s/2+6);
 
     // Dot pattern (decorative)
-    ctx.fillStyle = '#b0d4e0';
+    ctx.fillStyle = '#b0e0d9';
     for(var r=0;r<3;r++){
       for(var c=0;c<3;c++){
         if(r===1&&c===1) continue;
@@ -22507,7 +22507,7 @@ function pfShowMergeModal(){
     html += '<button class="merge-decision-btn" onclick="pfMergeSetDecision('+gi+',\'merge\')" style="flex:1;padding:7px;border-radius:7px;border:2px solid '+(isMerge?'#1b6e35':'#e0e8ee')+';background:'+(isMerge?'#1b6e35':'#fff')+';color:'+(isMerge?'#fff':'#555')+';font-size:11px;font-weight:700;cursor:pointer">OK Merge</button>';
     html += '<button class="merge-decision-btn" onclick="pfMergeSetDecision('+gi+',\'skip\')" style="flex:1;padding:7px;border-radius:7px;border:2px solid '+(isSkip?'#c0392b':'#e0e8ee')+';background:'+(isSkip?'#fdecea':'#fff')+';color:'+(isSkip?'#c0392b':'#555')+';font-size:11px;font-weight:700;cursor:pointer">✕ Skip</button>';
     var isSep = (dec==='separate');
-    html += '<button class="merge-decision-btn" onclick="pfMergeSetDecision('+gi+',\'separate\')" style="flex:1.4;padding:7px;border-radius:7px;border:2px solid '+(isSep?'#0d6e8a':'#e0e8ee')+';background:'+(isSep?'#0d6e8a':'#fff')+';color:'+(isSep?'#fff':'#0d6e8a')+';font-size:11px;font-weight:700;cursor:pointer">➕ Add Without Merge</button>';
+    html += '<button class="merge-decision-btn" onclick="pfMergeSetDecision('+gi+',\'separate\')" style="flex:1.4;padding:7px;border-radius:7px;border:2px solid '+(isSep?'#0c7263':'#e0e8ee')+';background:'+(isSep?'#0c7263':'#fff')+';color:'+(isSep?'#fff':'#0c7263')+';font-size:11px;font-weight:700;cursor:pointer">➕ Add Without Merge</button>';
     html += '</div>';
     if(g.reason==='select') html += '<div style="font-size:10px;color:#888;margin-top:6px">Add Without Merge = keep all these patients as separate records. No one is deleted and this popup will not ask again for them.</div>';
     html += '</div>';
@@ -22558,7 +22558,7 @@ function pfMergeSetDecision(gi, dec){
   if(btns[0]){ btns[0].style.background = isMerge?'#1b6e35':'#fff'; btns[0].style.color = isMerge?'#fff':'#555'; btns[0].style.borderColor = isMerge?'#1b6e35':'#e0e8ee'; }
   if(btns[1]){ btns[1].style.background = isSkip?'#fdecea':'#fff'; btns[1].style.color = isSkip?'#c0392b':'#555'; btns[1].style.borderColor = isSkip?'#c0392b':'#e0e8ee'; }
   var isSep = (dec2==='separate');
-  if(btns[2]){ btns[2].style.background = isSep?'#0d6e8a':'#fff'; btns[2].style.color = isSep?'#fff':'#0d6e8a'; btns[2].style.borderColor = isSep?'#0d6e8a':'#e0e8ee'; }
+  if(btns[2]){ btns[2].style.background = isSep?'#0c7263':'#fff'; btns[2].style.color = isSep?'#fff':'#0c7263'; btns[2].style.borderColor = isSep?'#0c7263':'#e0e8ee'; }
   // refresh the patient cards: nobody is marked KEEP/DELETE when adding without merge
   if(isSep){
     [g.keep].concat(g.drops).forEach(function(p){
@@ -22878,7 +22878,7 @@ var FDI_COLORS = {
   caries:   {bg:'#e74c3c',     border:'#c0392b', label:'Caries/Decay'},
   filled:   {bg:'#f39c12',     border:'#d68910', label:'Filled'},
   crown:    {bg:'#8e44ad',     border:'#7d3c98', label:'Crown/Bridge'},
-  missing:  {bg:'#2c3e50',     border:'#1a252f', label:'Missing/Extracted'},
+  missing:  {bg:'#2c504b',     border:'#1a252f', label:'Missing/Extracted'},
   rct:      {bg:'#27ae60',     border:'#1e8449', label:'RCT Done'},
   implant:  {bg:'#2980b9',     border:'#1f618d', label:'Implant'},
   fracture: {bg:'#795548',     border:'#5d4037', label:'Fracture'},
@@ -23571,7 +23571,7 @@ function pfRenderDateTxBody(date, highlightTxId){
   body.innerHTML=txs.map(tx=>{
     const isHL=tx.id===highlightTxId;
     return `
-    <div id="dtx-card-${tx.id}" style="background:#fff;border:${isHL?'2px solid var(--pri)':'1px solid #e0e8ee'};border-radius:10px;padding:0;overflow:hidden;${isHL?'box-shadow:0 0 0 3px rgba(13,107,138,.12)':''}">
+    <div id="dtx-card-${tx.id}" style="background:#fff;border:${isHL?'2px solid var(--pri)':'1px solid #e0e8ee'};border-radius:10px;padding:0;overflow:hidden;${isHL?'box-shadow:0 0 0 3px rgba(11,112,97,.12)':''}">
       <!-- Treatment summary bar -->
       <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:${isHL?'#f0f8fc':'#f8fafc'};border-bottom:1px solid #e8edf0;gap:8px;flex-wrap:wrap">
         <div style="font-weight:700;font-size:14px;color:#1a2433;flex:1;min-width:0">${tx.treatment}</div>
@@ -24933,7 +24933,7 @@ function openSyncQueueModal(){
     if(!statusEl) return;
     const path=_syncQueueFbPath(item);
     if(!path){ statusEl.innerHTML='<span style="color:#999">❓ Can\'t check this item type</span>'; return; }
-    const pushBtn='<button onclick="pushSyncQueueItemNow(\''+_sqArg(item.type)+'\',\''+_sqArg(item.id)+'\',\''+_sqArg(statusEl.id)+'\')" style="background:#e8f0fb;color:#0d5c8a;border:1px solid #c3dbf0;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:700;cursor:pointer;margin-left:6px;white-space:nowrap">&#9729;&#8593; Push to Firebase</button>';
+    const pushBtn='<button onclick="pushSyncQueueItemNow(\''+_sqArg(item.type)+'\',\''+_sqArg(item.id)+'\',\''+_sqArg(statusEl.id)+'\')" style="background:#e8f0fb;color:#0b6e5f;border:1px solid #c3f0e9;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:700;cursor:pointer;margin-left:6px;white-space:nowrap">&#9729;&#8593; Push to Firebase</button>';
     fbGET(path).then(function(remote){
       const localUpdated=(item.payload&&item.payload.updatedAt)||0;
       if(remote && (remote.updatedAt||0) >= localUpdated){
@@ -24958,7 +24958,7 @@ function pushSyncQueueItemNow(type,id,statusElId){
   const item=q.find(function(x){ return x.type===type && x.id===id; });
   if(!item) return;
   const statusEl=document.getElementById(statusElId);
-  if(statusEl) statusEl.innerHTML='<span style="color:#0d5c8a">&#9729;&#8593; Pushing to Firebase...</span>';
+  if(statusEl) statusEl.innerHTML='<span style="color:#0b6e5f">&#9729;&#8593; Pushing to Firebase...</span>';
   if(!navigator.onLine){
     if(statusEl) statusEl.innerHTML='<span style="color:#c0392b">❌ No internet connection right now</span>';
     return;
@@ -25139,9 +25139,9 @@ body{background:#eef1f8}
 .stat{border:none!important;border-radius:18px;position:relative;overflow:hidden;background:#fff}
 #dstats .stat::after,#mstats .stat::after{content:"";position:absolute;right:-22px;top:-22px;width:80px;height:80px;border-radius:50%;background:currentColor;opacity:.08}
 .stats .stat:nth-child(8n+1){background:linear-gradient(135deg,#059669,#10b981)}
-.stats .stat:nth-child(8n+2){background:linear-gradient(135deg,#2563eb,#3b82f6)}
+.stats .stat:nth-child(8n+2){background:linear-gradient(135deg,#1ebba3,#36bea9)}
 .stats .stat:nth-child(8n+3){background:linear-gradient(135deg,#7c3aed,#8b5cf6)}
-.stats .stat:nth-child(8n+4){background:linear-gradient(135deg,#0e7490,#06b6d4)}
+.stats .stat:nth-child(8n+4){background:linear-gradient(135deg,#0c7968,#13b89f)}
 .stats .stat:nth-child(8n+5){background:linear-gradient(135deg,#dc2626,#f43f5e)}
 .stats .stat:nth-child(8n+6){background:linear-gradient(135deg,#c2410c,#f97316)}
 .stats .stat:nth-child(8n+7){background:linear-gradient(135deg,#0f766e,#14b8a6)}
@@ -25162,7 +25162,7 @@ body{padding-left:232px}
 .nav{position:fixed;left:0;top:0;bottom:0;width:232px;z-index:800;flex-direction:column;flex-wrap:nowrap;overflow-y:auto;background:#111a2e;border:none;padding:18px 14px;gap:5px}
 .nav::before{content:var(--app-name,"\1F9B7  Dental Clinic Patient Management");white-space:pre;color:#fff;font-size:18px;font-weight:800;padding:6px 10px 20px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:10px}
 .nav button{flex:0 0 auto;justify-content:flex-start;gap:12px;font-size:14px;padding:12px 14px;border-radius:12px}
-.nav button:not(.act){color:#aab6cc!important}
+.nav button:not(.act){color:#aaccc7!important}
 .nav button:hover:not(.act){background:rgba(255,255,255,.08)!important;color:#fff!important}
 .nav button.act{background:var(--pri)!important;color:#fff!important}
 .ni{width:19px;height:19px}
@@ -25176,9 +25176,9 @@ body{padding-left:232px}
 @media screen{
 body{background:#f7f9fc}
 .stats .stat{border:1px solid var(--c-line)!important;background:var(--c-bg)!important;--c-bg:#ecfdf5;--c-line:#c7f0dc;--c-ink:#047857}
-.stats .stat:nth-child(8n+2){--c-bg:#eff6ff;--c-line:#d3e4fd;--c-ink:#1d4ed8}
+.stats .stat:nth-child(8n+2){--c-bg:#eff6ff;--c-line:#d5fbf5;--c-ink:#17ad96}
 .stats .stat:nth-child(8n+3){--c-bg:#f5f3ff;--c-line:#e4defc;--c-ink:#6d28d9}
-.stats .stat:nth-child(8n+4){--c-bg:#ecfeff;--c-line:#c9f0f6;--c-ink:#0e7490}
+.stats .stat:nth-child(8n+4){--c-bg:#ecfeff;--c-line:#c9f6ef;--c-ink:#0c7968}
 .stats .stat:nth-child(8n+5){--c-bg:#fff1f2;--c-line:#fdd8dc;--c-ink:#be123c}
 .stats .stat:nth-child(8n+6){--c-bg:#fff7ed;--c-line:#fde3c5;--c-ink:#c2410c}
 .stats .stat:nth-child(8n+7){--c-bg:#f0fdfa;--c-line:#c8f1e8;--c-ink:#0f766e}
@@ -25195,7 +25195,7 @@ table tr:hover td{background-color:#f1f6fd}
 #tb-refresh-btn,#tb-fb-indicator,#tb-sb-indicator,.topbar-logout-btn,.mob-menu-btn{background:#eef3f9!important;border:1px solid #dde5ee!important;color:#334155!important}
 #tb-refresh-btn *,#tb-fb-label,#tb-sb-label{color:#334155!important}
 #mob-affirm-card{background:var(--pri-light)!important}
-#mob-affirm-card *{color:#1e4a5c!important}
+#mob-affirm-card *{color:#1e5c53!important}
 .mob-fab{box-shadow:0 6px 14px rgba(16,40,56,.18)}
 /* soft action buttons */
 .panel:not(#tab-cashbook):not(#tab-newbill) .btn.bp,.panel:not(#tab-cashbook):not(#tab-newbill) .btn.bg,.panel:not(#tab-cashbook):not(#tab-newbill) .btn.bd,.panel:not(#tab-cashbook):not(#tab-newbill) .btn.bora,.panel:not(#tab-cashbook):not(#tab-newbill) .btn.brec,.panel:not(#tab-cashbook):not(#tab-newbill) .btn.bwa,.panel:not(#tab-cashbook):not(#tab-newbill) .btn.bsms,
@@ -25206,7 +25206,7 @@ table tr:hover td{background-color:#f1f6fd}
 .panel:not(#tab-cashbook):not(#tab-newbill) .btn.bora{background:#fff3e6!important;color:#b45309!important;border-color:#fbdcb8!important}
 .panel:not(#tab-cashbook):not(#tab-newbill) .btn.brec{background:#f4eefb!important;color:#6b3a94!important;border-color:#dfcdf0!important}
 .panel:not(#tab-cashbook):not(#tab-newbill) .btn.bwa{background:#e6faee!important;color:#128a42!important;border-color:#b8ebcc!important}
-.panel:not(#tab-cashbook):not(#tab-newbill) .btn.bsms{background:#eaf2ff!important;color:#1d5fc4!important;border-color:#c6dafb!important}
+.panel:not(#tab-cashbook):not(#tab-newbill) .btn.bsms{background:#eaf2ff!important;color:#179d89!important;border-color:#c7faf2!important}
 .panel:not(#tab-cashbook):not(#tab-newbill) .btn[style*="#7b2d8b"],.panel:not(#tab-cashbook):not(#tab-newbill) .btn[style*="#6a3d8a"]{background:#f6eefa!important;color:#7b2d8b!important;border-color:#e3cdee!important}
 .panel:not(#tab-cashbook):not(#tab-newbill) .btn[style*="#fbbc04"],.panel:not(#tab-cashbook):not(#tab-newbill) .btn[style*="#f4b400"],.panel:not(#tab-cashbook):not(#tab-newbill) .btn[style*="#ffc107"]{background:#fff8e1!important;color:#8a6100!important;border-color:#f7e3a1!important}
 .panel:not(#tab-cashbook):not(#tab-newbill) .btn[style*="#e67e22"],.panel:not(#tab-cashbook):not(#tab-newbill) .btn[style*="#d35400"]{background:#fff3e6!important;color:#b45309!important;border-color:#fbdcb8!important}
@@ -25225,7 +25225,7 @@ table tr:hover td{background-color:#f1f6fd}
 :root{--line:#e7eaf1}
 body{background:color-mix(in srgb,var(--pri) 3%,#fff)}
 .topbar{background:#fff!important}
-.stats .stat{--c-bg:#fff;--c-line:#e7eaf1;--c-ink:#1f2a44;box-shadow:inset 0 3px 0 var(--pri),0 3px 12px rgba(30,41,80,.06)}
+.stats .stat{--c-bg:#fff;--c-line:#e7eaf1;--c-ink:#1f2a44;box-shadow:inset 0 3px 0 var(--pri),0 3px 12px rgba(30,80,73,.06)}
 .stats .stat:nth-child(n){--c-bg:#fff;--c-line:#e7eaf1;--c-ink:#1f2a44}
 .stats .stat .lb,.stats .stat .lb *{color:#6b7590!important}
 #dstats .stat:first-child,#mstats .stat:first-child{--c-bg:color-mix(in srgb,var(--pri) 11%,#fff);--c-line:color-mix(in srgb,var(--pri) 28%,#fff);--c-ink:var(--pri-dark)}
@@ -25414,7 +25414,7 @@ body{padding-left:196px}
 (function(){
   try{
     if(localStorage.getItem('niva_mint_applied'))return;
-    if(String((CFG.theme&&CFG.theme.color)||'#0d6b8a').toLowerCase()==='#0d6b8a'){
+    if(String((CFG.theme&&CFG.theme.color)||'#0b7061').toLowerCase()==='#0b7061'){
       CFG.theme={color:'#0f8f7e'}; saveSettings(CFG); applyTheme('#0f8f7e');
     }
     localStorage.setItem('niva_mint_applied','1');
@@ -25622,9 +25622,10 @@ body{padding-left:196px}
       +'<div id="nfa-wrong" style="display:none;margin-top:8px;border:1px solid #f1b5ae;background:#fff5f4;border-radius:10px;padding:12px">'
       +'<b>This email already has a password in this project.</b><br>Enter that old password here:'
       +'<input id="nfa-pass2" type="password" autocomplete="current-password" style="'+f+'">'
-      +'<label style="display:block;margin:-4px 0 8px;font-size:12px"><input type="checkbox" id="nfa-show"> Show password</label>'
+      +'<label style="display:block;margin:-4px 0 8px;font-size:12px"><input type="checkbox" id="nfa-show" style="accent-color:#0f8f7e"> Show password</label>'
       +'<button type="button" id="nfa-retry" class="btn bp" style="width:100%">Connect</button>'
-      +'<button type="button" id="nfa-reset" class="btn bo" style="width:100%;margin-top:8px">Forgot password? Email me a reset link</button></div>'
+      +'<button type="button" id="nfa-reset" class="btn bo" style="width:100%;margin-top:8px">Forgot password? Email me a reset link</button>'
+      +'<div id="nfa-wmsg" role="status" style="margin-top:8px;font-weight:600;word-break:break-word"></div></div>'
       +'<div id="nfa-msg" style="color:#b42318;margin-top:8px;word-break:break-word"></div>'
       +'<div style="display:flex;justify-content:space-between;margin-top:10px"><button type="button" id="nfa-manual" class="btn bo sm">I have a firebaseConfig</button><button type="button" id="nfa-later" class="btn bo sm">Later</button></div>'
       +'<div style="margin-top:10px;border-top:1px solid #e7eaf1;padding-top:8px;font-size:10.5px;color:#7a8794">The cloud service is provided by Google Firebase. Charges apply as per Firebase policy: to continue after the free limit you need the paid (Blaze) plan, and payment goes directly to Google.  '
@@ -25729,25 +25730,34 @@ body{padding-left:196px}
         const off=/not turned on yet/.test(e.message), bad=/password is wrong/.test(e.message);
         q('step').style.display=off?'block':'none';
         q('wrong').style.display=bad?'block':'none';
-        if(bad){ q('pass2').value=''; q('wrong').scrollIntoView({block:'center'}) }
+        if(bad){ q('wrong').scrollIntoView({block:'center'}) }
         else if(!off) fail(e);
         else msg(e.message);
       }
     }
     q('next').onclick=()=>{ msg(''); data.pass=q('pass').value; signIn() };
     q('show').onchange=()=>{ q('pass2').type=q('show').checked?'text':'password' };
-    q('retry').onclick=()=>{
+    const say=(t,ok)=>{ q('wmsg').style.color=ok?'#007665':'#b42318'; q('wmsg').textContent=t };
+    q('retry').onclick=async()=>{
       msg(''); const v=q('pass2').value;
-      if(v.length<6) return msg('Enter the old password (6 or more characters).');
-      data.pass=v; q('pass').value=v; signIn();
+      if(v.length<6) return say('Enter the old password (6 or more characters).');
+      data.pass=v; q('pass').value=v;
+      say('Checking the password...',true); q('retry').disabled=true;
+      await signIn();
+      q('retry').disabled=false;
+      if(q('wrong').style.display!=='none') say('That password is not correct. Tap “Forgot password” below to set a new one.');
+      else say('');
+      q('wmsg').scrollIntoView({block:'nearest'});
     };
+    q('pass2').onkeydown=e=>{ if(e.key==='Enter') q('retry').click() };
     q('reset').onclick=async()=>{
       msg('');
       try{
         const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key='+result.config.apikey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestType:'PASSWORD_RESET',email:data.email})});
         const j=await r.json(); if(j.error) throw new Error(j.error.message);
-        msg('A reset link was sent to '+data.email+'. Check Inbox and Spam, set a new password, then enter it above and tap Connect.');
-      }catch(e){ fail(e) }
+        say('A reset link was sent to '+data.email+'. Check Inbox and Spam, set a new password, then enter it above and tap Connect.',true);
+      }catch(e){ say('The reset link could not be sent: '+(e.message||e)) }
+      q('wmsg').scrollIntoView({block:'nearest'});
     };
     function finish(){
       CFG.firebase={...DEF_FB,...(CFG.firebase||{}),...result.config,synckey:data.key,email:data.email,password:data.pass};
@@ -26461,7 +26471,7 @@ window.sbPushLogo = function(msgEl){
     if(msgEl){ msgEl.style.display='block'; msgEl.style.color='#888'; msgEl.textContent='ℹ️ No logo uploaded yet.'; }
     return;
   }
-  if(msgEl){ msgEl.style.display='block'; msgEl.style.color=getComputedStyle(document.documentElement).getPropertyValue('--pri').trim()||'#0d6b8a'; msgEl.textContent='🔄 Pushing logo...'; }
+  if(msgEl){ msgEl.style.display='block'; msgEl.style.color=getComputedStyle(document.documentElement).getPropertyValue('--pri').trim()||'#0b7061'; msgEl.textContent='🔄 Pushing logo...'; }
   var logoPayload = {
     data:      logoData,
     pos:       (typeof CFG!=='undefined' && CFG.logo && CFG.logo.pos)  ? CFG.logo.pos  : 'center',
@@ -26485,7 +26495,7 @@ window.sbPullLogo = function(msgEl){
     if(msgEl){ msgEl.style.display='block'; msgEl.style.color='#c0392b'; msgEl.textContent='❌ Supabase not configured.'; }
     return;
   }
-  if(msgEl){ msgEl.style.display='block'; msgEl.style.color=getComputedStyle(document.documentElement).getPropertyValue('--pri').trim()||'#0d6b8a'; msgEl.textContent='🔄 Pulling logo...'; }
+  if(msgEl){ msgEl.style.display='block'; msgEl.style.color=getComputedStyle(document.documentElement).getPropertyValue('--pri').trim()||'#0b7061'; msgEl.textContent='🔄 Pulling logo...'; }
   sbFetch('niva_settings?id=eq.logo','GET')
     .then(function(rows){
       if(!rows||!rows.length){ throw new Error('No logo found in Supabase'); }
@@ -26516,7 +26526,7 @@ window.sbPullClinic = function(msgEl){
     if(msgEl){ msgEl.style.display='block'; msgEl.style.color='#c0392b'; msgEl.textContent='❌ Supabase not configured.'; }
     return;
   }
-  if(msgEl){ msgEl.style.display='block'; msgEl.style.color=getComputedStyle(document.documentElement).getPropertyValue('--pri').trim()||'#0d6b8a'; msgEl.textContent='🔄 Pulling clinic info...'; }
+  if(msgEl){ msgEl.style.display='block'; msgEl.style.color=getComputedStyle(document.documentElement).getPropertyValue('--pri').trim()||'#0b7061'; msgEl.textContent='🔄 Pulling clinic info...'; }
   sbFetch('niva_settings?id=eq.main','GET')
     .then(function(rows){
       if(!rows||!rows.length){ throw new Error('No clinic info found in Supabase'); }
@@ -27842,7 +27852,7 @@ document.addEventListener('DOMContentLoaded', function(){
           <div style="font-size:11px;font-weight:400;opacity:.85;margin-top:2px">Add a treatment record to the Patient file</div>
         </div>
       </button>
-      <button onclick="smartBillShowDatePicker()" id="smart-bill-newbill-btn" style="background:var(--pri,#0d6b8a);color:#fff;border:none;border-radius:12px;padding:16px 14px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left">
+      <button onclick="smartBillShowDatePicker()" id="smart-bill-newbill-btn" style="background:var(--pri,#0b7061);color:#fff;border:none;border-radius:12px;padding:16px 14px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left">
         <span style="font-size:24px;line-height:1">📋</span>
         <div>
           <div>New Bill</div>
@@ -27850,12 +27860,12 @@ document.addEventListener('DOMContentLoaded', function(){
         </div>
       </button>
       <!-- Date picker -- shown after tapping New Bill -->
-      <div id="smart-bill-date-section" style="display:none;background:#f0f8ff;border:1.5px solid var(--pri,#0d6b8a);border-radius:12px;padding:14px 16px">
-        <div style="font-size:11px;font-weight:700;color:var(--pri,#0d6b8a);margin-bottom:8px;letter-spacing:.4px;text-transform:uppercase">📅 Select the Bill date</div>
-        <input type="date" id="smart-bill-date-input" style="width:100%;padding:10px 12px;border:1.5px solid var(--pri,#0d6b8a);border-radius:8px;font-size:15px;color:#222;background:#fff;outline:none;font-family:Arial,sans-serif"/>
+      <div id="smart-bill-date-section" style="display:none;background:#f0f8ff;border:1.5px solid var(--pri,#0b7061);border-radius:12px;padding:14px 16px">
+        <div style="font-size:11px;font-weight:700;color:var(--pri,#0b7061);margin-bottom:8px;letter-spacing:.4px;text-transform:uppercase">📅 Select the Bill date</div>
+        <input type="date" id="smart-bill-date-input" style="width:100%;padding:10px 12px;border:1.5px solid var(--pri,#0b7061);border-radius:8px;font-size:15px;color:#222;background:#fff;outline:none;font-family:Arial,sans-serif"/>
         <div id="smart-bill-date-hint" style="font-size:11px;color:#888;margin-top:6px;min-height:16px"></div>
         <div style="display:flex;gap:8px;margin-top:10px">
-          <button onclick="smartBillConfirmDate()" style="flex:1;background:var(--pri,#0d6b8a);color:#fff;border:none;border-radius:9px;padding:12px;font-size:14px;font-weight:700;cursor:pointer">✔ Confirm</button>
+          <button onclick="smartBillConfirmDate()" style="flex:1;background:var(--pri,#0b7061);color:#fff;border:none;border-radius:9px;padding:12px;font-size:14px;font-weight:700;cursor:pointer">✔ Confirm</button>
           <button onclick="smartBillCancelDatePicker()" style="background:#f0f0f0;color:#666;border:none;border-radius:9px;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer">✕</button>
         </div>
       </div>
@@ -27880,7 +27890,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
     <div id="pf-merge-modal-body" style="padding:14px 16px;max-height:70vh;overflow-y:auto"></div>
     <div style="padding:12px 16px;border-top:1px solid #e8edf0;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;background:#fafbfc">
-      <button onclick="pfKeepAllSeparate()" class="btn bo" style="color:#0d6e8a;border-color:#0d6e8a">➕ Add All Without Merge</button>
+      <button onclick="pfKeepAllSeparate()" class="btn bo" style="color:#0c7263;border-color:#0c7263">➕ Add All Without Merge</button>
       <button onclick="pfCloseMergeModal()" class="btn bo">Skip All</button>
       <button onclick="pfApplyMergeDecisions()" class="btn bp" id="pf-merge-apply-btn">OK Apply Merges</button>
     </div>
@@ -28203,7 +28213,7 @@ function _nivaShowFBPopup(){
   pop.style.cssText = 'width:92%;max-width:320px;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.28);border:1px solid #e0e8ee;overflow:hidden;font-family:inherit;pointer-events:all';
 
   pop.innerHTML =
-    '<div style="background:linear-gradient(135deg,#0d6b8a,#0a5470);padding:12px 14px;display:flex;align-items:center;gap:8px">'
+    '<div style="background:linear-gradient(135deg,#0b7061,#0b6f60);padding:12px 14px;display:flex;align-items:center;gap:8px">'
     +'<div style="width:10px;height:10px;border-radius:50%;background:'+dotColor+';flex-shrink:0"></div>'
     +'<span style="color:#fff;font-weight:700;font-size:13px">Firebase Sync</span>'
     +'<span style="margin-left:auto;color:rgba(255,255,255,.8);font-size:11px">'+dotLabel+'</span>'
@@ -28438,7 +28448,7 @@ function _nivaShowRTDetail(){
     try{ return localStorage.getItem('niva_last_sync_ts') || 'Never'; }catch(e){ return 'Unknown'; }
   })();
 
-  pop.innerHTML = '<div style="font-weight:700;font-size:13px;margin-bottom:10px;color:var(--pri,#0d6b8a)">🔄 Real-time Sync Status</div>'
+  pop.innerHTML = '<div style="font-weight:700;font-size:13px;margin-bottom:10px;color:var(--pri,#0b7061)">🔄 Real-time Sync Status</div>'
     +'<table style="width:100%;border-collapse:collapse;font-size:11px">'
     +'<tr><td style="padding:3px 0;color:#888;width:130px">Network</td><td style="font-weight:700;color:'+(online?'#1b6e35':'#c0392b')+'">'+(online?'🟢 Online':'🔴 Offline')+'</td></tr>'
     +'<tr><td style="padding:3px 0;color:#888">Firebase Listener</td><td style="font-weight:700;color:'+(fbActive?'#1b6e35':'#888')+'">'+(fbActive?'✅ Active':'⚪ Inactive')+'</td></tr>'
@@ -28787,7 +28797,7 @@ window.nivaShowAuditViewer = function(){
     var t = new Date(e.ts);
     var timeStr = t.toLocaleDateString() + ' ' + t.toLocaleTimeString();
     var actionColor = {
-      create:'#1b6e35', update:'#0d6b8a', delete:'#c0392b',
+      create:'#1b6e35', update:'#0b7061', delete:'#c0392b',
       conflict:'#e67e22', merge:'#6a3d8a', restore:'#8a5d0a'
     }[e.action] || '#555';
     return '<tr style="border-bottom:1px solid #f0f3f5">'
@@ -28804,7 +28814,7 @@ window.nivaShowAuditViewer = function(){
   overlay.innerHTML =
     '<div style="background:#fff;border-radius:12px;width:96%;max-width:860px;max-height:90vh;'
     +'overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 48px rgba(0,0,0,.25)">'
-    +'<div style="background:var(--pri,#0d6b8a);padding:16px 18px;display:flex;align-items:center;justify-content:space-between">'
+    +'<div style="background:var(--pri,#0b7061);padding:16px 18px;display:flex;align-items:center;justify-content:space-between">'
     +'<div style="color:#fff;font-size:15px;font-weight:700">📋 Enterprise Audit Trail ('+log.length+' entries)</div>'
     +'<button onclick="document.getElementById(\'niva-audit-modal\').remove()" '
     +'style="background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer">✕</button>'
@@ -28824,7 +28834,7 @@ window.nivaShowAuditViewer = function(){
     +(log.length === 0 ? '<div style="text-align:center;padding:32px;color:#aaa">No audit entries yet</div>' : '')
     +'</div>'
     +'<div style="padding:10px 14px;border-top:1px solid #e0e8ee;background:#f8fafc;display:flex;gap:8px;align-items:center">'
-    +'<button onclick="nivaExportAuditLog()" style="background:#0d6b8a;color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:11px;font-weight:700;cursor:pointer">⬇ Export CSV</button>'
+    +'<button onclick="nivaExportAuditLog()" style="background:#0b7061;color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:11px;font-weight:700;cursor:pointer">⬇ Export CSV</button>'
     +'<span style="font-size:11px;color:#aaa;margin-left:auto">Showing last 200 of '+_nivaAuditIDBStore.length+' total entries</span>'
     +'</div>'
     +'</div>';
@@ -29026,7 +29036,7 @@ function _updateHealthUI(){
   var lastSync = (function(){ try{ var t=localStorage.getItem('niva_last_sync_ts'); return t?new Date(parseInt(t)).toLocaleTimeString():'Never'; }catch(e){return 'Unknown';} })();
 
   panel.innerHTML =
-    '<div style="font-size:12px;font-weight:700;color:var(--pri,#0d6b8a);margin-bottom:8px">⚡ System Health Monitor</div>'
+    '<div style="font-size:12px;font-weight:700;color:var(--pri,#0b7061);margin-bottom:8px">⚡ System Health Monitor</div>'
     +'<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;box-sizing:border-box">'
     +'<tr><td style="padding:3px 4px 3px 0;color:#888;width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Firebase Status</td>'
     +'<td style="font-weight:700;color:'+fbColor+';overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+fbLabel+'</td></tr>'
