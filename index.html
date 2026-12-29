@@ -26015,6 +26015,28 @@ body>#tab-dashboard.act{display:flex;flex-direction:column}
 }
 }
 </style>
+<style id="niva-amt-css">
+/* laptop: money amounts and card numbers in bold */
+@media screen and (min-width:769px){
+html body .stats .stat .vl,html body .stats .stat .vl *{font-weight:800!important}
+html body .niva-amt,html body .niva-amt *:not(button){font-weight:800!important}
+html body #dtable .niva-amt,html body #dtable .niva-amt *:not(button),html body #dash-today-appt-box .niva-amt{font-weight:800!important}
+}
+</style>
+<script id="niva-amt">
+(function(){
+  var money=/^\s*[-+]?\s*\u20B9\s*[-+]?[\d,]/;
+  function mark(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), n;
+    while((n=w.nextNode())){
+      var el=n.parentElement;
+      if(el && money.test(n.nodeValue) && !/^(SCRIPT|STYLE|OPTION|BUTTON)$/.test(el.tagName)) el.classList.add('niva-amt');
+    }
+  }
+  var t; new MutationObserver(function(){clearTimeout(t);t=setTimeout(mark,120)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  mark();
+})();
+</script>
 </body>
 </html>
 
