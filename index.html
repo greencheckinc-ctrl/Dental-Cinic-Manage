@@ -26045,6 +26045,25 @@ html body #dtable .niva-amt,html body #dtable .niva-amt *:not(button),html body 
   mark();
 })();
 </script>
+<script id="niva-fbdot">
+/* Header Firebase dot: turn green as soon as a real signed-in read succeeds */
+(function(){
+  var busy=false, last=0, timer=null;
+  function check(){
+    var dot=document.getElementById('tb-fb-dot'), lbl=document.getElementById('tb-fb-label');
+    var ind=document.getElementById('tb-fb-indicator');
+    if(!dot||!lbl||!ind||ind.classList.contains('tb-indicator-hidden')) return;
+    if(typeof fbGET!=='function'||typeof setFBStatus!=='function'||!navigator.onLine) return;
+    if(/Live|Conn/.test(lbl.textContent)){ dot.style.background='#22c55e'; dot.style.animation='none'; return; }
+    if(busy||Date.now()-last<8000) return;
+    busy=true; last=Date.now();
+    fbGET('_ping').then(function(){
+      setFBStatus('connected','Connected','#22c55e');
+    }).catch(function(){}).then(function(){ busy=false; });
+  }
+  setInterval(check,3000);
+})();
+</script>
 </body>
 </html>
 
