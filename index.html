@@ -1214,6 +1214,10 @@ function showLockAfterSplash(){
           <canvas id="dash-income-chart" style="position:absolute;top:0;left:0;width:100%;height:100%;display:block;"></canvas>
           <div id="dash-income-chart-empty" style="display:none;text-align:center;padding:32px;color:#bbb;font-size:12px;">No data yet</div>
         </div>
+        <div id="dash-income-avg" style="display:none;justify-content:center;gap:clamp(8px,2.5vw,36px);white-space:nowrap;border-top:1px solid #e0e8ee;padding-top:10px;margin-top:8px;font-size:clamp(9px,2.5vw,14px);font-weight:700;color:#334155;flex-shrink:0;">
+          <span>Average income / month: <b id="dash-avg-inc" style="color:#1b6e35;font-family:NivaAmount,Calibri,sans-serif;font-size:1.15em"></b></span>
+          <span>Average expense / month: <b id="dash-avg-exp" style="color:#c0392b;font-family:NivaAmount,Calibri,sans-serif;font-size:1.15em"></b></span>
+        </div>
       </div>
     </div>
 
@@ -10033,6 +10037,14 @@ function _renderIncomeGraphNow(){
 
   const allVals=months.flatMap(m=>[m.billed,m.collected,m.pending,m.expense]);
   const hasData=allVals.some(v=>v>0);
+  // Monthly averages (from the first month that has data, current month included)
+  const avgBox=document.getElementById('dash-income-avg');
+  if(avgBox){
+    avgBox.style.display=hasData?'flex':'none';
+    const avg=k=>cur+Math.round(months.reduce((t,m)=>t+m[k],0)/months.length).toLocaleString('en-IN');
+    document.getElementById('dash-avg-inc').textContent=avg('collected');
+    document.getElementById('dash-avg-exp').textContent=avg('expense');
+  }
   if(!hasData){
     canvas.style.display='none';
     if(emptyEl) emptyEl.style.display='block';
