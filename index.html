@@ -653,6 +653,17 @@ tr:hover td{background:#f9fbfc}
 .dash-chart-wrap>canvas{position:absolute;top:0;left:0;width:100% !important;height:100% !important;display:block;}
 @media(max-width:768px){.dash-chart-wrap{min-height:260px;flex:none;height:260px;}}
 </style>
+<script id="niva-booked-badge">
+/* A bill made automatically when booking an appointment has no amount yet: do not call it "Paid" */
+function nivaBadge(b,attr){
+  var label=b.status==='Paid'?'Paid':(b.status||'Pending'), cls=b.status==='Paid'?'bpd':'bpn';
+  if(b._fromAppt && !Number(b.total)){
+    var came=(typeof appointments!=='undefined')&&appointments.some(function(a){return a.billId===b.id&&a.status==='Done';});
+    label=came?'Arrived':'Booked'; cls='bpn';
+  }
+  return '<span class="badge '+cls+'"'+(attr||'')+'>'+label+'</span>';
+}
+</script>
 <script id="niva-early-theme">
 (function(){try{
   var c=(JSON.parse(localStorage.getItem('niva_settings')||'null')||{}).theme;c=c&&c.color;
@@ -9766,7 +9777,7 @@ function renderDash(){
             <div style="text-align:right;flex-shrink:0">
               <div style="font-size:11px;color:#888">${b.id}</div>
               <div style="font-size:13px;font-weight:700;color:var(--pri);margin-top:2px">${cur}${b.total.toLocaleString('en-IN')}</div>
-              <span class="badge ${b.status==='Paid'?'bpd':'bpn'}" style="margin-top:4px;display:inline-block">${b.status}</span>
+              ${nivaBadge(b,' style="margin-top:4px;display:inline-block"')}
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-bottom:10px;">
@@ -9812,7 +9823,7 @@ function renderDash(){
             <span style="color:#1b6e35;font-weight:700">✅ Paid ${cur}${_coll.toLocaleString('en-IN')}</span>
             ${_pend>0?`<span style="color:#e67e22;font-weight:700">⏳ ${cur}${_pend.toLocaleString('en-IN')}</span>`:''}
             <span class="badge bm">${_lb.mode}</span>
-            <span class="badge ${_lb.status==='Paid'?'bpd':'bpn'}">${_lb.status}</span>
+            ${nivaBadge(_lb)}
           </div>`:''}
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px">
             ${_lb?`<button class="btn bo sm vb-action" data-action="viewbill" data-id="${_lb.id}" style="font-size:13px;padding:10px 8px;text-align:center;border-radius:7px">📄 View Bill</button>`:''}
@@ -9851,7 +9862,7 @@ function renderDash(){
       var amtCell=amt>0?('<strong>'+cur+amt.toLocaleString('en-IN')+'</strong>'):'<span style="color:#aaa">&mdash;</span>';
       var collCell=coll>0?('<span style="color:#1b6e35;font-weight:700">'+cur+coll.toLocaleString('en-IN')+'</span>'):'<span style="color:#aaa">&mdash;</span>';
       var pendCell=pend>0?('<span style="color:#e67e22;font-weight:700">'+cur+pend.toLocaleString('en-IN')+'</span>'):'<span style="color:#aaa">&mdash;</span>';
-      var billStatus=linkedBill?(linkedBill.status==='Paid'?'<span class="badge bpd">Paid</span>':'<span class="badge bpn">Pending</span>'):'<span class="badge bpd">&#10003; Done</span>';
+      var billStatus=linkedBill?nivaBadge(linkedBill):'<span class="badge bpd">&#10003; Done</span>';
       return '<tr style="background:#f0fff4">'
         +'<td><strong style="color:#1b6e35">'+billId+'</strong></td>'
         +'<td>'+a.patient+'<br><span style="font-size:10px;color:#888">'+(a.phone||'')+'</span></td>'
@@ -9883,7 +9894,7 @@ function renderDash(){
       <td style="font-weight:700">${cur}${b.total.toLocaleString('en-IN')}</td>
       <td style="font-weight:700;color:#1b6e35">${cur}${collected.toLocaleString('en-IN')}</td>
       <td style="font-weight:700;color:${pendAmt>0?'#e67e22':'#aaa'}">${pendAmt>0?cur+pendAmt.toLocaleString('en-IN'):'--'}</td>
-      <td><span class="badge ${b.status==='Paid'?'bpd':'bpn'}">${b.status}</span></td>
+      <td>${nivaBadge(b)}</td>
       <td style="min-width:110px">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;width:108px">
           <button class="btn bo sm vb-action" data-action="viewbill" data-id="${(b.id||'').trim()}" style="font-size:10px;padding:4px 2px;text-align:center;width:100%">📄 Bill</button>
@@ -10754,7 +10765,7 @@ function renderDashAppts(){
               </div>
             </div>
             ${a.doctor?`
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;margin-left:42px;padding:4px 8px;background:#f7f7fb;border-radius:6px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;margin-left:42px;padding:4px 0 4px 8px;background:#f7f7fb;border-radius:6px">
               <div style="font-size:11px;color:#555;overflow:hidden;text-overflow:ellipsis">👨‍⚕️ ${a.doctor}</div>
               <div style="display:flex;gap:6px;flex-shrink:0;margin-left:auto">
                 <button class="btn sm vb-action niva-abtn" data-action="docremindwa" data-id="${a.id}" title="WhatsApp to Dr." style="background:#e8f5ee;color:#1b6e35;border:1px solid #a8d5b8">📲<span>Dr. WA</span></button>
@@ -12415,7 +12426,7 @@ function renderCB(){
             <div style="text-align:right;flex-shrink:0">
               <div style="font-size:17px;font-weight:700;color:#1b6e35">${cur}${(row._payAmt||0).toLocaleString('en-IN')}</div>
               ${_rowBal>0?`<div style="font-size:11px;color:#e67e22;font-weight:700">Bal: ${cur}${_rowBal.toLocaleString('en-IN')}</div>`:''}
-              <span class="badge ${row.status==='Paid'?'bpd':'bpn'}" style="margin-top:4px;display:inline-block">${row.status}</span>
+              ${nivaBadge(row,' style="margin-top:4px;display:inline-block"')}
               <div style="font-size:11px;color:#888;margin-top:2px"><span class="badge bm">${row._payMode}</span>${row._payRef?'<span style="font-size:10px;color:var(--pri);font-weight:700;margin-left:4px">Ref: '+row._payRef+'</span>':''}</div>
             </div>
           </div>
@@ -12445,7 +12456,7 @@ function renderCB(){
             </div>
             <div style="text-align:right;flex-shrink:0">
               <div style="font-size:17px;font-weight:700;color:#c0392b">${cur}${row.amt.toLocaleString('en-IN')}</div>
-              <span class="badge ${row.status==='Paid'?'bpd':'bpn'}" style="margin-top:4px;display:inline-block">${row.status}</span>
+              ${nivaBadge(row,' style="margin-top:4px;display:inline-block"')}
             </div>
           </div>
           <div style="display:flex;gap:6px;margin-top:8px">
@@ -12474,7 +12485,7 @@ function renderCB(){
         <td style="color:#1b6e35;font-weight:700">${cur}${(row._payAmt||0).toLocaleString('en-IN')}</td>
         <td style="color:#c0392b;font-weight:700">--</td>
         <td style="color:#e67e22;font-weight:700">${_rowBal>0?cur+_rowBal.toLocaleString('en-IN'):'--'}</td>
-        <td><span class="badge ${row.status==='Paid'?'bpd':'bpn'}">${row.status}</span></td>
+        <td>${nivaBadge(row)}</td>
         <td><div class="acts">
           <button class="btn bo sm vb-action" data-action="viewbill" data-id="${row.id}">Bill</button>
           <button class="btn brec sm vb-action" data-action="recdirect" data-id="${row.id}">Receipt</button>
@@ -12495,7 +12506,7 @@ function renderCB(){
         <td style="color:#1b6e35;font-weight:700">--</td>
         <td style="color:#c0392b;font-weight:700">${row.status==='Paid'?cur+row.amt.toLocaleString('en-IN'):'--'}</td>
         <td style="color:#c0392b;font-weight:700">${row.status==='Pending'?cur+row.amt.toLocaleString('en-IN'):'--'}</td>
-        <td><span class="badge ${row.status==='Paid'?'bpd':'bpn'}">${row.status}</span></td>
+        <td>${nivaBadge(row)}</td>
         <td><div class="acts">
           <button class="btn bo sm vb-action" data-action="editexp" data-id="${row.id}">&#9998; Edit</button>
           ${row.status!=='Paid'?`<button class="btn bg sm vb-action" data-action="markexppaid" data-id="${row.id}">&#10003; Paid</button>`:''}
@@ -12650,7 +12661,7 @@ function _vbRowMobile(b, cur){
       <div style="text-align:right;flex-shrink:0">
         <div style="font-size:17px;font-weight:700;color:var(--pri)">${cur}${b.total.toLocaleString('en-IN')}</div>
         ${balAmt>0?`<div style="font-size:12px;color:#c0392b;font-weight:700">Pending: ${cur}${balAmt.toLocaleString('en-IN')}</div>`:''}
-        <span class="badge ${b.status==='Paid'?'bpd':'bpn'}" style="margin-top:4px;display:inline-block">${b.status}</span>
+        ${nivaBadge(b,' style="margin-top:4px;display:inline-block"')}
       </div>
     </div>
     ${treatmentText?`<div style="font-size:12px;color:#555;margin-bottom:10px;background:#f7fbfd;padding:6px 10px;border-radius:7px;border-left:3px solid var(--pri)">🦷 ${treatmentText}</div>`:''}
@@ -12686,7 +12697,7 @@ function _vbRowDesktop(b, cur){
     <td style="font-size:11px;max-width:140px;color:#333;line-height:1.5">${treatmentList}</td>
     <td style="font-weight:700">${cur}${b.total.toLocaleString('en-IN')}${(()=>{const _tp=(b.paidNow||0)+(b.payHistory||[]).reduce((s,p)=>s+(p.amt||0),0);const _bal=b.total-_tp;return (_bal>0&&b.status!=='Paid')?`<br><span style="font-size:10px;color:#c0392b;font-weight:600">Bal: ${cur}${_bal.toLocaleString('en-IN')}</span>`:'';})()}${b.payHistory&&b.payHistory.length?`<br><span style="font-size:10px;color:#1b6e35">${b.payHistory.length} payment${b.payHistory.length>1?'s':''}</span>`:''}</td>
     <td>${b.mode}</td>
-    <td><span class="badge ${b.status==='Paid'?'bpd':'bpn'}">${b.status}</span></td>
+    <td>${nivaBadge(b)}</td>
     <td><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:258px">
       <button class="btn bo sm vb-action" data-action="viewbill" data-id="${(b.id||'').trim()}" style="font-size:11px;height:28px;display:flex;align-items:center;justify-content:center;white-space:nowrap">&#128196; View</button>
       <button class="btn bp sm vb-action" data-action="printbill" data-id="${(b.id||'').trim()}" style="font-size:11px;height:28px;display:flex;align-items:center;justify-content:center;white-space:nowrap">&#128424; Bill</button>
@@ -26239,6 +26250,13 @@ html body #dtable .niva-amt,html body #dtable .niva-amt *:not(button),html body 
   document.addEventListener('keydown',pick);
 })();
 </script>
+<style id="niva-row-btns">
+@media screen and (min-width:701px){
+  #dtable td:last-child>div{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;width:auto!important;align-items:center}
+  #dtable td:last-child>div>div:empty{display:none}
+  #dtable td:last-child button{width:96px!important;min-width:96px!important;height:34px!important;min-height:34px!important;margin:0!important;padding:0 4px!important;font-size:11px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:4px;white-space:nowrap;border-radius:7px!important;box-sizing:border-box}
+}
+</style>
 </body>
 </html>
 
