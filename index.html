@@ -26289,6 +26289,9 @@ body:not(.niva-admin) #tab-expenses>*:not(#niva-expadd){display:none!important}
 #niva-expadd h3{margin:0 0 14px;color:var(--pri);font-size:16px}
 #niva-expadd button{padding:12px 28px;font-size:14px}
 #niva-expadd p{margin:12px 0 0;color:#1b6e35;font-weight:700;min-height:18px;font-size:13px}
+body:not(.niva-unlocked) .nav button.niva-sub,body:not(.niva-unlocked) .mob-drawer nav button.niva-sub{display:none!important}
+.niva-admin-btn::after{content:" \25B8"}
+body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
 #niva-pin{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 #niva-pin form{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:320px;display:flex;flex-direction:column;gap:10px}
 #niva-pin h3{margin:0;font-size:16px;color:var(--pri)}
@@ -26403,6 +26406,7 @@ body:not(.niva-admin) #tab-expenses>*:not(#niva-expadd){display:none!important}
     wait.querySelector('#npin-x').addEventListener('click',function(){checking=false;});
   }
   function highlight(){
+    document.body.classList.toggle('niva-unlocked',unlocked);
     var admin=document.body.classList.contains('niva-admin');
     document.querySelectorAll('.niva-admin-btn').forEach(function(b){b.classList.toggle('act',admin&&document.getElementById('tab-dashboard').classList.contains('act'));});
   }
@@ -26455,7 +26459,7 @@ body:not(.niva-admin) #tab-expenses>*:not(#niva-expadd){display:none!important}
       b.innerHTML=(drawer?'<span class="mdi">'+icon+'</span> ':icon+' ')+text;
       b.onclick=function(){
         var go=function(){ entering=true; window.showTab(tab,b); entering=false; };
-        ask(go); if(drawer&&typeof closeMobDrawer==='function') closeMobDrawer();
+        ask(go); if(drawer&&tab!=='dashboard'&&typeof closeMobDrawer==='function') closeMobDrawer();
       };
       return b;
     };
