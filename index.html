@@ -2099,6 +2099,7 @@ function showLockAfterSplash(){
       <option>X-Ray / Radiology</option>
       <option>Housekeeping</option>
       <option>Maintenance</option>
+      <option>Consultation</option>
       <option>Professional Fee</option>
       <option>Internet / Telephone</option>
       <option>Printing / Stationery</option>
@@ -2171,6 +2172,7 @@ function showLockAfterSplash(){
           <option>X-Ray / Radiology</option>
           <option>Housekeeping</option>
           <option>Maintenance</option>
+          <option>Consultation</option>
           <option>Professional Fee</option>
           <option>Internet / Telephone</option>
           <option>Printing / Stationery</option>
@@ -2345,7 +2347,7 @@ function showLockAfterSplash(){
               <option>Staff Salary</option><option>Medicine / Drug</option>
               <option>Sterilization Supply</option><option>Impression Material</option>
               <option>X-Ray / Radiology</option><option>Housekeeping</option>
-              <option>Maintenance</option><option>Professional Fee</option>
+              <option>Maintenance</option><option>Consultation</option><option>Professional Fee</option>
               <option>Internet / Telephone</option><option>Printing / Stationery</option>
               <option>Other</option>
             </select>
@@ -26491,6 +26493,100 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
   var dash=document.getElementById('nav-dashboard');
   if(dash&&dash.classList.contains('act')) try{opd();}catch(e){}
   setTimeout(opd,1500);
+})();
+</script>
+<script id="niva-billno">
+/* One bill number per bill across devices: ask Firebase for the latest number and reserve it before saving */
+(function(){
+  var orig=window.saveBillWithSync, busy=false;
+  function on(){ var c=(typeof CFG!=='undefined'&&CFG.firebase)||{}; return !!(c.dburl&&c.email&&c.password&&typeof fbSignIn==='function'&&navigator.onLine!==false); }
+  function prefix(){ return CFG.billing.prefix||'RCP'; }
+  function limit(p,ms){ return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'));},ms);})]); }
+  /* highest number used in the cloud -> next number for this device */
+  function latest(){
+    return fbSignIn().then(function(){ return fetch(fbUrl('bills')+'&shallow=true'); })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(keys){
+        var head=fbSafeKey(prefix()+'-'), max=0;
+        Object.keys(keys||{}).forEach(function(k){ if(k.indexOf(head)===0){ var n=parseInt(k.slice(head.length)); if(n>max) max=n; } });
+        if(max+1>(parseInt(CFG.billing.nextNum)||0)) CFG.billing.nextNum=max+1;
+        return max+1;
+      });
+  }
+  /* create-if-absent, so two devices saving together cannot take the same number */
+  function reserve(tries){
+    var id=gid(), num=parseInt(id.slice((prefix()+'-').length));
+    return fetch(fbUrl('bill_numbers/'+fbSafeKey(id)),{method:'PUT',headers:{'Content-Type':'application/json','if-match':'null_etag'},body:JSON.stringify(Date.now())})
+      .then(function(r){ if(r.status===412&&tries>0){ CFG.billing.nextNum=num+1; return reserve(tries-1); } });
+  }
+  function hint(){
+    if(!on()) return;
+    limit(latest(),6000).then(function(){ var el=document.getElementById('nb-billno'); if(el) el.placeholder='Auto -> '+gid(); }).catch(function(){});
+  }
+  window.saveBillWithSync=function(){
+    if(busy) return;
+    var self=this, args=arguments, no=document.getElementById('nb-billno'), name=document.getElementById('nb-nm');
+    if(!on()||(no&&no.value.trim())||!(name&&name.value.trim())) return orig.apply(self,args);
+    busy=true;
+    var btn=document.querySelector('[onclick="saveBillWithSync()"]'); if(btn) btn.disabled=true;
+    limit(latest().then(function(){ return reserve(8); }),6000).catch(function(e){ console.warn('bill number check:',e.message); window._nivaNoCloud=true; })
+      .then(function(){ busy=false; if(btn) btn.disabled=false; try{ orig.apply(self,args); } finally{ window._nivaNoCloud=false; } });
+  };
+  var tab=window.showTab;
+  window.showTab=function(name){ var r=tab.apply(this,arguments); if(name==='newbill'||name==='appointments') hint(); return r; };
+
+  /* No internet: give a temporary number; the real one is given in time order when internet returns */
+  var realGid=window.gid, realSync=window.fbSyncBill, fixing=false;
+  function configured(){ var c=(typeof CFG!=='undefined'&&CFG.firebase)||{}; return !!(c.dburl&&c.email&&c.password); }
+  function isTemp(id){ return /-OFF[0-9A-Z]+$/.test(String(id||'')); }
+  window.gid=function(){
+    if(configured()&&(navigator.onLine===false||window._nivaNoCloud))
+      return prefix()+'-OFF'+Date.now().toString(36).toUpperCase().slice(-6)+Math.floor(Math.random()*36).toString(36).toUpperCase();
+    return realGid();
+  };
+  window.fbSyncBill=function(b){
+    if(b&&isTemp(b.id)){ setTimeout(fix,1500); return Promise.resolve(true); }   /* not uploaded under a temporary number */
+    return realSync.apply(this,arguments);
+  };
+  function swap(o,a,b){   /* replace the temporary number wherever it was copied */
+    var hit=false;
+    if(o&&typeof o==='object') Object.keys(o).forEach(function(k){
+      var v=o[k];
+      if(typeof v==='string'){ if(v.indexOf(a)>=0){ o[k]=v.split(a).join(b); hit=true; } }
+      else if(swap(v,a,b)) hit=true;
+    });
+    return hit;
+  }
+  function renumber(bill){
+    return reserve(8).then(function(){
+      var old=bill.id, id=realGid();
+      bill.id=id; bill.updatedAt=Date.now(); bill.version=(bill.version||0)+1;
+      var n=parseInt(id.slice((prefix()+'-').length)); if(n) CFG.billing.nextNum=n+1;
+      sv(); realSync(bill);
+      fbPUT('bills/'+fbSafeKey(old),null).catch(function(){});
+      appointments.forEach(function(a){ if(swap(a,old,id)){ a.updatedAt=Date.now(); fbSyncAppt(a); } }); svAppt();
+      if(typeof patientFiles!=='undefined'){ patientFiles.forEach(function(p){ if(swap(p,old,id)){ p.updatedAt=Date.now(); fbSyncPF(p); } }); svPF(); }
+      try{ localStorage.setItem('niva_cfg',JSON.stringify(CFG)); }catch(e){}
+      if(typeof showToast==='function') showToast('Offline bill '+old+' is now '+id);
+    });
+  }
+  function fix(){
+    if(fixing||!on()||!configured()) return;
+    var me=typeof nivaDeviceId==='function'?nivaDeviceId():'';
+    var list=bills.filter(function(b){ return isTemp(b.id)&&(!b.deviceId||b.deviceId===me); })
+      .sort(function(a,b){ return (a.createdAt||a.updatedAt||0)-(b.createdAt||b.updatedAt||0); });
+    if(!list.length) return;
+    fixing=true;
+    list.reduce(function(chain,bill){ return chain.then(function(){ return limit(latest(),8000).then(function(){ return renumber(bill); }); }); },Promise.resolve())
+      .then(function(){ if(typeof renderDash==='function') renderDash(); })
+      .catch(function(e){ console.warn('offline bill numbers:',e.message); })
+      .then(function(){ fixing=false; });
+  }
+  window.addEventListener('online',function(){ setTimeout(fix,1500); });
+  setTimeout(fix,6000);
+  setInterval(fix,30000);
+  setTimeout(hint,5000);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) hint(); });
 })();
 </script>
 </body>
