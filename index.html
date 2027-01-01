@@ -26589,6 +26589,57 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) hint(); });
 })();
 </script>
+<script id="niva-appt-rename">
+/* "Edit" button on appointment rows: correct the patient's name */
+(function(){
+  var SEL='button[data-action="dashreschedule"],button[data-action="apptreschedule"]';
+  function add(){
+    document.querySelectorAll(SEL).forEach(function(r){
+      var id=r.getAttribute('data-id');
+      if(!id||(r.previousElementSibling&&r.previousElementSibling.hasAttribute('data-niva-edit'))) return;
+      var b=r.cloneNode(false); b.classList.remove('vb-action'); b.removeAttribute('data-action'); b.removeAttribute('onclick'); b.removeAttribute('id'); b.removeAttribute('title');
+      b.type='button'; b.setAttribute('data-niva-edit',id);
+      b.innerHTML=b.classList.contains('niva-abtn')?'\u270F\uFE0F<span>Edit</span>':'\u270F\uFE0F Edit Name';
+      r.parentNode.insertBefore(b,r);
+    });
+  }
+  function stamp(o){ o.updatedAt=Date.now(); o.version=(o.version||0)+1; if(typeof nivaDeviceId==='function') o.deviceId=nivaDeviceId(); }
+  function rename(id){
+    var a=appointments.find(function(x){return x.id===id;}); if(!a) return;
+    var v=prompt('Patient name:',a.patient||''); if(v===null) return;
+    v=v.trim(); if(!v||v===a.patient) return;
+    /* the empty bill made at booking time (and its patient file) is renamed too; real bills are left alone */
+    var stub=bills.find(function(b){return b.id===a.billId&&b._fromAppt&&!Number(b.total);});
+    var list=stub?appointments.filter(function(x){return x.billId===stub.id;}):[a];
+    if(list.indexOf(a)<0) list.push(a);
+    list.forEach(function(x){ x.patient=v; stamp(x); });
+    svAppt(); list.forEach(function(x){ fbSyncAppt(x); });
+    if(stub){
+      var old=stub.patient; stub.patient=v; stamp(stub); sv(); fbSyncBill(stub);
+      if(typeof patientFiles!=='undefined'){
+        var changed=patientFiles.filter(function(p){
+          var t=p.treatments||[];
+          return String(p.name||'').trim().toLowerCase()===String(old||'').trim().toLowerCase() &&
+            t.every(function(x){return x._billId===stub.id||String(x.notes||'').indexOf(stub.id)>=0;}) &&
+            !bills.some(function(b){return b.id!==stub.id&&String(b.patient||'').trim().toLowerCase()===String(old||'').trim().toLowerCase();});
+        });
+        changed.forEach(function(p){ p.name=v; stamp(p); fbSyncPF(p); });
+        if(changed.length) svPF();
+      }
+    }
+    if(typeof renderDash==='function') renderDash();
+    var tab=document.getElementById('tab-appointments');
+    if(tab&&tab.classList.contains('act')) renderApptTabFull();
+    if(typeof showToast==='function') showToast('Name updated: '+v);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-niva-edit]');
+    if(b){ e.preventDefault(); e.stopPropagation(); rename(b.getAttribute('data-niva-edit')); }
+  },true);
+  new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
+  add();
+})();
+</script>
 </body>
 </html>
 
