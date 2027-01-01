@@ -26437,17 +26437,17 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
       var fee=Number(b.consult)||0;
       var paid=b.status==='Paid'?(Number(b.total)||0):(Number(b.paidNow)||0)+(b.payHistory||[]).reduce(function(t,p){return t+(Number(p.amt)||0);},0);
       total+=Math.min(fee,paid); seen[String(b.patient).toLowerCase().trim()]=1;
-      list.push([b.patient,b.phone,fee]);
+      list.push([b.patient,b.phone,fee,b.id]);
     });
     (typeof appointments!=='undefined'?appointments:[]).forEach(function(a){
       var k=String(a.patient).toLowerCase().trim();
-      if(a.date===tod&&a.status==='Done'&&!seen[k]){seen[k]=1;list.push([a.patient,a.phone,0]);}
+      if(a.date===tod&&a.status==='Done'&&!seen[k]){seen[k]=1;list.push([a.patient,a.phone,0,'appt:'+a.id]);}
     });
     var html='<div class="opd-cards"><div class="opd-card"><span>OPD Collection Today</span><b>'+money(total)+'</b></div>'+
       '<div class="opd-card"><span>Patients Today</span><b>'+list.length+'</b></div></div>'+
       '<div class="opd-box"><div class="opd-head">Today\'s Patients</div>'+
-      (list.length?'<table><thead><tr><th>Patient</th><th>Mobile</th><th>OPD Amount</th></tr></thead><tbody>'+list.map(function(r){
-        return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1]||'')+'</td><td><b>'+money(r[2])+'</b></td></tr>';}).join('')+'</tbody></table>'
+      (list.length?'<table><thead><tr><th>Patient</th><th>Mobile</th><th>OPD Amount</th><th>Receipt</th></tr></thead><tbody>'+list.map(function(r){
+        return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1]||'')+'</td><td><b>'+money(r[2])+'</b></td><td>'+(r[3]?'<button type="button" class="opd-print" data-opd-receipt="'+esc(r[3])+'">\uD83D\uDDA8\uFE0F Print</button>':'\u2014')+'</td></tr>';}).join('')+'</tbody></table>'
         :'<div class="opd-none">No patients today yet.</div>')+'</div>';
     if(box._h!==html){box.innerHTML=html;box._h=html;}
   }
@@ -26638,6 +26638,50 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
   },true);
   new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
   add();
+})();
+</script>
+<style id="niva-opd-rcpt">
+#niva-opd th:nth-child(3),#niva-opd td:nth-child(3){text-align:right}
+#niva-opd th:nth-child(4),#niva-opd td:nth-child(4){text-align:center;width:90px}
+#niva-opd .opd-print{height:32px;padding:0 12px;border:1px solid #cfdde1;border-radius:7px;background:#f4f8f8;color:var(--pri);font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+@media (max-width:600px){#niva-opd th,#niva-opd td{padding:8px 6px;font-size:12px}#niva-opd th:nth-child(4),#niva-opd td:nth-child(4){width:auto}#niva-opd .opd-print{padding:0 7px}}
+</style>
+<script id="niva-opd-receipt">
+/* Small receipt for the OPD (consultation) amount only */
+(function(){
+  function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function print(id){
+    var b=bills.find(function(x){return x.id===id;});
+    if(!b&&id.indexOf('appt:')===0){   /* visit without a bill: a zero receipt */
+      var a=appointments.find(function(x){return x.id===id.slice(5);});
+      if(a) b={id:'\u2014',date:a.date,patient:a.patient,phone:a.phone,doctor:a.doctor,consult:0,total:0,paidNow:0,status:'Pending'};
+    }
+    if(!b) return;
+    var C=CFG.clinic||{}, cur=(CFG.billing&&CFG.billing.currency)||'\u20B9', fee=Number(b.consult)||0, logo=(CFG.logo||{}).data;
+    var paid=b.status==='Paid'?(Number(b.total)||0):(Number(b.paidNow)||0)+(b.payHistory||[]).reduce(function(t,p){return t+(Number(p.amt)||0);},0);
+    var got=Math.min(fee,paid), money=function(v){return cur+v.toLocaleString('en-IN');};
+    var row=function(k,v){return '<div class="r"><span>'+k+'</span><span>'+v+'</span></div>';};
+    var date=String(b.date||'').split('-').reverse().join('/'), time=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    openPrintWindow('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>OPD Receipt '+esc(b.id)+'</title><style>'+
+      'body{font-family:Arial,sans-serif;color:#000;margin:0;padding:12px}.box{max-width:300px;margin:0 auto}.c{text-align:center}'+
+      'h2{margin:4px 0;font-size:16px;text-transform:uppercase}.s{font-size:11px}.t{font-size:12px;font-weight:700;letter-spacing:2px;margin:8px 0}'+
+      '.r{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:2px 0}.r span:last-child{text-align:right;font-weight:700}'+
+      'hr{border:0;border-top:1px dashed #000;margin:8px 0}.amt{font-size:16px;font-weight:700}@page{margin:4mm}'+
+      '</style></head><body><div class="box"><div class="c">'+
+      (logo?'<img src="'+logo+'" style="max-height:56px">':'')+
+      '<h2>'+esc(C.name)+'</h2><div class="s">'+esc(C.addr)+'</div>'+(C.phone?'<div class="s">Tel: '+esc(C.phone)+'</div>':'')+
+      '<div class="t">OPD RECEIPT</div></div><hr>'+
+      row('Receipt No.',esc(b.id))+row('Date',date+' '+time)+row('Patient',esc(b.patient))+
+      (b.phone?row('Mobile',esc(b.phone)):'')+(b.doctor?row('Doctor',esc(b.doctor)):'')+
+      '<hr>'+row('OPD / Consultation',money(fee))+'<hr>'+
+      '<div class="r amt"><span>Received</span><span>'+money(got)+'</span></div>'+
+      (got<fee?row('Balance',money(fee-got)):(fee>0?row('Payment Mode',esc(b.mode)):''))+
+      '<div class="c s" style="margin-top:14px">Thank you</div></div></body></html>');
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('[data-opd-receipt]');
+    if(t){ e.preventDefault(); print(t.getAttribute('data-opd-receipt')); }
+  });
 })();
 </script>
 </body>
