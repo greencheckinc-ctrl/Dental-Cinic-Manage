@@ -9973,7 +9973,11 @@ function renderIncomeGraph(){
 (function(){
   if(typeof ResizeObserver === 'undefined') return;
   var _roTimer = null;
-  var ro = new ResizeObserver(function(){
+  var _roW = -1;
+  var ro = new ResizeObserver(function(list){
+    var w = Math.round(list[list.length-1].contentRect.width);
+    if(w === _roW) return;
+    _roW = w;
     clearTimeout(_roTimer);
     _roTimer = setTimeout(function(){ renderIncomeGraph(); }, 80);
   });
@@ -26099,7 +26103,22 @@ html body #dtable .niva-amt,html body #dtable .niva-amt *:not(button),html body 
 #dash-avg-table .niva-flt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;margin-top:10px}
 #dash-avg-table .niva-flt label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:#475569;margin:0;width:auto}
 #dash-avg-table .niva-flt select,#dash-avg-table .niva-flt input{width:150px;height:36px;margin:0;padding:4px 8px;border:1px solid #cfdde1;border-radius:7px;background:#fff;font-size:13px}
-#dash-avg-table .niva-flt button{height:36px;padding:0 16px;border:1px solid #cfdde1;border-radius:7px;background:#f4f8f8;font-weight:700;font-size:12px;cursor:pointer}
+#dash-avg-table .niva-flt button,#dash-avg-table .niva-nav button{height:36px;padding:0 16px;border:1px solid #cfdde1;border-radius:7px;background:#f4f8f8;font-weight:700;font-size:12px;cursor:pointer}
+#dash-avg-table .niva-scroll{overflow-x:auto;max-width:640px;margin:10px auto 0;-webkit-overflow-scrolling:touch}
+#dash-avg-table .niva-scroll table{margin:0 auto}
+#dash-avg-table .niva-scroll caption{position:sticky;left:0}
+#dash-avg-table .niva-scroll.many{--mw:132px}
+#dash-avg-table .niva-scroll.many table{width:calc(var(--mw) + (100% - var(--mw)) * var(--n) / 3);max-width:none;table-layout:fixed;border-collapse:separate;border-spacing:0;overflow:visible!important}
+#dash-avg-table .niva-scroll.many thead,#dash-avg-table .niva-scroll.many tbody,#dash-avg-table .niva-scroll.many tfoot,#dash-avg-table .niva-scroll.many tr{overflow:visible!important}
+#dash-avg-table .niva-scroll.many th:first-child,#dash-avg-table .niva-scroll.many td:first-child{position:sticky;left:0;z-index:1;width:var(--mw);background:#fff;border-right:1px solid #cfdde1}
+#dash-avg-table .niva-scroll.many thead th:first-child{background:var(--pri)!important}
+#dash-avg-table .niva-scroll.many tfoot td:first-child{background:#eef7f5}
+#dash-avg-table .niva-scroll.many caption{display:none}
+#dash-avg-table .niva-nav b{align-self:center;color:var(--pri);font-size:12px;text-transform:uppercase;text-align:center}
+#dash-avg-table .niva-nav{display:flex;justify-content:space-between;max-width:640px;margin:10px auto 0}
+#dash-avg-table .niva-nav button{padding:5px 14px;height:32px}
+@media (max-width:600px){#dash-avg-table .niva-scroll th,#dash-avg-table .niva-scroll td{padding:7px 5px!important;font-size:12px}#dash-avg-table .niva-scroll.many{--mw:104px}}
+#dash-avg-table .niva-all{text-align:center;font-size:13px;color:#334155;margin:8px 0 0}
 #dash-avg-table .niva-none{text-align:center;color:#94a3b8;font-size:13px;margin:14px 0}
 </style>
 <script id="niva-avg-table-js">
@@ -26123,10 +26142,11 @@ html body #dtable .niva-amt,html body #dtable .niva-amt *:not(button),html body 
   function period(){
     var t=today(), first=firstDate(), a, b, label;
     if(from||to){ a=from||first; b=to||t; label=fmt(a)+' to '+fmt(b); }
-    else if(year){ a=year+'-01-01'; b=year+'-12-31'; label='Year '+year; }
-    else{ var n=new Date(); var d=new Date(n.getFullYear(),n.getMonth()-11,1);
+    else if(year&&year!=='l12'){ a=year+'-01-01'; b=year+'-12-31'; label='Year '+year; }
+    else if(year==='l12'){ var n=new Date(); var d=new Date(n.getFullYear(),n.getMonth()-11,1);
       a=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01'; b=t; label='Last 12 months';
       var g=window._nivaAvg&&window._nivaAvg.months[0]; if(g&&g.key+'-01'>a) a=g.key+'-01'; }
+    else{ a=first; b=t; label='All years'; }
     if(a<first) a=first;
     if(b>t) b=t;
     return {a:a,b:b,label:label};
@@ -26153,12 +26173,12 @@ html body #dtable .niva-amt,html body #dtable .niva-amt *:not(button),html body 
     var years={}; years[today().slice(0,4)]=1;
     entries('collected').concat(entries('expense')).forEach(function(x){years[x[0].slice(0,4)]=1;});
     var sel=box.querySelector('#niva-f-year');
-    var opts='<option value="">Last 12 months</option>'+Object.keys(years).sort().reverse().map(function(v){return '<option>'+v+'</option>';}).join('');
+    var opts='<option value="">All years</option><option value="l12">Last 12 months</option>'+Object.keys(years).sort().reverse().map(function(v){return '<option>'+v+'</option>';}).join('');
     if(sel._o!==opts){sel.innerHTML=opts;sel._o=opts;}
     sel.value=year;
     var name=open==='collected'?'Income':'Expense', out=box.querySelector('#niva-f-out'), p=period();
     var money=function(v){return d.cur+Math.round(v).toLocaleString('en-IN');};
-    if(!p.a||p.a>p.b){ out.innerHTML='<p class="niva-none">'+(from&&to&&from>to?'"From" date must be before "To" date.':'No entries for this period.')+'</p>'; return; }
+    if(!p.a||p.a>p.b){ out._h=''; out.innerHTML='<p class="niva-none">'+(from&&to&&from>to?'"From" date must be before "To" date.':'No entries for this period.')+'</p>'; return; }
     var months=[], k=p.a.slice(0,7);
     while(k<=p.b.slice(0,7)){ months.push({key:k,v:0});
       var q=k.split('-'), n=new Date(+q[0],+q[1],1); k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0'); }
@@ -26167,14 +26187,26 @@ html body #dtable .niva-amt,html body #dtable .niva-amt *:not(button),html body 
       var m=months.find(function(m){return m.key===x[0].slice(0,7);}); if(m) m.v+=x[1];
     });
     var total=months.reduce(function(t,m){return t+m.v;},0), avg=total/months.length;
-    var rows=months.slice().reverse().map(function(m){
-      var q=m.key.split('-'), diff=Math.round(m.v-avg), good=(open==='collected')===(diff>=0);
-      return '<tr><td>'+new Date(+q[0],+q[1]-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})+
-        '</td><td><b>'+money(m.v)+'</b></td><td style="color:'+(good?'#1b6e35':'#c0392b')+'">'+
-        (diff>=0?'+ ':'\u2212 ')+money(Math.abs(diff))+'</td></tr>';
-    }).join('');
-    out.innerHTML='<table><caption>Month-wise '+name+' \u00b7 '+p.label+'</caption><thead><tr><th>Month</th><th>'+name+'</th><th>vs Average</th></tr></thead><tbody>'+rows+
-      '</tbody><tfoot><tr><td>Total ('+months.length+(months.length>1?' months':' month')+')</td><td>'+money(total)+'</td><td></td></tr><tr><td>Average / month</td><td>'+money(avg)+'</td><td></td></tr></tfoot></table>';
+    var ys=[], ms=[], cell={};
+    months.forEach(function(m){ var y=m.key.slice(0,4), mm=m.key.slice(5); if(ys.indexOf(y)<0) ys.push(y); if(ms.indexOf(mm)<0) ms.push(mm); cell[m.key]=m.v; });
+    ms.sort();
+    var tr=function(head,fn){ return '<tr><td>'+head+'</td>'+ys.map(function(y){return '<td>'+fn(y)+'</td>';}).join('')+'</tr>'; };
+    var sum=function(y){ return months.reduce(function(t,m){return m.key.slice(0,4)===y?t+m.v:t;},0); };
+    var cnt=function(y){ return months.filter(function(m){return m.key.slice(0,4)===y;}).length; };
+    var rows=ms.map(function(mm){ return tr(new Date(2000,+mm-1,1).toLocaleDateString('en-IN',{month:'long'}),function(y){
+      var k=y+'-'+mm; return k in cell?'<b>'+money(cell[k])+'</b>':'<span style="color:#b6c2c8">\u2014</span>'; }); }).join('');
+    var many=ys.length>3;
+    var html=(many?'<div class="niva-nav"><button type="button" data-dir="-1">\u25C0 Older</button><b>'+name+' \u00b7 '+p.label+'</b><button type="button" data-dir="1">Newer \u25B6</button></div>':'')+
+      '<div class="niva-scroll'+(many?' many':'')+'"><table style="--n:'+ys.length+'"><caption>'+name+' \u00b7 '+p.label+'</caption><thead><tr><th>Month</th>'+ys.map(function(y){return '<th>'+y+'</th>';}).join('')+'</tr></thead><tbody>'+rows+
+      '</tbody><tfoot>'+tr('Total',function(y){return money(sum(y));})+tr('Average',function(y){return money(sum(y)/cnt(y));})+'</tfoot></table></div>'+
+      (ys.length>1?'<p class="niva-all">All together: <b>'+money(total)+'</b> \u00b7 Average / month: <b>'+money(avg)+'</b> ('+months.length+' months)</p>':'');
+    if(out._h!==html){ out.innerHTML=html; out._h=html;
+      var sc=out.querySelector('.niva-scroll.many');
+      if(sc){ sc.scrollLeft=sc.scrollWidth;   /* latest years first */
+        out.querySelectorAll('.niva-nav button').forEach(function(b){ b.onclick=function(){
+          var th=sc.querySelectorAll('th')[1]; sc.scrollBy({left:(+b.dataset.dir)*th.offsetWidth,behavior:'smooth'}); }; });
+      }
+    }
   }
   window.nivaAvgTable=draw;
   function pick(e){
