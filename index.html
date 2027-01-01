@@ -653,6 +653,16 @@ tr:hover td{background:#f9fbfc}
 .dash-chart-wrap>canvas{position:absolute;top:0;left:0;width:100% !important;height:100% !important;display:block;}
 @media(max-width:768px){.dash-chart-wrap{min-height:260px;flex:none;height:260px;}}
 </style>
+<script id="niva-boot">
+/* Do not show half-styled screens while this large file is still loading */
+(function(){
+  var h=document.documentElement; h.classList.add('niva-boot');
+  var show=function(){h.classList.remove('niva-boot');};
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(show,150);});
+  setTimeout(show,10000);
+})();
+</script>
+<style>html.niva-boot{background:#eef7f5}html.niva-boot body>*:not(#splash-screen){visibility:hidden!important}html.niva-boot body>*:not(#splash-screen) *{visibility:hidden!important}</style>
 <script id="niva-booked-badge">
 /* A bill made automatically when booking an appointment has no amount yet: do not call it "Paid" */
 function nivaBadge(b,attr){
@@ -26257,6 +26267,228 @@ html body #dtable .niva-amt,html body #dtable .niva-amt *:not(button),html body 
   #dtable td:last-child button{width:96px!important;min-width:96px!important;height:34px!important;min-height:34px!important;margin:0!important;padding:0 4px!important;font-size:11px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:4px;white-space:nowrap;border-radius:7px!important;box-sizing:border-box}
 }
 </style>
+<style id="niva-admin-css">
+body:not(.niva-admin) #tab-dashboard>*:not(#niva-opd):not(#dash-today-row):not(#mob-affirm-card):not(footer):not([class*="foot"]){display:none!important}
+body:not(.niva-admin) #dash-today-row{grid-template-columns:1fr!important}
+body:not(.niva-admin) #dash-today-row>div:first-child{display:none!important}
+body.niva-admin #niva-opd{display:none!important}
+#niva-opd .opd-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+#niva-opd .opd-card{background:#fff;border:1px solid #d5e2e6;border-top:3px solid var(--pri);border-radius:12px;padding:12px 16px}
+#niva-opd .opd-card span{display:block;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase}
+#niva-opd .opd-card b{display:block;font-size:24px;color:#1e293b;margin-top:4px;font-family:NivaAmount,Calibri,sans-serif}
+#niva-opd .opd-box{background:#fff;border:1px solid #d5e2e6;border-radius:12px;overflow:hidden;margin-bottom:12px}
+#niva-opd .opd-head{background:linear-gradient(135deg,var(--pri),var(--pri-dark));color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;padding:9px 14px}
+#niva-opd table{width:100%;min-width:0;border-collapse:collapse;font-size:13px}
+#niva-opd th,#niva-opd td{padding:8px 12px;text-align:left;border-bottom:1px solid #eef2f4}
+#niva-opd th:last-child,#niva-opd td:last-child{text-align:right}
+#niva-opd .opd-none{padding:18px;text-align:center;color:#94a3b8;font-size:13px}
+.nav button.niva-sub,.mob-drawer nav button.niva-sub{padding-left:28px!important}
+body.niva-admin #niva-expadd{display:none!important}
+body:not(.niva-admin) #tab-expenses>*:not(#niva-expadd){display:none!important}
+#niva-expadd{background:#fff;border:1px solid #d5e2e6;border-radius:12px;padding:28px 16px;text-align:center;max-width:420px;margin:0 auto}
+#niva-expadd h3{margin:0 0 14px;color:var(--pri);font-size:16px}
+#niva-expadd button{padding:12px 28px;font-size:14px}
+#niva-expadd p{margin:12px 0 0;color:#1b6e35;font-weight:700;min-height:18px;font-size:13px}
+#niva-pin{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#niva-pin form{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:320px;display:flex;flex-direction:column;gap:10px}
+#niva-pin h3{margin:0;font-size:16px;color:var(--pri)}
+#niva-pin p{margin:0;font-size:12px;color:#64748b}
+#niva-pin input{width:100%;height:40px;padding:6px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;margin:0}
+#niva-pin .msg{color:#c0392b;font-size:12px;min-height:15px}
+#niva-pin button{height:38px;border-radius:8px;border:1px solid #cbd5e1;background:#f1f5f9;font-weight:700;cursor:pointer}
+#niva-pin button[type=submit]{background:var(--pri);border-color:var(--pri);color:#fff}
+#niva-pin a{font-size:12px;color:var(--pri);text-align:center;cursor:pointer;text-decoration:underline}
+</style>
+<script id="niva-admin">
+/* Admin area: full dashboard + Cash Book behind a password. Main dashboard shows OPD only. */
+(function(){
+  var KEY='niva_admin_pin', unlocked=false, entering=false;
+  var SECRET=['viewbills','cashbook','reports','settings'];   /* tabs that need the Admin password */
+  var origTab=window.showTab, origDash=window.renderDash;
+  function hash(v){
+    if(window.crypto&&crypto.subtle) return crypto.subtle.digest('SHA-256',new TextEncoder().encode('niva-admin:'+v)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');});
+    var h=5381; for(var i=0;i<v.length;i++) h=(h*33^v.charCodeAt(i))>>>0; return Promise.resolve('x'+h);
+  }
+  function stored(){ try{return localStorage.getItem(KEY);}catch(e){return null;} }
+  /* Admin password lives in Firebase (same login = same password on every device); a local copy serves offline */
+  function fbc(){ return (typeof CFG!=='undefined'&&CFG.firebase)||{}; }
+  function cloudOn(){ var c=fbc(); return !!(c.dburl&&c.apikey&&c.email&&c.password&&typeof fbGET==='function'); }
+  function limit(p){ return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'));},8000);})]); }
+  function keep(h){ try{localStorage.setItem(KEY,h);}catch(e){} }
+  function current(){   /* -> {h: hash or null, offline: cloud could not be read} */
+    if(!cloudOn()) return Promise.resolve({h:stored()});
+    return limit(fbGET('admin_lock')).then(function(r){
+      if(r&&r.h){ keep(r.h); return {h:r.h}; }
+      var mine=stored();
+      if(mine) fbPUT('admin_lock',{h:mine,t:Date.now()}).catch(function(){});
+      return {h:mine};
+    }).catch(function(){ return {h:stored(),offline:true}; });
+  }
+  function saveHash(h){
+    if(!cloudOn()){ keep(h); return Promise.resolve(); }
+    return limit(fbPUT('admin_lock',{h:h,t:Date.now()})).then(function(){ keep(h); });
+  }
+  function checkAccount(email,pass){
+    var c=fbc();
+    if(email.toLowerCase()!==String(c.email||'').toLowerCase()) return Promise.reject(new Error('EMAIL'));
+    return limit(fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+c.apikey,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,password:pass,returnSecureToken:true})}).then(function(r){return r.json();}))
+      .then(function(j){ if(!j.idToken) throw new Error('LOGIN'); });
+  }
+  function popup(html){
+    var old=document.getElementById('niva-pin'); if(old) old.remove();
+    var w=document.createElement('div'); w.id='niva-pin';
+    w.innerHTML='<form autocomplete="off">'+html+'</form>';
+    document.body.appendChild(w);
+    var x=w.querySelector('#npin-x'); if(x) x.onclick=function(){w.remove();};
+    var i=w.querySelector('input'); if(i) i.focus();
+    return w;
+  }
+  var CANCEL='<button type="button" id="npin-x">Cancel</button>';
+  function setForm(done){
+    var w=popup('<h3>\uD83D\uDD12 Set Admin Password</h3><p>Set a password that staff do not know (min 4 characters).'+(cloudOn()?' It works on all devices.':'')+'</p>'+
+      '<input type="password" id="npin1" placeholder="New password" autocomplete="new-password"><input type="password" id="npin2" placeholder="Enter again" autocomplete="new-password">'+
+      '<div class="msg"></div><button type="submit">Save and open</button>'+CANCEL);
+    var msg=w.querySelector('.msg');
+    w.querySelector('form').onsubmit=function(e){
+      e.preventDefault();
+      var v=w.querySelector('#npin1').value;
+      if(v.length<4){msg.textContent='At least 4 characters.';return;}
+      if(v!==w.querySelector('#npin2').value){msg.textContent='Passwords do not match.';return;}
+      msg.textContent='Saving\u2026';
+      hash(v).then(saveHash).then(function(){ if(!w.isConnected) return; unlocked=true; w.remove(); done(); })
+        .catch(function(){ msg.textContent='Could not save to Firebase. Check internet and try again.'; });
+    };
+  }
+  function resetForm(done){
+    var w=popup('<h3>Reset Admin Password</h3><p>Enter the clinic Firebase email and password.</p>'+
+      '<input type="email" id="nrs-mail" placeholder="Firebase email" autocomplete="off"><input type="password" id="nrs-pass" placeholder="Firebase password" autocomplete="new-password">'+
+      '<div class="msg"></div><button type="submit">Verify</button>'+CANCEL);
+    var msg=w.querySelector('.msg');
+    w.querySelector('form').onsubmit=function(e){
+      e.preventDefault();
+      if(!cloudOn()){msg.textContent='Firebase is not set up on this device.';return;}
+      msg.textContent='Checking\u2026';
+      checkAccount(w.querySelector('#nrs-mail').value.trim(),w.querySelector('#nrs-pass').value)
+        .then(function(){ if(w.isConnected) setForm(done); })
+        .catch(function(er){ msg.textContent=(er.message==='EMAIL'||er.message==='LOGIN')?'Email or password is not correct.':'Could not reach Firebase. Check internet.'; });
+    };
+  }
+  function enterForm(h,done){
+    var w=popup('<h3>\uD83D\uDD12 Admin Password</h3><input type="password" id="npin1" placeholder="Password" autocomplete="off">'+
+      '<div class="msg"></div><button type="submit">Open</button>'+CANCEL+'<a id="npin-forgot">Forgot password?</a>');
+    var msg=w.querySelector('.msg'), a=w.querySelector('#npin1');
+    w.querySelector('#npin-forgot').onclick=function(){resetForm(done);};
+    w.querySelector('form').onsubmit=function(e){
+      e.preventDefault();
+      hash(a.value).then(function(x){
+        if(x!==h){msg.textContent='Wrong password.';a.value='';a.focus();return;}
+        unlocked=true; w.remove(); done();
+      });
+    };
+  }
+  var checking=false;
+  function ask(done){
+    if(unlocked){done();return;}
+    if(checking||document.getElementById('niva-pin')) return;
+    checking=true;
+    var wait=popup('<p>Please wait\u2026</p>'+CANCEL);
+    current().then(function(c){
+      checking=false;
+      if(!wait.isConnected) return;   /* cancelled */
+      if(c.h) enterForm(c.h,done);
+      else if(c.offline){ popup('<p>Could not read the Admin password from Firebase. Check internet and try again.</p>'+CANCEL); }
+      else setForm(done);
+    });
+    wait.querySelector('#npin-x').addEventListener('click',function(){checking=false;});
+  }
+  function highlight(){
+    var admin=document.body.classList.contains('niva-admin');
+    document.querySelectorAll('.niva-admin-btn').forEach(function(b){b.classList.toggle('act',admin&&document.getElementById('tab-dashboard').classList.contains('act'));});
+  }
+  window.showTab=function(name,btn){
+    var secret=SECRET.indexOf(name)>=0;
+    if(secret&&!unlocked){ ask(function(){window.showTab(name,btn);}); return; }
+    if(!secret&&!entering) unlocked=false;
+    document.body.classList.toggle('niva-admin', unlocked&&(entering||secret));
+    origTab.apply(this,arguments);
+    if(name==='dashboard') window.renderDash();
+    highlight();
+  };
+  function openAdmin(btn){
+    ask(function(){ entering=true; window.showTab('dashboard',btn); entering=false; });
+  }
+  function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function opd(){
+    var tab=document.getElementById('tab-dashboard'), row=document.getElementById('dash-today-row');
+    if(!tab||!row) return;
+    var box=document.getElementById('niva-opd');
+    if(!box){ box=document.createElement('div'); box.id='niva-opd'; row.parentNode.insertBefore(box,row); }
+    var n=new Date(), tod=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+    var cur=(CFG.billing&&CFG.billing.currency)||'\u20B9', total=0, list=[], seen={};
+    var money=function(v){return cur+Math.round(v).toLocaleString('en-IN');};
+    bills.filter(function(b){return b.date===tod;}).forEach(function(b){
+      var fee=Number(b.consult)||0;
+      var paid=b.status==='Paid'?(Number(b.total)||0):(Number(b.paidNow)||0)+(b.payHistory||[]).reduce(function(t,p){return t+(Number(p.amt)||0);},0);
+      total+=Math.min(fee,paid); seen[String(b.patient).toLowerCase().trim()]=1;
+      list.push([b.patient,b.phone,fee]);
+    });
+    (typeof appointments!=='undefined'?appointments:[]).forEach(function(a){
+      var k=String(a.patient).toLowerCase().trim();
+      if(a.date===tod&&a.status==='Done'&&!seen[k]){seen[k]=1;list.push([a.patient,a.phone,0]);}
+    });
+    var html='<div class="opd-cards"><div class="opd-card"><span>OPD Collection Today</span><b>'+money(total)+'</b></div>'+
+      '<div class="opd-card"><span>Patients Today</span><b>'+list.length+'</b></div></div>'+
+      '<div class="opd-box"><div class="opd-head">Today\'s Patients</div>'+
+      (list.length?'<table><thead><tr><th>Patient</th><th>Mobile</th><th>OPD Amount</th></tr></thead><tbody>'+list.map(function(r){
+        return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1]||'')+'</td><td><b>'+money(r[2])+'</b></td></tr>';}).join('')+'</tbody></table>'
+        :'<div class="opd-none">No patients today yet.</div>')+'</div>';
+    if(box._h!==html){box.innerHTML=html;box._h=html;}
+  }
+  window.renderDash=function(){ var r=origDash.apply(this,arguments); opd(); return r; };
+  function menu(navSel,drawer){
+    var nav=document.querySelector(navSel); if(!nav) return;
+    var find=function(t){return nav.querySelector('button[onclick*="\''+t+'\'"]');};
+    var set=find('settings'); if(!set) return;
+    var make=function(icon,text,tab){
+      var b=document.createElement('button'); b.type='button';
+      b.innerHTML=(drawer?'<span class="mdi">'+icon+'</span> ':icon+' ')+text;
+      b.onclick=function(){
+        var go=function(){ entering=true; window.showTab(tab,b); entering=false; };
+        ask(go); if(drawer&&typeof closeMobDrawer==='function') closeMobDrawer();
+      };
+      return b;
+    };
+    var adm=make('\uD83D\uDD12','Admin','dashboard'); adm.className='niva-admin-btn';
+    var ex=make('\uD83D\uDCB8','Expense Report','expenses'); ex.className='niva-sub';
+    var last=set;
+    [adm,find('viewbills'),find('cashbook'),ex,find('reports'),set].forEach(function(b){
+      if(!b) return;
+      if(b!==adm) b.classList.add('niva-sub');
+      if(b!==last) last.insertAdjacentElement('afterend',b); last=b;
+    });
+    /* staff: Expenses is entry only */
+    var staff=find('expenses'); if(staff) staff.innerHTML=(drawer?'<span class="mdi">\uD83D\uDCB8</span> ':'\uD83D\uDCB8 ')+'Add Expense';
+  }
+  (function(){
+    var tab=document.getElementById('tab-expenses'); if(!tab) return;
+    var box=document.createElement('div'); box.id='niva-expadd';
+    box.innerHTML='<h3>Expense Entry</h3><button type="button" class="btn bg">+ Add Expense</button><p></p>';
+    tab.insertBefore(box,tab.firstChild);
+    box.querySelector('button').onclick=function(){ box.querySelector('p').textContent=''; openAddExp(); };
+    var save=window.saveExp;
+    window.saveExp=function(){
+      var before=expenses.length, r=save.apply(this,arguments);
+      if(expenses.length>before) box.querySelector('p').textContent='\u2713 Expense saved.';
+      return r;
+    };
+  })();
+  menu('div.nav',false); menu('.mob-drawer nav',true);
+  var dash=document.getElementById('nav-dashboard');
+  if(dash&&dash.classList.contains('act')) try{opd();}catch(e){}
+  setTimeout(opd,1500);
+})();
+</script>
 </body>
 </html>
 
