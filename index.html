@@ -1215,9 +1215,10 @@ function showLockAfterSplash(){
           <div id="dash-income-chart-empty" style="display:none;text-align:center;padding:32px;color:#bbb;font-size:12px;">No data yet</div>
         </div>
         <div id="dash-income-avg" style="display:none;justify-content:center;gap:clamp(8px,2.5vw,36px);white-space:nowrap;border-top:1px solid #e0e8ee;padding-top:10px;margin-top:8px;font-size:clamp(9px,2.5vw,14px);font-weight:700;color:#334155;flex-shrink:0;">
-          <span>Average income / month: <b id="dash-avg-inc" style="color:#1b6e35;font-family:NivaAmount,Calibri,sans-serif;font-size:1.15em"></b></span>
-          <span>Average expense / month: <b id="dash-avg-exp" style="color:#c0392b;font-family:NivaAmount,Calibri,sans-serif;font-size:1.15em"></b></span>
+          <span role="button" tabindex="0" class="niva-avg" data-avg="collected">Average income / month: <b id="dash-avg-inc" style="color:#1b6e35;font-family:NivaAmount,Calibri,sans-serif;font-size:1.15em"></b></span>
+          <span role="button" tabindex="0" class="niva-avg" data-avg="expense">Average expense / month: <b id="dash-avg-exp" style="color:#c0392b;font-family:NivaAmount,Calibri,sans-serif;font-size:1.15em"></b></span>
         </div>
+        <div id="dash-avg-table" style="display:none;flex-shrink:0;"></div>
       </div>
     </div>
 
@@ -10044,6 +10045,8 @@ function _renderIncomeGraphNow(){
     const avg=k=>cur+Math.round(months.reduce((t,m)=>t+m[k],0)/months.length).toLocaleString('en-IN');
     document.getElementById('dash-avg-inc').textContent=avg('collected');
     document.getElementById('dash-avg-exp').textContent=avg('expense');
+    window._nivaAvg={months:months,cur:cur};
+    if(window.nivaAvgTable) window.nivaAvgTable();
   }
   if(!hasData){
     canvas.style.display='none';
@@ -26080,6 +26083,112 @@ html body #dtable .niva-amt,html body #dtable .niva-amt *:not(button),html body 
 #dash-today-appt-box button.niva-abtn{width:52px!important;height:48px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:8px!important;font-size:16px!important;line-height:1.1}
 #dash-today-appt-box button.niva-abtn span{font-size:10px!important;font-weight:700!important;white-space:nowrap}
 </style>
+<style id="niva-avg-css">
+#dash-income-avg .niva-avg{cursor:pointer;border:1px solid #d5e2e6;border-radius:8px;padding:5px 10px;background:#f8fbfb}
+#dash-income-avg .niva-avg::after{content:" \25BE";color:#64748b}
+#dash-income-avg .niva-avg.on{border-color:var(--pri);background:#eef7f5}
+#dash-income-avg .niva-avg.on::after{content:" \25B4"}
+@media (max-width:600px){#dash-income-avg{flex-direction:column;align-items:stretch;text-align:center}}
+#dash-avg-table table{width:100%;max-width:640px;min-width:0;margin:10px auto 0;border-collapse:collapse;border:1px solid #dde7ea;font-size:13px}
+#dash-avg-table caption{font-weight:700;color:var(--pri);padding:6px;text-transform:uppercase;font-size:12px;letter-spacing:.4px}
+#dash-avg-table th,#dash-avg-table td{padding:7px 12px!important;border-bottom:1px solid #e6eef0;text-align:right;white-space:nowrap}
+#dash-avg-table th:first-child,#dash-avg-table td:first-child{text-align:left}
+#dash-avg-table thead th{background:var(--pri)!important;color:#fff!important;font-size:12px}
+#dash-avg-table tbody tr:nth-child(even){background:#f6faf9}
+#dash-avg-table tfoot td{font-weight:800;background:#eef7f5}
+#dash-avg-table .niva-flt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;margin-top:10px}
+#dash-avg-table .niva-flt label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:#475569;margin:0;width:auto}
+#dash-avg-table .niva-flt select,#dash-avg-table .niva-flt input{width:150px;height:36px;margin:0;padding:4px 8px;border:1px solid #cfdde1;border-radius:7px;background:#fff;font-size:13px}
+#dash-avg-table .niva-flt button{height:36px;padding:0 16px;border:1px solid #cfdde1;border-radius:7px;background:#f4f8f8;font-weight:700;font-size:12px;cursor:pointer}
+#dash-avg-table .niva-none{text-align:center;color:#94a3b8;font-size:13px;margin:14px 0}
+</style>
+<script id="niva-avg-table-js">
+/* Tap an average under the income graph: month-wise table with year / date-range filter */
+(function(){
+  var open=null, year='', from='', to='';
+  function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function entries(kind){
+    var out=[], add=function(date,amt){ if(date&&amt) out.push([String(date).slice(0,10),+amt||0]); };
+    if(kind==='collected'){
+      (bills||[]).forEach(function(b){ add(b.date,b.paidNow); (b.payHistory||[]).forEach(function(p){add(p.date,p.amt);}); });
+    }else{
+      (typeof expenses!=='undefined'?expenses:[]).forEach(function(e){ if(e.status==='Paid') add(expEffDate(e),e.amt); });
+    }
+    return out;
+  }
+  function firstDate(){
+    return entries('collected').concat(entries('expense')).reduce(function(m,x){return !m||x[0]<m?x[0]:m;},'');
+  }
+  /* period -> {a, b, label}; clipped to the first entry and today */
+  function period(){
+    var t=today(), first=firstDate(), a, b, label;
+    if(from||to){ a=from||first; b=to||t; label=fmt(a)+' to '+fmt(b); }
+    else if(year){ a=year+'-01-01'; b=year+'-12-31'; label='Year '+year; }
+    else{ var n=new Date(); var d=new Date(n.getFullYear(),n.getMonth()-11,1);
+      a=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01'; b=t; label='Last 12 months';
+      var g=window._nivaAvg&&window._nivaAvg.months[0]; if(g&&g.key+'-01'>a) a=g.key+'-01'; }
+    if(a<first) a=first;
+    if(b>t) b=t;
+    return {a:a,b:b,label:label};
+  }
+  function fmt(v){return v?v.split('-').reverse().join('-'):'';}
+  function build(box){
+    box.innerHTML='<div class="niva-flt">'+
+      '<label>Year<select id="niva-f-year"></select></label>'+
+      '<label>From<input type="date" id="niva-f-from"></label>'+
+      '<label>To<input type="date" id="niva-f-to"></label>'+
+      '<button type="button" id="niva-f-clear">Clear</button></div><div id="niva-f-out"></div>';
+    var y=box.querySelector('#niva-f-year'), f=box.querySelector('#niva-f-from'), t=box.querySelector('#niva-f-to');
+    y.onchange=function(){year=y.value;from=to=f.value=t.value='';draw();};
+    f.onchange=t.onchange=function(){from=f.value;to=t.value;year=y.value='';draw();};
+    box.querySelector('#niva-f-clear').onclick=function(){year=from=to=y.value=f.value=t.value='';draw();};
+  }
+  function draw(){
+    var box=document.getElementById('dash-avg-table'), d=window._nivaAvg;
+    if(!box) return;
+    document.querySelectorAll('#dash-income-avg .niva-avg').forEach(function(e){e.classList.toggle('on',e.dataset.avg===open);});
+    if(!open||!d){box.style.display='none';return;}
+    box.style.display='block';
+    if(!box.firstChild) build(box);
+    var years={}; years[today().slice(0,4)]=1;
+    entries('collected').concat(entries('expense')).forEach(function(x){years[x[0].slice(0,4)]=1;});
+    var sel=box.querySelector('#niva-f-year');
+    var opts='<option value="">Last 12 months</option>'+Object.keys(years).sort().reverse().map(function(v){return '<option>'+v+'</option>';}).join('');
+    if(sel._o!==opts){sel.innerHTML=opts;sel._o=opts;}
+    sel.value=year;
+    var name=open==='collected'?'Income':'Expense', out=box.querySelector('#niva-f-out'), p=period();
+    var money=function(v){return d.cur+Math.round(v).toLocaleString('en-IN');};
+    if(!p.a||p.a>p.b){ out.innerHTML='<p class="niva-none">'+(from&&to&&from>to?'"From" date must be before "To" date.':'No entries for this period.')+'</p>'; return; }
+    var months=[], k=p.a.slice(0,7);
+    while(k<=p.b.slice(0,7)){ months.push({key:k,v:0});
+      var q=k.split('-'), n=new Date(+q[0],+q[1],1); k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0'); }
+    entries(open).forEach(function(x){
+      if(x[0]<p.a||x[0]>p.b) return;
+      var m=months.find(function(m){return m.key===x[0].slice(0,7);}); if(m) m.v+=x[1];
+    });
+    var total=months.reduce(function(t,m){return t+m.v;},0), avg=total/months.length;
+    var rows=months.slice().reverse().map(function(m){
+      var q=m.key.split('-'), diff=Math.round(m.v-avg), good=(open==='collected')===(diff>=0);
+      return '<tr><td>'+new Date(+q[0],+q[1]-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})+
+        '</td><td><b>'+money(m.v)+'</b></td><td style="color:'+(good?'#1b6e35':'#c0392b')+'">'+
+        (diff>=0?'+ ':'\u2212 ')+money(Math.abs(diff))+'</td></tr>';
+    }).join('');
+    out.innerHTML='<table><caption>Month-wise '+name+' \u00b7 '+p.label+'</caption><thead><tr><th>Month</th><th>'+name+'</th><th>vs Average</th></tr></thead><tbody>'+rows+
+      '</tbody><tfoot><tr><td>Total ('+months.length+(months.length>1?' months':' month')+')</td><td>'+money(total)+'</td><td></td></tr><tr><td>Average / month</td><td>'+money(avg)+'</td><td></td></tr></tfoot></table>';
+  }
+  window.nivaAvgTable=draw;
+  function pick(e){
+    var t=e.target.closest&&e.target.closest('#dash-income-avg .niva-avg');
+    if(!t||(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')) return;
+    e.preventDefault();
+    open=open===t.dataset.avg?null:t.dataset.avg;
+    draw();
+    if(open) document.getElementById('dash-avg-table').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  document.addEventListener('click',pick);
+  document.addEventListener('keydown',pick);
+})();
+</script>
 </body>
 </html>
 
