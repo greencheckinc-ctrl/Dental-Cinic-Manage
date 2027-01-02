@@ -830,7 +830,7 @@ function nivaBadge(b,attr){
 
     <!-- Developer credit -->
     <div style="font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.3px">
-      Developed by <span style="color:rgba(255,255,255,.6);font-weight:700">GreenCheck Inc.</span>
+      Developed by <span class="niva-gc" style="color:rgba(255,255,255,.6);font-weight:700">GreenCheck Inc.</span>
     </div>
 
     <!-- Version -->
@@ -967,7 +967,7 @@ function showLockAfterSplash(){
     </div>
     <h2 id="lock-clinic-name" style="font-size:19px;font-weight:700;color:var(--pri);margin-bottom:2px"></h2>
     <p style="font-size:11px;color:#aaa;margin-bottom:4px"></p>
-    <p style="font-size:10px;color:#bbb;margin-bottom:2px;letter-spacing:.3px">Clinic Management Software &nbsp;|&nbsp; <strong style="color:#2ecc71">GreenCheck inc.</strong></p>
+    <p style="font-size:10px;color:#bbb;margin-bottom:2px;letter-spacing:.3px">Clinic Management Software &nbsp;|&nbsp; <strong class="niva-gc" style="color:#2ecc71">GreenCheck inc.</strong></p>
     <!-- PIN mode -->
     <div id="lock-pin-mode">
       <p style="font-size:12px;color:#888;margin-top:10px;margin-bottom:0">Enter 6-digit PIN</p>
@@ -1070,7 +1070,7 @@ function showLockAfterSplash(){
     </div>
 
     <hr class="auth-divider"/>
-    <div style="font-size:10px;color:#bbb;text-align:center" id="login-footer-clinic">Dental Clinic Patient Management &nbsp;|&nbsp; <strong style="color:#2ecc71">GreenCheck inc.</strong></div>
+    <div style="font-size:10px;color:#bbb;text-align:center" id="login-footer-clinic">Dental Clinic Patient Management &nbsp;|&nbsp; <strong class="niva-gc" style="color:#2ecc71">GreenCheck inc.</strong></div>
   </div>
 </div>
 
@@ -1118,7 +1118,7 @@ function showLockAfterSplash(){
   <div class="mob-drawer-header">
     <h2 id="mob-drawer-name"></h2>
     <p>Daily Cash Book &amp; Billing</p>
-    <p style="font-size:9px;opacity:.6;margin-top:4px">by <strong>GreenCheck inc.</strong></p>
+    <p style="font-size:9px;opacity:.6;margin-top:4px">by <strong class="niva-gc">GreenCheck inc.</strong></p>
     <button class="mob-drawer-close" onclick="closeMobDrawer()">&#10005;</button>
   </div>
   <nav>
@@ -3003,7 +3003,7 @@ function showLockAfterSplash(){
       <button onclick="showSetSection('banking',this);closeMobSetMenu()"><span class="icon">&#128179;</span> Banking &amp; Payments</button>
       <button onclick="showSetSection('data',this);closeMobSetMenu()"><span class="icon">&#128190;</span> Data &amp; Backup</button>
       <button onclick="showSetSection('affirmation',this);closeMobSetMenu()"><span class="icon">&#127775;</span> Affirmation</button>
-      <button onclick="showSetSection('about',this);closeMobSetMenu()"><span class="icon">&#8505;</span> About</button>
+      
       <div style="padding:13px 16px;font-size:10px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f3f5" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none';this.querySelector('.adv-arrow').textContent=this.nextElementSibling.style.display==='none'?'':''">
          Advanced / Sync <span class="adv-arrow" style="font-size:9px"></span>
       </div>
@@ -3031,7 +3031,7 @@ function showLockAfterSplash(){
         <button onclick="showSetSection('banking',this)"><span class="icon">&#128179;</span>Banking &amp; Payments</button>
         <button onclick="showSetSection('data',this)"><span class="icon">&#128190;</span>Data &amp; Backup</button>
         <button onclick="showSetSection('affirmation',this)"><span class="icon">&#127775;</span>Affirmation</button>
-        <button onclick="showSetSection('about',this)"><span class="icon">&#8505;</span>About</button>
+        
         <div id="adv-sync-hdr" style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;cursor:pointer;user-select:none;border-top:1px solid #f0f3f5" onclick="var d=document.getElementById('adv-sync-body');var open=d.style.display!=='none';d.style.display=open?'none':'block';document.getElementById('adv-sync-arrow').textContent=open?'':''">
           <span style="font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.6px"> Advanced / Sync</span>
           <span id="adv-sync-arrow" style="font-size:9px;color:#bbb"></span>
@@ -4144,7 +4144,7 @@ function showLockAfterSplash(){
           <div style="background:linear-gradient(135deg,#f0fff4,#e8f8f0);border:1.5px solid #a9dfbf;border-radius:10px;padding:14px 18px;margin:10px 0">
             <div style="font-size:13px;font-weight:700;color:#1b6e35;margin-bottom:4px">&#9679; Clinic Management Software</div>
             <div style="font-size:12px;color:#555;margin-bottom:2px">Development by</div>
-            <div style="font-size:18px;font-weight:900;color:#27ae60;letter-spacing:.5px">GreenCheck inc.</div>
+            <div class="niva-gc" style="font-size:18px;font-weight:900;color:#27ae60;letter-spacing:.5px">GreenCheck inc.</div>
             <div style="font-size:10px;color:#aaa;margin-top:6px">Empowering clinics with smart software solutions</div>
           </div>
           <hr style="margin:14px 0;border:none;border-top:1px solid #eee"/>
@@ -5634,7 +5634,7 @@ function updateTopbar(){
   // Dynamic clinic name -- update all branded UI elements
   var _cn=CFG.clinic.name||'Dental Clinic Patient Management';
   var _loginFooter=document.getElementById('login-footer-clinic');
-  if(_loginFooter)_loginFooter.innerHTML=_cn+'&nbsp;|&nbsp; <strong style="color:#2ecc71">GreenCheck inc.</strong>';
+  if(_loginFooter)_loginFooter.innerHTML=_cn+'&nbsp;|&nbsp; <strong class="niva-gc" style="color:#2ecc71">GreenCheck inc.</strong>';
   var _trialName=document.getElementById('trial-clinic-name');
   if(_trialName)_trialName.textContent=_cn;
   var _trialFooter=document.getElementById('trial-footer-clinic');
@@ -20492,7 +20492,7 @@ window.showSetSection=function(id,btn){
 
 <!-- GreenCheck Footer Bar -->
 <div style="text-align:center;padding:10px 16px;font-size:11px;color:#aaa;background:#f8fafc;border-top:1px solid #e8edf0;margin-top:4px;line-height:1.8">
-  Clinic Management Software &nbsp;|&nbsp; Development by &nbsp;<strong style="color:#27ae60;letter-spacing:.3px">GreenCheck inc.</strong>
+  Clinic Management Software &nbsp;|&nbsp; Development by &nbsp;<strong class="niva-gc" style="color:#27ae60;letter-spacing:.3px">GreenCheck inc.</strong>
 </div>
 
 
@@ -25940,7 +25940,7 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--pri)
       o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(var(--mr-08302b,8,48,43),.96);display:flex;align-items:center;justify-content:center;padding:16px';
       o.innerHTML='<div style="background:#fff;color:#1f2a44;border-radius:16px;padding:22px;width:100%;max-width:380px;text-align:center">'
        +'<div id="nl-t" style="font-size:18px;font-weight:700;color:var(--pri)"></div><div id="nl-s" style="font-size:13px;margin:6px 0 14px"></div>'
-       +'<div style="font-size:11px;color:#6b7590">Device ID</div><div style="font-size:22px;font-weight:700;letter-spacing:2px;user-select:all;margin-bottom:12px">'+id+'</div>'
+       +'<div style="font-size:11px;color:#6b7590">Device ID</div><div class="niva-did" style="font-size:22px;letter-spacing:2px;margin-bottom:12px">'+id+'</div>'
        +'<textarea id="nl-k" rows="3" placeholder="Paste activation key (ND1...)" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cfd9df;border-radius:9px"></textarea>'
        +'<div id="nl-m" style="min-height:1.3em;font-size:12px;margin:6px 0"></div>'
        +'<button type="button" id="nl-a" class="btn" style="width:100%;background:var(--pri);color:#fff">Activate</button>'
@@ -25966,7 +25966,7 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--pri)
   function card(){
     const t=document.getElementById('set-act-title'); if(!t) return;
     const st=status(), sub=document.getElementById('set-act-sub'), badge=document.getElementById('set-act-badge');
-    t.textContent=st[0]; if(sub) sub.textContent=st[1]+' | Device ID: '+id;
+    t.textContent=st[0]; if(sub){ sub.textContent=st[1]; var di=document.createElement('span'); di.className='niva-did'; di.textContent='Device ID: '+id; sub.appendChild(document.createElement('br')); sub.appendChild(di); }
     if(badge) badge.textContent=st[0].toUpperCase();
     const body=document.getElementById('set-act-body'); if(body) body.style.display=lic?'none':'block';
   }
@@ -26865,6 +26865,137 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
     else print(rows[+t.getAttribute('data-opd-receipt')]);
   });
   if(document.getElementById('tab-dashboard')) setTimeout(function(){ window.renderDash(); },0);
+})();
+</script>
+<style id="niva-guide-css">
+#niva-about{position:fixed;inset:0;z-index:99970;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:14px}
+#niva-about .na-box{background:#fff;border-radius:16px;width:100%;max-width:480px;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
+#niva-about .na-head{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,var(--pri),var(--pri-dark));color:#fff;padding:12px 18px;font-weight:700;font-size:16px}
+#niva-about .na-head button{height:34px;padding:0 14px;border:1px solid rgba(255,255,255,.5);border-radius:8px;background:rgba(255,255,255,.15);color:#fff;font-weight:700;cursor:pointer}
+#niva-about .na-body{overflow:auto;padding:14px}
+#niva-about #set-about{display:block!important}
+.niva-did{display:inline-block;background:#dcfce7;color:#15803d;border:1.5px solid #86efac;border-radius:7px;padding:2px 10px;font-weight:700;letter-spacing:1px;user-select:all}
+#set-act-sub .niva-did{margin-top:4px;font-size:14px}
+.niva-gc{font-family:NivaAmount,Calibri,Carlito,sans-serif!important}
+#niva-guide{position:fixed;inset:0;z-index:99980;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+#niva-guide .ng-box{background:#fff;border-radius:16px;width:100%;max-width:1040px;height:100%;max-height:760px;display:flex;flex-direction:column;overflow:hidden}
+#niva-guide .ng-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,var(--pri),var(--pri-dark));color:#fff;padding:12px 18px;font-size:17px;font-weight:700}
+#niva-guide .ng-head button{height:34px;padding:0 14px;border:1px solid rgba(255,255,255,.5);border-radius:8px;background:rgba(255,255,255,.15);color:#fff;font-weight:700;cursor:pointer}
+#niva-guide .ng-main{display:flex;flex:1;min-height:0}
+#niva-guide .ng-tabs{width:230px;flex:none;overflow:auto;border-right:1px solid #e2e8f0;background:#f8fafc;padding:10px;display:flex;flex-direction:column;gap:4px}
+#niva-guide .ng-tabs button{flex:none;text-align:left;height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#334155;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+#niva-guide .ng-tabs button.on{background:var(--pri);color:#fff}
+#niva-guide .ng-body{flex:1;overflow:auto;padding:18px 22px;color:#1e293b;font-size:14px;line-height:1.6}
+#niva-guide h2{margin:0 0 6px;font-size:20px;color:var(--pri)}
+#niva-guide h3{margin:18px 0 6px;font-size:15px;color:var(--pri-dark);border-bottom:1px solid #e2e8f0;padding-bottom:4px}
+#niva-guide ol,#niva-guide ul{margin:6px 0;padding-left:20px}
+#niva-guide li{margin:3px 0}
+#niva-guide .ex{background:#f0fdf4;border-left:4px solid #16a34a;border-radius:8px;padding:10px 14px;margin:10px 0}
+#niva-guide .ex:before{content:'Example';display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:#15803d}
+#niva-guide .warn{background:#fff7ed;border-left:4px solid #ea580c;border-radius:8px;padding:10px 14px;margin:10px 0}
+@media(max-width:700px){#niva-guide{padding:0}#niva-guide .ng-box{max-height:none;border-radius:0}
+ #niva-guide .ng-main{flex-direction:column}#niva-guide .ng-tabs{width:auto;flex-direction:row;border-right:0;border-bottom:1px solid #e2e8f0;overflow-x:auto;overflow-y:hidden}
+ #niva-guide .ng-body{padding:14px 16px}}
+</style>
+<script id="niva-guide-js">
+/* User Guide (main menu): one page for each menu item */
+(function(){
+var P=[
+['\u25B6 Dashboard',`<p>The first screen, used at reception. It shows only the money reception has collected today.</p>
+<ul><li><b>Collected Today / Cash / UPI &amp; Card</b>: money taken with the Collect button today.</li><li><b>Patients Today</b>: patients billed or arrived today.</li></ul>
+<h3>Collect money</h3><ol><li>Tap <b>Collect</b> next to the patient. For a patient not in the list, tap <b>Collect Payment</b> and type the name.</li><li>Enter the amount and choose Cash, UPI or Card.</li><li>Tap <b>Save</b>.</li></ol>
+<div class="ex">Asha pays 500 by UPI: Collect → 500 → UPI → Save. Her row shows ₹500, and UPI / Card goes up by ₹500.</div>
+<p>Pending dues of that patient are cleared first. Anything extra is counted as today's OPD income.</p>
+<h3>Receipt</h3><p><b>Print</b> prints a receipt for the amount collected today.</p>
+<h3>Wrong entry</h3><p>Tap Collect for that patient → <b>Remove (Admin)</b> → enter the Admin password.</p>
+<h3>Appointments</h3><p>Today's appointments are listed below. <b>Book New Appointment</b> adds one.</p>
+<div class="warn">If a payment is already entered in the bill, do not collect the same money again.</div>`],
+['+ Add Patient',`<p>Use this to register a patient's visit and make the bill.</p>
+<ol><li>Bill No. and date fill in automatically.</li><li>Enter <b>Patient Name</b>, age / gender, mobile and doctor.</li><li>Enter the <b>Consultation Charge</b> (OPD fee).</li><li>Mark teeth on the chart and write the diagnosis, if needed.</li>
+<li>In <b>Treatment Items</b> enter the treatment, number of teeth and rate, then tap <b>+ Add</b>.</li><li>Give a discount in ₹ or %, if any.</li><li>Choose payment mode and Full or Part payment.</li><li>Tap <b>Save &amp; Generate Bill</b>. The bill can then be printed or sent on WhatsApp.</li></ol>
+<div class="ex">Consultation 300 + Root Canal (1 tooth) 4,000 = ₹4,300. Patient pays 2,000 now: Payment Type → Part Payment, Amount Paid Now 2000. Balance ₹2,300 stays pending and a due date can be set.</div>
+<p><b>Additional Detail</b> is a private note. It is not printed or sent to the patient.</p>`],
+['\uD83D\uDCC5 Appointments',`<p>Tabs: <b>Today</b>, <b>Upcoming</b>, <b>All</b> and <b>Book New</b>.</p>
+<h3>Book an appointment</h3><ol><li>Open Book New.</li><li>Enter name, mobile, date, time, doctor and purpose.</li><li>Tap <b>Save Appointment</b>, <b>Save &amp; WhatsApp</b> or <b>Save &amp; SMS</b>.</li></ol>
+<h3>Buttons on an appointment</h3><ul><li><b>Show</b>: the patient has arrived.</li><li><b>Edit</b>: correct the name.</li><li><b>Resched</b>: change date or time.</li><li><b>Follow</b>: book a follow-up.</li><li><b>WA / SMS</b>: send a reminder to the patient.</li><li><b>Dr. WA / Dr. SMS</b>: send a reminder to the doctor.</li><li><b>Del</b>: remove the appointment.</li></ul>
+<div class="ex">Ravi wants to come on Friday at 5 PM: Book New → Ravi → mobile → Friday → 5:00 PM → Save &amp; WhatsApp. When he arrives, tap Show.</div>`],
+['\uD83D\uDCC4 Patient File',`<p>The full history of each patient.</p>
+<ul><li>Search by name or phone, then open the patient.</li><li><b>+ New Patient</b> adds a file.</li><li><b>+ Add Treatment</b> records work done.</li><li>Tooth chart: pick a condition (Caries, Filled, RCT Done...), tap the tooth, then <b>Save Chart</b>.</li><li><b>Add Image</b> attaches X-rays or photos.</li><li><b>Consent Form</b> prepares a consent form.</li><li><b>Merge Duplicates</b> joins two files of the same patient.</li></ul>
+<div class="ex">Tooth 36 has a cavity: choose Caries / Decay → tap tooth 36 → Save Chart. After filling it, change it to Filled.</div>`],
+['\uD83D\uDC8A Prescription',`<ol><li>Open <b>Write Prescription</b> and search the patient.</li><li>Enter doctor and diagnosis.</li><li>Search a medicine, set times per day, days, before or after food and route.</li><li>Tap <b>+ Add to Prescription</b>. Repeat for each medicine.</li><li>Add advice, then <b>Save</b>, <b>Print</b>, <b>WhatsApp</b> or <b>SMS</b>.</li></ol>
+<h3>My Directory</h3><p>Keep the medicines you use often. Mark them as Favourite to find them quickly.</p>
+<h3>Saved Prescriptions</h3><p>Find and reprint old prescriptions.</p>
+<div class="ex">Tab Augmentin 625, 1-0-1 (M+N), 5 days, After Food. The dose is the doctor's decision.</div>`],
+['\uD83D\uDCE6 Stock',`<ol><li>Tap <b>+ Quick Add</b>.</li><li>Enter purchase date, item name, quantity / packet, expiry date and notes.</li><li>Tap <b>Save</b>.</li></ol><p>Use the search box to find an item, and the buttons in its row to change or delete it. Check expiry dates regularly.</p>
+<div class="ex">Composite kit, 2 packets, expiry 30/06/2027, notes: batch number and supplier.</div>`],
+['\uD83D\uDCB8 Add Expense',`<p>For staff to enter money spent by the clinic.</p><ol><li>Tap <b>+ Add Expense</b>.</li><li>Choose date and category.</li><li>Enter vendor, description and amount.</li><li>Choose payment mode and Paid or Pending, then save.</li></ol>
+<div class="ex">Dental Lab Bill, vendor Smile Lab, "2 crowns", ₹3,500, UPI, Paid.</div><p>If it is not paid yet, choose Pending and set a due date.</p>`],
+['\uD83D\uDD12 Admin',`<p>Admin opens the full dashboard and the menu items below it.</p>
+<ul><li>Tap <b>Admin</b> and enter the password. It stays open while you use it and locks after <b>5 minutes</b> without use.</li><li><b>Lock Admin</b> locks it at once. Do this before leaving the computer.</li><li><b>Forgot password?</b> Verify with the clinic's Firebase email and password, then set a new one.</li></ul>
+<h3>Admin dashboard</h3><ul><li>Today's collection, cash, UPI, expenses, profit and pending dues.</li><li>Today's patients with Bill, Edit, Collect and Delete.</li><li>Monthly totals, income graph and average income / expense. Tap an average for the month-wise table.</li></ul>
+<div class="warn">Do not share the Admin password with staff who should not see the accounts.</div>`],
+['\uD83D\uDCCB View Patient',`<p>Find any bill or patient.</p><ul><li>Search by name, bill number or mobile.</li><li>View by patient or by bill; filter Paid or Pending.</li><li>Choose Summary List, Full Bills or Receipts, then <b>Print</b> or <b>Report</b>.</li><li><b>Delete Log</b> shows deleted bills.</li></ul>
+<div class="ex">To see who still has to pay: All status → Pending.</div>`],
+['\uD83D\uDCD8 Cash Book',`<p>Bills (money in) and expenses (money out) together.</p><ul><li>Filter by entry type, payment mode and From / To date.</li><li>Print in <b>Landscape</b> or <b>Portrait</b>.</li></ul>
+<div class="ex">For today's cash check: From = To = today, payment mode = Cash.</div>`],
+['\uD83D\uDCB8 Expense Report',`<p>All expenses entered by staff and Admin.</p><ul><li>Filter by category, Paid / Pending or vendor.</li><li>Edit or mark a pending expense as paid.</li><li><b>Vendor Ledger</b> shows the account of each supplier.</li><li>Print in Landscape or Portrait.</li></ul>`],
+['\uD83D\uDCCA Reports',`<ol><li>Choose a report: <b>Cash Book</b>, <b>OPD / Treatment Income</b>, <b>Expenses</b> or <b>Vendor / Supplier Ledger</b>.</li><li>Set From and To date and other filters.</li><li>Tap <b>Generate</b>.</li><li><b>Print</b> or <b>Share</b> it.</li></ol>
+<div class="ex">Monthly report for the accountant: Cash Book → From 01/01 → To 31/01 → Generate → Print.</div>`],
+['\u2699 Settings',`<p>Open Admin, then Settings. Choose a section, make changes and tap its <b>Save</b> button.</p>
+<h3>🏥 Clinic Info</h3><ul><li>Logo: Choose Image, position and size.</li><li>Clinic name, full address, phone, email, default doctor, registration and GST numbers, bill footer.</li><li>Google Maps link and Google Review link (sent to patients).</li><li>Tap <b>Save Clinic Info</b>. These appear on bills.</li></ul>
+<h3>🎨 Theme &amp; Colors</h3><p>Pick a ready theme or your own colour and tap <b>Apply Theme</b>. <b>Extract from Logo</b> takes the colour from the logo.</p>
+<h3>📄 Billing Options</h3><ul><li>Bill prefix, next bill number, currency and number of digits.</li><li>The same for expense numbers.</li></ul><div class="ex">Prefix ND27, 3 digits gives ND27-001, ND27-002...</div><div class="warn"><b>Apply to All Bills / Expenses</b> renumbers old records. Take a backup first.</div>
+<h3>🖨 Print Format</h3><p>Choose template, paper size (A4, A5, Letter, Thermal 80mm, Custom), orientation, margins and font size. For a pre-printed letterhead set the blank space at top. Use <b>Test Print</b>, then <b>Save</b>.</p>
+<h3>💊 Prescription Print</h3><p>Paper, margins, font size and top space for your prescription pad.</p>
+<h3>📱 Appointment Message</h3><p>Edit the WhatsApp and SMS text for patients and doctors. Words in { } are filled in automatically.</p><div class="ex">Dear {patient}, your appointment is on {date} at {time} with {doctor}.</div>
+<h3>👨‍⚕️ Doctors</h3><p>Add name, mobile, speciality and schedule days, then <b>Save Doctor</b>. The doctor then appears in dropdown lists.</p>
+<h3>🔒 Lock &amp; Security</h3><p>Set or change the 6-digit app PIN and the login username and password. Keep them written in a safe place.</p>
+<h3>👥 Staff Roles</h3><p>Add a staff email, choose Doctor (Admin) or Receptionist, and tick what that person may see or do.</p>
+<h3>💳 Banking &amp; Payments</h3><p>UPI ID, name and QR image, and bank details for NEFT / IMPS. The QR can be printed on bills.</p>
+<h3>💾 Data &amp; Backup</h3><ul><li><b>Auto-Save File</b> keeps a copy on this computer.</li><li><b>Export All Data</b> makes a backup file; <b>Import Backup</b> restores it.</li><li>Export bills as CSV or a full report.</li></ul><div class="warn"><b>Danger zone</b> buttons delete data permanently. The Firebase option also deletes the cloud copy. Export a backup first.</div><div class="ex">Every Saturday: Export All Data and keep the file on a pen drive or Google Drive.</div>
+<h3>🌟 Affirmation</h3><p>Choose English, Gujarati or Hindi for the daily thought, or add your own.</p>
+<h3>💌 Email Sync</h3><p>Save your email address, then send today's report or a full backup.</p>
+<h3>⚡ Live Sync (Firebase)</h3><p>Keeps phone and computer data the same.</p><ol><li>Use <b>Automatic cloud setup</b>, or paste the Firebase config and tap Auto Fill.</li><li>Use the same Sync Key, email and password on every device.</li><li>Keep Device Type <b>Shared</b> for the same data on all devices.</li><li>Save and <b>Test</b>. A green dot at the top means connected.</li></ol><p><b>Push All</b> sends this device's data to the cloud; <b>Pull All</b> brings cloud data here. Charges are as per Firebase policy after its free limit.</p>
+<h3>☁ Supabase Backup</h3><p>An optional second backup. Set it up only if you use Supabase.</p>`],
+['\u2139\uFE0F About',`<p>Tap <b>About</b> in the menu. It shows the app version, licence status and this device's <b>Device ID</b>.</p><ol><li>To activate, send the Device ID to the developer.</li><li>Enter the activation key you receive and tap <b>Activate Now</b>.</li></ol>`]
+];
+function open(){
+  if(document.getElementById('niva-guide')) return;
+  var w=document.createElement('div'); w.id='niva-guide';
+  w.innerHTML='<div class="ng-box"><div class="ng-head"><span>\uD83D\uDCD6 User Guide</span><button type="button" class="ng-x">\u2715 Close</button></div><div class="ng-main"><div class="ng-tabs">'+
+    P.map(function(p,i){return '<button type="button" data-i="'+i+'">'+p[0]+'</button>';}).join('')+'</div><div class="ng-body"></div></div></div>';
+  document.body.appendChild(w);
+  var body=w.querySelector('.ng-body'), tabs=w.querySelectorAll('.ng-tabs button');
+  function show(i){ tabs.forEach(function(t,n){t.classList.toggle('on',n===i);}); body.innerHTML='<h2>'+P[i][0]+'</h2>'+P[i][1]; body.scrollTop=0; tabs[i].scrollIntoView({block:'nearest',inline:'nearest'}); }
+  tabs.forEach(function(t){t.onclick=function(){show(+t.getAttribute('data-i'));};});
+  w.querySelector('.ng-x').onclick=function(){w.remove();};
+  w.onclick=function(e){ if(e.target===w) w.remove(); };
+  show(0);
+}
+function about(){
+  var w=document.getElementById('niva-about'), card=document.getElementById('set-about');
+  if(!card) return;
+  if(!w){
+    w=document.createElement('div'); w.id='niva-about';
+    w.innerHTML='<div class="na-box"><div class="na-head"><span>\u2139\uFE0F About</span><button type="button">\u2715 Close</button></div><div class="na-body"></div></div>';
+    document.body.appendChild(w);
+    w.querySelector('.na-body').appendChild(card);
+    w.querySelector('button').onclick=function(){w.style.display='none';};
+    w.onclick=function(e){ if(e.target===w) w.style.display='none'; };
+  }
+  w.style.display='flex';
+  if(window.refreshSetActivationCard) window.refreshSetActivationCard();
+}
+document.querySelectorAll('.niva-lock').forEach(function(lock){
+  var drawer=!!lock.closest('.mob-drawer'), b=document.createElement('button'); b.type='button'; b.className='niva-guide-btn';
+  b.innerHTML=(drawer?'<span class="mdi">\uD83D\uDCD6</span> ':'\uD83D\uDCD6 ')+'User Guide';
+  b.onclick=function(){ if(drawer&&typeof closeMobDrawer==='function') closeMobDrawer(); open(); };
+  lock.parentNode.insertBefore(b,lock.nextSibling);   /* main menu: after the Admin group */
+  var a=document.createElement('button'); a.type='button'; a.className='niva-about-btn';
+  a.innerHTML=(drawer?'<span class="mdi">\u2139\uFE0F</span> ':'\u2139\uFE0F ')+'About';
+  a.onclick=function(){ if(drawer&&typeof closeMobDrawer==='function') closeMobDrawer(); about(); };
+  lock.parentNode.insertBefore(a,b.nextSibling);
+});
 })();
 </script>
 </body>
