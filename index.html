@@ -6896,7 +6896,7 @@ function saveBill(){
   // Link pending appointment (from "New Bill" button in Today's Patients)
   if(_pendingApptId){
     var _la=appointments.find(function(x){return x.id===_pendingApptId;});
-    if(_la && !_la.billId){ _la.billId=billId; _la.updatedAt=Date.now(); svAppt(); if(typeof fbSyncAppt==='function') fbSyncAppt(_la); }
+    if(_la && !bills.some(function(x){return x.id===_la.billId&&x.date===b.date;})){ _la.billId=billId; _la.updatedAt=Date.now(); svAppt(); if(typeof fbSyncAppt==='function') fbSyncAppt(_la); }
     _pendingApptId=null;
   } else {
     // Also auto-link by patient name match for today's scheduled appointments without a bill
@@ -9573,7 +9573,7 @@ function renderDash(){
     bills.forEach(b=>{
       const bm=b.mode||'Cash';
       if(b.date===tod){
-        if(b.status==='Paid'){if(bm==='Cash')c+=b.total;}
+        if(b.status==='Paid'){let r=b.total;(b.payHistory||[]).forEach(p=>{r-=(p.amt||0);if((p.mode||bm)==='Cash')c+=(p.amt||0);});if(bm==='Cash')c+=Math.max(0,r);}
         else{if(bm==='Cash')c+=(b.paidNow||0);(b.payHistory||[]).forEach(p=>{if(p.date===tod&&(p.mode||bm)==='Cash')c+=(p.amt||0);});}
       } else {
         (b.payHistory||[]).forEach(p=>{if(p.date===tod&&(p.mode||bm)==='Cash')c+=(p.amt||0);});
@@ -9585,7 +9585,7 @@ function renderDash(){
     bills.forEach(b=>{
       const bm=b.mode||'Cash';
       if(b.date===tod){
-        if(b.status==='Paid'){if(bm==='UPI')u+=b.total;}
+        if(b.status==='Paid'){let r=b.total;(b.payHistory||[]).forEach(p=>{r-=(p.amt||0);if((p.mode||bm)==='UPI')u+=(p.amt||0);});if(bm==='UPI')u+=Math.max(0,r);}
         else{if(bm==='UPI')u+=(b.paidNow||0);(b.payHistory||[]).forEach(p=>{if(p.date===tod&&(p.mode||bm)==='UPI')u+=(p.amt||0);});}
       } else {
         (b.payHistory||[]).forEach(p=>{if(p.date===tod&&(p.mode||bm)==='UPI')u+=(p.amt||0);});
@@ -9769,6 +9769,13 @@ function renderDash(){
     renderIncomeGraph();renderDashAppts();return;
   }
 
+  /* A visit shows only today's money: an earlier bill's amount is never repeated on today's list */
+  function oldPaidToday(name){
+    var sum=0, modes=[];
+    bills.forEach(function(b){ if(b.patient===name&&b.date!==tod) (b.payHistory||[]).forEach(function(p){
+      if(p.date!==tod) return; sum+=Number(p.amt)||0; var m=p.mode||b.mode||'Cash'; if(modes.indexOf(m)<0) modes.push(m); }); });
+    return {sum:sum,mode:modes.join(', ')};
+  }
   const todShowAppts2=appointments.filter(a=>a.date===tod&&a.status==='Done'&&!todPatientNames.has(a.patient));
   const isMob=window.innerWidth<=700;
   if(isMob){
@@ -9814,8 +9821,8 @@ function renderDash(){
       ${todShowAppts2.map(a=>{
         var _bs2=function(x,y){if((y.date||'')!==(x.date||''))return (y.date||'').localeCompare(x.date||'');var _nx=parseInt((x.id||'').replace(/\D/g,''))||0,_ny=parseInt((y.id||'').replace(/\D/g,''))||0;return _ny-_nx;};
         var _tb=bills.filter(function(x){return x.patient===a.patient&&x.date===tod;}).sort(_bs2);
-        var _rpb=bills.filter(function(x){return x.patient===a.patient&&x.status==='Pending';}).sort(_bs2);
-        var _lb=_tb.length?_tb[0]:(_rpb.length?_rpb[0]:null);
+        var _lb=(a.billId&&bills.find(function(x){return x.id===a.billId&&x.date===tod;}))||_tb[0]||null;
+        var _old=_lb?{sum:0,mode:''}:oldPaidToday(a.patient);
         var _pp=_lb?((_lb.paidNow||0)+(_lb.payHistory||[]).reduce(function(s,p){return s+(p.amt||0);},0)):0;
         var _coll=_lb?(_lb.status==='Paid'?_lb.total:_pp):0;
         var _pend=_lb?Math.max(0,_lb.total-_coll):0;
@@ -9831,6 +9838,7 @@ function renderDash(){
               <span class="badge bpd" style="margin-top:4px;display:inline-block">OK Done</span>
             </div>
           </div>
+          ${_old.sum>0?`<div style="font-size:12px;margin-bottom:10px;color:#1b6e35;font-weight:700">✅ Received today ${cur}${_old.sum.toLocaleString('en-IN')} <span class="badge bm">${_old.mode}</span></div>`:''}
           ${_lb?`<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-bottom:10px;">
             <span style="color:#1b6e35;font-weight:700">✅ Paid ${cur}${_coll.toLocaleString('en-IN')}</span>
             ${_pend>0?`<span style="color:#e67e22;font-weight:700">⏳ ${cur}${_pend.toLocaleString('en-IN')}</span>`:''}
@@ -9847,34 +9855,22 @@ function renderDash(){
         </div>`;}).join('')}`;
   } else {
     const apptRows=todShowAppts2.map(function(a){
-      // Prefer direct billId link on appointment (set when bill saved)
-      var linkedBill=a.billId?bills.find(function(b){return b.id===a.billId;}):null;
-      if(!linkedBill){
-        // Find today's bill for this patient (prefer today's date, any status)
-        var _billSort=function(x,y){
-          if((y.date||'')!==(x.date||'')) return (y.date||'').localeCompare(x.date||'');
-          var _nx=parseInt((x.id||'').replace(/\D/g,''))||0;
-          var _ny=parseInt((y.id||'').replace(/\D/g,''))||0;
-          return _ny-_nx;
-        };
-        var todayBills=bills.filter(function(b){return b.patient===a.patient&&b.date===tod;}).sort(_billSort);
-        var recentPendingBills=bills.filter(function(b){return b.patient===a.patient&&b.status==='Pending';}).sort(_billSort);
-        linkedBill=todayBills.length?todayBills[0]:(recentPendingBills.length?recentPendingBills[0]:null);
-        // Only auto-save link if it is today's bill for this patient
-        if(linkedBill && !a.billId && linkedBill.date===tod){ a.billId=linkedBill.id; a.updatedAt=Date.now(); svAppt(); }
-      }
+      // Only a bill made today belongs to today's visit
+      var linkedBill=(a.billId&&bills.find(function(b){return b.id===a.billId&&b.date===tod;}))
+        ||bills.filter(function(b){return b.patient===a.patient&&b.date===tod;})[0]||null;
+      var old=linkedBill?{sum:0,mode:''}:oldPaidToday(a.patient);
       var partPaid=linkedBill?((linkedBill.paidNow||0)+(linkedBill.payHistory||[]).reduce(function(s,p){return s+(p.amt||0);},0)):0;
       var amt=linkedBill?linkedBill.total:0;
-      var coll=linkedBill?(linkedBill.status==='Paid'?amt:partPaid):0;
+      var coll=linkedBill?(linkedBill.status==='Paid'?amt:partPaid):old.sum;
       var pend=linkedBill?Math.max(0,amt-coll):0;
-      var mode=linkedBill?linkedBill.mode:'Appt';
-      var billId=linkedBill?linkedBill.id:'&mdash;';
+      var mode=linkedBill?linkedBill.mode:old.mode;
+      var billId=linkedBill?linkedBill.id:'<span class="badge bpd">New visit</span>';
       var diag=linkedBill?(linkedBill.diag||a.purpose||'&mdash;'):(a.purpose||'&mdash;');
-      var modeBadge=linkedBill?('<span class="badge bm">'+mode+'</span>'):('<span class="badge bpd">Appt</span>');
+      var modeBadge=mode?('<span class="badge bm">'+mode+'</span>'):'<span style="color:#aaa">&mdash;</span>';
       var amtCell=amt>0?('<strong>'+cur+amt.toLocaleString('en-IN')+'</strong>'):'<span style="color:#aaa">&mdash;</span>';
       var collCell=coll>0?('<span style="color:#1b6e35;font-weight:700">'+cur+coll.toLocaleString('en-IN')+'</span>'):'<span style="color:#aaa">&mdash;</span>';
       var pendCell=pend>0?('<span style="color:#e67e22;font-weight:700">'+cur+pend.toLocaleString('en-IN')+'</span>'):'<span style="color:#aaa">&mdash;</span>';
-      var billStatus=linkedBill?nivaBadge(linkedBill):'<span class="badge bpd">&#10003; Done</span>';
+      var billStatus=linkedBill?nivaBadge(linkedBill):'<span class="badge bpd">&#10003; Arrived</span>';
       return '<tr style="background:#f0fff4">'
         +'<td><strong style="color:#1b6e35">'+billId+'</strong></td>'
         +'<td>'+a.patient+'<br><span style="font-size:10px;color:#888">'+(a.phone||'')+'</span></td>'
@@ -26307,7 +26303,13 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
 <script id="niva-admin">
 /* Admin area: full dashboard + Cash Book behind a password. Main dashboard shows OPD only. */
 (function(){
-  var KEY='niva_admin_pin', unlocked=false, entering=false;
+  var KEY='niva_admin_pin', entering=false;
+  /* One login stays valid while Admin is in use; 5 minutes without use asks for the password again */
+  var IDLE=5*60*1000, UNTIL='niva_admin_until', until=0;
+  try{ until=Number(sessionStorage.getItem(UNTIL))||0; }catch(e){}
+  function open_(){ return Date.now()<until; }
+  function setUntil(v){ until=v; try{ sessionStorage.setItem(UNTIL,String(v)); }catch(e){} }
+  function touch(){ setUntil(Date.now()+IDLE); }
   var SECRET=['viewbills','cashbook','reports','settings'];   /* tabs that need the Admin password */
   var origTab=window.showTab, origDash=window.renderDash;
   function hash(v){
@@ -26361,7 +26363,7 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
       if(v.length<4){msg.textContent='At least 4 characters.';return;}
       if(v!==w.querySelector('#npin2').value){msg.textContent='Passwords do not match.';return;}
       msg.textContent='Saving\u2026';
-      hash(v).then(saveHash).then(function(){ if(!w.isConnected) return; unlocked=true; w.remove(); done(); })
+      hash(v).then(saveHash).then(function(){ if(!w.isConnected) return; touch(); w.remove(); done(); })
         .catch(function(){ msg.textContent='Could not save to Firebase. Check internet and try again.'; });
     };
   }
@@ -26388,13 +26390,13 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
       e.preventDefault();
       hash(a.value).then(function(x){
         if(x!==h){msg.textContent='Wrong password.';a.value='';a.focus();return;}
-        unlocked=true; w.remove(); done();
+        touch(); w.remove(); done();
       });
     };
   }
   var checking=false;
   function ask(done){
-    if(unlocked){done();return;}
+    if(open_()){touch();done();return;}
     if(checking||document.getElementById('niva-pin')) return;
     checking=true;
     var wait=popup('<p>Please wait\u2026</p>'+CANCEL);
@@ -26408,15 +26410,15 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
     wait.querySelector('#npin-x').addEventListener('click',function(){checking=false;});
   }
   function highlight(){
-    document.body.classList.toggle('niva-unlocked',unlocked);
     var admin=document.body.classList.contains('niva-admin');
+    document.body.classList.toggle('niva-unlocked',admin);
     document.querySelectorAll('.niva-admin-btn').forEach(function(b){b.classList.toggle('act',admin&&document.getElementById('tab-dashboard').classList.contains('act'));});
   }
   window.showTab=function(name,btn){
     var secret=SECRET.indexOf(name)>=0;
-    if(secret&&!unlocked){ ask(function(){window.showTab(name,btn);}); return; }
-    if(!secret&&!entering) unlocked=false;
-    document.body.classList.toggle('niva-admin', unlocked&&(entering||secret));
+    if(secret&&!open_()){ ask(function(){window.showTab(name,btn);}); return; }
+    if(secret) touch();
+    document.body.classList.toggle('niva-admin', open_()&&(entering||secret));
     origTab.apply(this,arguments);
     if(name==='dashboard') window.renderDash();
     highlight();
@@ -26430,27 +26432,28 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
     if(!tab||!row) return;
     var box=document.getElementById('niva-opd');
     if(!box){ box=document.createElement('div'); box.id='niva-opd'; row.parentNode.insertBefore(box,row); }
-    var n=new Date(), tod=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
-    var cur=(CFG.billing&&CFG.billing.currency)||'\u20B9', total=0, list=[], seen={};
-    var money=function(v){return cur+Math.round(v).toLocaleString('en-IN');};
-    bills.filter(function(b){return b.date===tod;}).forEach(function(b){
-      var fee=Number(b.consult)||0;
-      var paid=b.status==='Paid'?(Number(b.total)||0):(Number(b.paidNow)||0)+(b.payHistory||[]).reduce(function(t,p){return t+(Number(p.amt)||0);},0);
-      total+=Math.min(fee,paid); seen[String(b.patient).toLowerCase().trim()]=1;
-      list.push([b.patient,b.phone,fee,b.id]);
-    });
-    (typeof appointments!=='undefined'?appointments:[]).forEach(function(a){
-      var k=String(a.patient).toLowerCase().trim();
-      if(a.date===tod&&a.status==='Done'&&!seen[k]){seen[k]=1;list.push([a.patient,a.phone,0,'appt:'+a.id]);}
-    });
-    var html='<div class="opd-cards"><div class="opd-card"><span>OPD Collection Today</span><b>'+money(total)+'</b></div>'+
-      '<div class="opd-card"><span>Patients Today</span><b>'+list.length+'</b></div></div>'+
-      '<div class="opd-box"><div class="opd-head">Today\'s Patients</div>'+
-      (list.length?'<table><thead><tr><th>Patient</th><th>Mobile</th><th>OPD Amount</th><th>Receipt</th></tr></thead><tbody>'+list.map(function(r){
-        return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1]||'')+'</td><td><b>'+money(r[2])+'</b></td><td>'+(r[3]?'<button type="button" class="opd-print" data-opd-receipt="'+esc(r[3])+'">\uD83D\uDDA8\uFE0F Print</button>':'\u2014')+'</td></tr>';}).join('')+'</tbody></table>'
-        :'<div class="opd-none">No patients today yet.</div>')+'</div>';
+    if(!window.nivaReceptionHtml) return;
+    var html=window.nivaReceptionHtml();
     if(box._h!==html){box.innerHTML=html;box._h=html;}
   }
+  window.nivaAdminAsk=function(done){ ask(done); };
+  function lock(){
+    var inAdmin=document.body.classList.contains('niva-admin');
+    setUntil(0);
+    if(inAdmin){
+      document.querySelectorAll('[id*="modal"].open').forEach(function(m){ if(typeof closeM==='function') closeM(m.id); });
+      window.showTab('dashboard');
+    } else highlight();
+  }
+  ['pointerdown','keydown','wheel','touchstart','input'].forEach(function(ev){
+    document.addEventListener(ev,function(){
+      if(!document.body.classList.contains('niva-admin')) return;
+      if(open_()) touch(); else lock();
+    },{capture:true,passive:true});
+  });
+  setInterval(function(){ if(until&&!open_()) lock(); },5000);
+  var logout=window.doLogout;
+  if(logout) window.doLogout=function(){ lock(); return logout.apply(this,arguments); };
   window.renderDash=function(){ var r=origDash.apply(this,arguments); opd(); return r; };
   function menu(navSel,drawer){
     var nav=document.querySelector(navSel); if(!nav) return;
@@ -26468,7 +26471,10 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
     var adm=make('\uD83D\uDD12','Admin','dashboard'); adm.className='niva-admin-btn';
     var ex=make('\uD83D\uDCB8','Expense Report','expenses'); ex.className='niva-sub';
     var last=set;
-    [adm,find('viewbills'),find('cashbook'),ex,find('reports'),set].forEach(function(b){
+    var lk=document.createElement('button'); lk.type='button'; lk.className='niva-sub niva-lock';
+    lk.innerHTML=(drawer?'<span class="mdi">\uD83D\uDD13</span> ':'\uD83D\uDD13 ')+'Lock Admin';
+    lk.onclick=function(){ lock(); if(drawer&&typeof closeMobDrawer==='function') closeMobDrawer(); };
+    [adm,find('viewbills'),find('cashbook'),ex,find('reports'),set,lk].forEach(function(b){
       if(!b) return;
       if(b!==adm) b.classList.add('niva-sub');
       if(b!==last) last.insertAdjacentElement('afterend',b); last=b;
@@ -26531,6 +26537,10 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
     var btn=document.querySelector('[onclick="saveBillWithSync()"]'); if(btn) btn.disabled=true;
     limit(latest().then(function(){ return reserve(8); }),6000).catch(function(e){ console.warn('bill number check:',e.message); window._nivaNoCloud=true; })
       .then(function(){ busy=false; if(btn) btn.disabled=false; try{ orig.apply(self,args); } finally{ window._nivaNoCloud=false; } });
+  };
+  window.nivaReserveBillNo=function(){
+    if(!on()) return Promise.resolve();
+    return limit(latest().then(function(){ return reserve(8); }),6000).catch(function(e){ console.warn('bill number check:',e.message); window._nivaNoCloud=true; });
   };
   var tab=window.showTab;
   window.showTab=function(name){ var r=tab.apply(this,arguments); if(name==='newbill'||name==='appointments') hint(); return r; };
@@ -26646,23 +26656,191 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
 #niva-opd .opd-print{height:32px;padding:0 12px;border:1px solid #cfdde1;border-radius:7px;background:#f4f8f8;color:var(--pri);font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
 @media (max-width:600px){#niva-opd th,#niva-opd td{padding:8px 6px;font-size:12px}#niva-opd th:nth-child(4),#niva-opd td:nth-child(4){width:auto}#niva-opd .opd-print{padding:0 7px}}
 </style>
+<style id="niva-collect-css">
+#niva-opd .opd-cards{grid-template-columns:repeat(4,1fr)}
+#niva-opd .opd-top{display:flex;justify-content:flex-end;margin-bottom:10px}
+#niva-opd .opd-new{height:42px;padding:0 20px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--pri),var(--pri-dark));color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+#niva-opd .opd-act{display:flex;gap:6px;justify-content:flex-end}
+#niva-opd th:nth-child(4),#niva-opd td:nth-child(4){width:1%;text-align:right;white-space:nowrap}
+#niva-opd .opd-print,#niva-opd .opd-collect{height:34px;padding:0 12px;border-radius:7px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+#niva-opd .opd-collect{border:1px solid var(--pri);background:var(--pri);color:#fff}
+@media(max-width:700px){#niva-opd .opd-cards{grid-template-columns:1fr 1fr}#niva-opd .opd-new{width:100%}
+ #niva-opd td:nth-child(2),#niva-opd th:nth-child(2){display:none}#niva-opd .opd-act{flex-direction:column}}
+#niva-collect{position:fixed;inset:0;z-index:99990;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+#niva-collect form{background:#fff;border-radius:16px;width:100%;max-width:360px;max-height:94vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#niva-collect .ncl-h{background:linear-gradient(135deg,var(--pri),var(--pri-dark));color:#fff;padding:13px 18px;font-weight:700;font-size:15px}
+#niva-collect .ncl-bd{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+#niva-collect label{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin:0 0 -6px}
+#niva-collect input{width:100%;height:42px;margin:0;padding:6px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:15px}
+#niva-collect #ncl-amt{height:52px;font-size:26px;font-weight:700;text-align:right;font-family:NivaAmount,Calibri,sans-serif}
+#niva-collect .modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#niva-collect .modes button,#niva-collect .ft button{height:42px;border-radius:9px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:700;cursor:pointer}
+#niva-collect .modes button.on{border-color:var(--pri);background:var(--pri);color:#fff}
+#niva-collect .ft{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:4px}
+#niva-collect .ft button[type=submit]{background:var(--pri);border-color:var(--pri);color:#fff}
+#niva-collect .msg{color:#c0392b;font-size:12px;min-height:14px}
+#niva-collect .ncl-done{border-top:1px dashed #cbd5e1;padding-top:8px;font-size:12px;color:#475569}
+#niva-collect .ncl-done div{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+#niva-collect .ncl-done a{color:#c0392b;cursor:pointer;text-decoration:underline}
+</style>
 <script id="niva-opd-receipt">
-/* Small receipt for the OPD (consultation) amount only */
+/* Reception: collect money, show only what reception collected, print its receipt.
+   A collection is a normal payment in the bill's history marked via:'reception', so Admin accounts include it. */
 (function(){
+  var rows=[];
   function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function print(id){
-    var b=bills.find(function(x){return x.id===id;});
-    if(!b&&id.indexOf('appt:')===0){   /* visit without a bill: a zero receipt */
-      var a=appointments.find(function(x){return x.id===id.slice(5);});
-      if(a) b={id:'\u2014',date:a.date,patient:a.patient,phone:a.phone,doctor:a.doctor,consult:0,total:0,paidNow:0,status:'Pending'};
+  function key(v){return String(v||'').toLowerCase().trim();}
+  function today(){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
+  function cur(){return (CFG.billing&&CFG.billing.currency)||'\u20B9';}
+  function money(v){return cur()+(Math.round(v*100)/100).toLocaleString('en-IN');}
+  function num(v){return Number(v)||0;}
+  function paidOf(b){return num(b.paidNow)+(b.payHistory||[]).reduce(function(t,p){return t+num(p.amt);},0);}
+  function dueOf(b){return b.status==='Paid'?0:Math.max(0,num(b.total)-paidOf(b));}
+  function same(b,name,phone){return key(b.patient)===key(name)&&!(phone&&b.phone&&String(phone).trim()!==String(b.phone).trim());}
+  function collected(name,phone){   /* today's reception entries, optionally for one patient */
+    var out=[], t=today();
+    bills.forEach(function(b){
+      if(name!=null&&!same(b,name,phone)) return;
+      (b.payHistory||[]).forEach(function(p){ if(p.via==='reception'&&p.date===t) out.push({b:b,p:p}); });
+    });
+    return out.sort(function(x,y){return x.p.addedAt-y.p.addedAt;});
+  }
+
+  window.nivaReceptionHtml=function(){
+    var t=today(), seen={}, total=0, cash=0;
+    rows=[];
+    var add=function(name,phone,doctor){ var k=key(name); if(!k||seen[k]) return; seen[k]=1; rows.push({name:name,phone:phone||'',doctor:doctor||''}); };
+    bills.forEach(function(b){ if(b.date===t) add(b.patient,b.phone,b.doctor); });
+    (typeof appointments!=='undefined'?appointments:[]).forEach(function(a){ if(a.date===t&&a.status==='Done') add(a.patient,a.phone,a.doctor); });
+    collected().forEach(function(c){ add(c.b.patient,c.b.phone,c.b.doctor); total+=num(c.p.amt); if(c.p.mode==='Cash') cash+=num(c.p.amt); });
+    var card=function(l,v){return '<div class="opd-card"><span>'+l+'</span><b>'+v+'</b></div>';};
+    return '<div class="opd-cards">'+card('Collected Today',money(total))+card('Cash',money(cash))+card('UPI / Card',money(total-cash))+card('Patients Today',rows.length)+'</div>'+
+      '<div class="opd-top"><button type="button" class="opd-new" data-collect="">\uD83D\uDCB0 Collect Payment</button></div>'+
+      '<div class="opd-box"><div class="opd-head">Today\'s Patients</div>'+
+      (rows.length?'<table><thead><tr><th>Patient</th><th>Mobile</th><th>Collected</th><th>Action</th></tr></thead><tbody>'+rows.map(function(r,i){
+        var got=collected(r.name,r.phone).reduce(function(s,c){return s+num(c.p.amt);},0);
+        return '<tr><td>'+esc(r.name)+'</td><td>'+esc(r.phone)+'</td><td><b>'+money(got)+'</b></td><td><div class="opd-act"><button type="button" class="opd-collect" data-collect="'+i+'">\uD83D\uDCB0 Collect</button><button type="button" class="opd-print" data-opd-receipt="'+i+'">\uD83D\uDDA8\uFE0F Print</button></div></td></tr>';}).join('')+'</tbody></table>'
+        :'<div class="opd-none">No patients today yet.</div>')+'</div>';
+  };
+
+  function refresh(){ if(typeof renderAll==='function') renderAll(); window.renderDash(); }
+  function save(b){
+    b.updatedAt=Date.now();
+    if(typeof nivaStampRecord==='function') nivaStampRecord(b);
+    sv(); fbSyncBill(b); if(typeof lsEmitBillUpdate==='function') lsEmitBillUpdate(b);
+  }
+  function settle(b){
+    var paid=paidOf(b);
+    if(paid>=num(b.total)){ b.status='Paid'; b.balance=0; b.paid=num(b.total); }
+    else { b.status='Pending'; b.payType='Part'; b.paid=paid; b.balance=num(b.total)-paid; b.manualPaid=false; }
+  }
+  /* where the money goes: pending dues first (today's bill, then oldest), the rest as new OPD income today */
+  function plan(name,phone,amt){
+    var t=today(), mine=bills.filter(function(b){return same(b,name,phone);});
+    var due=mine.filter(function(b){return dueOf(b)>0;}).sort(function(x,y){
+      return (y.date===t)-(x.date===t) || String(x.date).localeCompare(String(y.date)); });
+    var parts=[], left=amt;
+    due.forEach(function(b){ if(left<=0) return; var a=Math.min(left,dueOf(b)); parts.push({b:b,amt:a,extra:0}); left-=a; });
+    var todays=mine.filter(function(b){return b.date===t;})[0];
+    if(left>0&&todays){
+      var p=parts.filter(function(x){return x.b===todays;})[0];
+      if(p){p.amt+=left;p.extra+=left;} else parts.push({b:todays,amt:left,extra:left});
+      left=0;
     }
-    if(!b) return;
-    var C=CFG.clinic||{}, cur=(CFG.billing&&CFG.billing.currency)||'\u20B9', fee=Number(b.consult)||0, logo=(CFG.logo||{}).data;
-    var paid=b.status==='Paid'?(Number(b.total)||0):(Number(b.paidNow)||0)+(b.payHistory||[]).reduce(function(t,p){return t+(Number(p.amt)||0);},0);
-    var got=Math.min(fee,paid), money=function(v){return cur+v.toLocaleString('en-IN');};
-    var row=function(k,v){return '<div class="r"><span>'+k+'</span><span>'+v+'</span></div>';};
-    var date=String(b.date||'').split('-').reverse().join('/'), time=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
-    openPrintWindow('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>OPD Receipt '+esc(b.id)+'</title><style>'+
+    return {parts:parts,left:left,todays:todays,
+      twice:!!(todays&&num(todays.total)>0&&dueOf(todays)===0&&parts.some(function(x){return x.extra>0;}))};
+  }
+  function apply(pl,who,amt,mode,ref){
+    var t=today(), now=Date.now();
+    var entry=function(a,extra){return {amt:a,date:t,mode:mode,note:'Reception',txn:ref,addedAt:now,via:'reception',extra:extra};};
+    pl.parts.forEach(function(x){
+      var b=x.b, before=paidOf(b);
+      if(x.extra){ b.consult=num(b.consult)+x.extra; b.sub=num(b.sub)+x.extra; b.total=num(b.total)+x.extra; }
+      if(!before) b.mode=mode;
+      (b.payHistory=b.payHistory||[]).push(entry(x.amt,x.extra));
+      settle(b); save(b);
+    });
+    if(pl.left>0){   /* no bill today: make one for this collection */
+      var id=gid(), a=pl.left;
+      var b={id:id,date:t,patient:who.name,age:'',phone:who.phone,doctor:who.doctor,diag:'',additionalDetail:'',
+        consult:a,items:[],sub:a,disc:0,discType:'amt',discVal:0,discLabel:cur()+'0',total:a,payType:'Full',paidNow:0,balance:0,dueDate:'',
+        mode:mode,status:'Paid',manualPaid:false,upiTxn:'',payRef:ref,dentalChart:{},payHistory:[entry(a,a)],paid:a,createdAt:now};
+      bills.unshift(b);
+      var n=parseInt(id.slice(((CFG.billing.prefix||'RCP')+'-').length));
+      if(n&&n>=num(CFG.billing.nextNum)){ CFG.billing.nextNum=n+1; try{localStorage.setItem('niva_cfg',JSON.stringify(CFG));}catch(e){} }
+      save(b);
+      if(typeof pfAutoSyncFromBill==='function') pfAutoSyncFromBill(b);
+      (typeof appointments!=='undefined'?appointments:[]).forEach(function(ap){
+        if(!ap.billId&&ap.date===t&&key(ap.patient)===key(who.name)){ ap.billId=id; ap.updatedAt=now; svAppt(); if(typeof fbSyncAppt==='function') fbSyncAppt(ap); }
+      });
+    }
+    if(typeof nivaAudit==='function') nivaAudit('update','bills',who.name,'Reception collected '+amt+' ('+mode+')');
+  }
+  function cancelEntry(c){
+    var b=c.b, i=(b.payHistory||[]).indexOf(c.p); if(i<0) return;
+    b.payHistory.splice(i,1);
+    var x=num(c.p.extra);
+    if(x){ b.consult=Math.max(0,num(b.consult)-x); b.sub=Math.max(0,num(b.sub)-x); b.total=Math.max(0,num(b.total)-x); }
+    settle(b); save(b);
+    if(typeof nivaAudit==='function') nivaAudit('delete','bills',b.id,'Reception entry removed '+c.p.amt);
+  }
+
+  function popup(row){
+    var old=document.getElementById('niva-collect'); if(old) old.remove();
+    var w=document.createElement('div'); w.id='niva-collect';
+    var names={}; bills.forEach(function(b){ if(b.patient) names[b.patient]=b.phone||''; });
+    (typeof appointments!=='undefined'?appointments:[]).forEach(function(a){ if(a.patient&&!(a.patient in names)) names[a.patient]=a.phone||''; });
+    var done=row?collected(row.name,row.phone):[];
+    w.innerHTML='<form autocomplete="off" novalidate><div class="ncl-h">\uD83D\uDCB0 Collect Payment'+(row?' \u2014 '+esc(row.name):'')+'</div><div class="ncl-bd">'+
+      (row?'':'<label>Patient name</label><input id="ncl-name" list="ncl-list" placeholder="Type or select patient"><datalist id="ncl-list">'+Object.keys(names).map(function(n){return '<option value="'+esc(n)+'">';}).join('')+'</datalist>'+
+        '<label>Mobile</label><input id="ncl-phone" inputmode="tel" placeholder="Optional">')+
+      '<label>Amount received ('+esc(cur())+')</label><input id="ncl-amt" type="number" min="1" step="any" inputmode="decimal" placeholder="0">'+
+      '<label>Payment mode</label><div class="modes"><button type="button" class="on" data-m="Cash">Cash</button><button type="button" data-m="UPI">UPI</button><button type="button" data-m="Card">Card</button></div>'+
+      '<input id="ncl-ref" placeholder="UPI / Card reference (optional)" style="display:none">'+
+      '<div class="msg"></div><div class="ft"><button type="button" id="ncl-x">Cancel</button><button type="submit">Save</button></div>'+
+      (done.length?'<div class="ncl-done">Collected today'+done.map(function(c,i){return '<div><span>'+esc(c.p.mode)+' \u2022 <b>'+money(c.p.amt)+'</b></span><a data-del="'+i+'">Remove (Admin)</a></div>';}).join('')+'</div>':'')+
+      '</div></form>';
+    document.body.appendChild(w);
+    var mode='Cash', q=function(s){return w.querySelector(s);}, msg=q('.msg'), busy=false;
+    q('#ncl-x').onclick=function(){w.remove();};
+    w.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){
+      mode=b.getAttribute('data-m');
+      w.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('on',x===b);});
+      q('#ncl-ref').style.display=mode==='Cash'?'none':'';
+    };});
+    w.querySelectorAll('[data-del]').forEach(function(a){a.onclick=function(){
+      var c=done[+a.getAttribute('data-del')];
+      w.remove();
+      window.nivaAdminAsk(function(){ if(confirm('Remove this collection of '+money(c.p.amt)+'?')){ cancelEntry(c); refresh(); } });
+    };});
+    if(!row) q('#ncl-name').addEventListener('change',function(){ var p=names[this.value]; if(p) q('#ncl-phone').value=p; });
+    q('form').onsubmit=function(e){
+      e.preventDefault(); if(busy) return;
+      var who=row||{name:q('#ncl-name').value.trim(),phone:q('#ncl-phone').value.trim(),doctor:''};
+      var amt=Math.round(parseFloat(q('#ncl-amt').value)*100)/100;
+      if(!who.name){msg.textContent='Enter patient name.';return;}
+      if(!(amt>0)){msg.textContent='Enter amount received.';return;}
+      var pl=plan(who.name,who.phone,amt);
+      if(pl.twice&&!confirm(who.name+': today\'s bill has no pending amount.\nAdd '+money(amt)+' as an extra collection?')) return;
+      busy=true; q('button[type=submit]').disabled=true;
+      var ready=(pl.left>0&&window.nivaReserveBillNo)?window.nivaReserveBillNo():Promise.resolve();
+      ready.then(function(){
+        if(!w.isConnected) return;
+        try{ apply(plan(who.name,who.phone,amt),who,amt,mode,mode==='Cash'?'':q('#ncl-ref').value.trim()); }
+        finally{ window._nivaNoCloud=false; }
+        w.remove(); refresh();
+      }).catch(function(er){ console.error(er); busy=false; msg.textContent='Could not save. Try again.'; q('button[type=submit]').disabled=false; });
+    };
+    q(row?'#ncl-amt':'#ncl-name').focus();
+  }
+
+  function print(row){
+    var list=collected(row.name,row.phone), got=list.reduce(function(s,c){return s+num(c.p.amt);},0);
+    var C=CFG.clinic||{}, logo=(CFG.logo||{}).data, ids=[], modes=[];
+    list.forEach(function(c){ if(ids.indexOf(c.b.id)<0) ids.push(c.b.id); if(modes.indexOf(c.p.mode)<0) modes.push(c.p.mode); });
+    var line=function(k,v){return '<div class="r"><span>'+k+'</span><span>'+v+'</span></div>';};
+    var date=today().split('-').reverse().join('/'), time=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    openPrintWindow('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>OPD Receipt '+esc(row.name)+'</title><style>'+
       'body{font-family:Arial,sans-serif;color:#000;margin:0;padding:12px}.box{max-width:300px;margin:0 auto}.c{text-align:center}'+
       'h2{margin:4px 0;font-size:16px;text-transform:uppercase}.s{font-size:11px}.t{font-size:12px;font-weight:700;letter-spacing:2px;margin:8px 0}'+
       '.r{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:2px 0}.r span:last-child{text-align:right;font-weight:700}'+
@@ -26671,17 +26849,22 @@ body.niva-unlocked .niva-admin-btn::after{content:" \25BE"}
       (logo?'<img src="'+logo+'" style="max-height:56px">':'')+
       '<h2>'+esc(C.name)+'</h2><div class="s">'+esc(C.addr)+'</div>'+(C.phone?'<div class="s">Tel: '+esc(C.phone)+'</div>':'')+
       '<div class="t">OPD RECEIPT</div></div><hr>'+
-      row('Receipt No.',esc(b.id))+row('Date',date+' '+time)+row('Patient',esc(b.patient))+
-      (b.phone?row('Mobile',esc(b.phone)):'')+(b.doctor?row('Doctor',esc(b.doctor)):'')+
-      '<hr>'+row('OPD / Consultation',money(fee))+'<hr>'+
-      '<div class="r amt"><span>Received</span><span>'+money(got)+'</span></div>'+
-      (got<fee?row('Balance',money(fee-got)):(fee>0?row('Payment Mode',esc(b.mode)):''))+
+      line('Receipt No.',esc(ids.join(', ')||'\u2014'))+line('Date',date+' '+time)+line('Patient',esc(row.name))+
+      (row.phone?line('Mobile',esc(row.phone)):'')+(row.doctor?line('Doctor',esc(row.doctor)):'')+
+      '<hr><div class="r amt"><span>Received</span><span>'+money(got)+'</span></div>'+
+      (modes.length?line('Payment Mode',esc(modes.join(', '))):'')+
       '<div class="c s" style="margin-top:14px">Thank you</div></div></body></html>');
   }
+
   document.addEventListener('click',function(e){
-    var t=e.target.closest&&e.target.closest('[data-opd-receipt]');
-    if(t){ e.preventDefault(); print(t.getAttribute('data-opd-receipt')); }
+    var t=e.target.closest&&e.target.closest('[data-opd-receipt],[data-collect]');
+    if(!t) return;
+    e.preventDefault();
+    var c=t.getAttribute('data-collect');
+    if(c!==null) popup(c===''?null:rows[+c]);
+    else print(rows[+t.getAttribute('data-opd-receipt')]);
   });
+  if(document.getElementById('tab-dashboard')) setTimeout(function(){ window.renderDash(); },0);
 })();
 </script>
 </body>
